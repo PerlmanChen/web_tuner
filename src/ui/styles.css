@@ -77,9 +77,26 @@ input {
   opacity: 0.4;
 }
 
-.gauge--in-tune .gauge-needle,
-.gauge--in-tune .gauge-hub {
+.gauge--idle .gauge-hub {
+  fill: var(--muted);
+}
+
+/* 紅色：偵測到音高但尚未準確 */
+.gauge--off .gauge-needle {
+  stroke: var(--sharp);
+}
+
+.gauge--off .gauge-hub {
+  fill: var(--sharp);
+}
+
+/* 綠色且加粗：準確。加粗讓紅綠色盲也能分辨。 */
+.gauge--in-tune .gauge-needle {
   stroke: var(--ok);
+  stroke-width: 8;
+}
+
+.gauge--in-tune .gauge-hub {
   fill: var(--ok);
 }
 
@@ -127,7 +144,10 @@ input {
   color: var(--sharp);
 }
 
-.cue--inTune,
+.readout--off .readout-note {
+  color: var(--sharp);
+}
+
 .readout--in-tune .readout-note {
   color: var(--ok);
 }

@@ -26,16 +26,43 @@ test.describe('調音指示器', () => {
     await shot(page, testInfo, '偏低 20 cents')
   })
 
-  test('穩定的準確音顯示準確狀態', async ({ page, fakeMic }, testInfo) => {
+  test('穩定的準確音顯示綠色與加粗指針', async ({ page, fakeMic }, testInfo) => {
     await fakeMic({ hz: 440 })
     await page.goto('/')
     await page.getByRole('button', { name: 'Start' }).click()
-    await expect(page.getByTestId('cue')).toContainText('In tune', { timeout: 3000 })
-    await expect(page.getByTestId('readout')).toHaveClass(/readout--in-tune/)
-    await shot(page, testInfo, '準確')
+
+    const readout = page.getByTestId('readout')
+    await expect(readout).toHaveAttribute('data-tone', 'in-tune', { timeout: 3000 })
+    await expect(page.getByTestId('needle')).toHaveCSS('stroke', 'rgb(61, 220, 132)')
+    await expect(page.getByTestId('needle')).toHaveCSS('stroke-width', '8px')
+    await expect(page.getByTestId('note')).toHaveCSS('color', 'rgb(61, 220, 132)')
+    await expect(page.getByTestId('cue')).not.toContainText('In tune')
+    await shot(page, testInfo, '準確-綠色')
+  })
+
+  test('準確後偏差在 ±5 與 ±8 之間維持綠色', async ({ page, fakeMic }) => {
+    await fakeMic({ hz: 440 })
+    await page.goto('/')
+    await page.getByRole('button', { name: 'Start' }).click()
+    await expect(page.getByTestId('readout')).toHaveAttribute('data-tone', 'in-tune', { timeout: 3000 })
+
+    await page.evaluate(() => window.__fakeMic.setHz(440 * 2 ** (6.5 / 1200)))
+    await expect(page.getByTestId('cents')).toContainText(/\+(6|7) cents/, { timeout: 3000 })
+    await expect(page.getByTestId('readout')).toHaveAttribute('data-tone', 'in-tune')
+  })
+
+  test('偏離超過 ±8 cents 後改回紅色', async ({ page, fakeMic }, testInfo) => {
+    await fakeMic({ hz: 440 })
+    await page.goto('/')
+    await page.getByRole('button', { name: 'Start' }).click()
+    await expect(page.getByTestId('readout')).toHaveAttribute('data-tone', 'in-tune', { timeout: 3000 })
 
     await page.evaluate(() => window.__fakeMic.setHz(440 * 2 ** (30 / 1200)))
+    await expect(page.getByTestId('readout')).toHaveAttribute('data-tone', 'off')
+    await expect(page.getByTestId('note')).toHaveCSS('color', 'rgb(255, 111, 125)')
+    await expect(page.getByTestId('needle')).toHaveCSS('stroke-width', '4px')
     await expect(page.getByTestId('cue')).toContainText('Tune down')
+    await shot(page, testInfo, '偏離-紅色')
   })
 
   test('靜音時顯示閒置讀數', async ({ page, fakeMic }, testInfo) => {

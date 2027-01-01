@@ -67,7 +67,7 @@ test.describe('PWA 安裝性與離線', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tuner')
     await page.getByRole('button', { name: 'Start' }).click()
     await expect(page.getByTestId('note')).toHaveText('A4')
-    await expect(page.getByTestId('cue')).toContainText('In tune', { timeout: 3000 })
+    await expect(page.getByTestId('readout')).toHaveAttribute('data-tone', 'in-tune', { timeout: 3000 })
     await shot(page, testInfo, '離線重新載入')
 
     // 參考音也必須能離線運作
