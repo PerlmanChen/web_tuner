@@ -1,7 +1,7 @@
 ## 1. 專案設定
 - [x] 1.1 以 pnpm 建立 Vite + React + TypeScript（strict）骨架；加入 eslint、Vitest、React Testing Library、coverage
 - [x] 1.2 新增 `.gitignore`、由 `BASE_PATH` 驅動的 Vite `base`，以及 `pnpm lint` / `typecheck` / `test` scripts
-- [ ] 1.3 產生 SBOM、執行中國來源檢查並記錄結果（SBOM China-origin check: PASS / FAIL）
+- [x] 1.3 產生 SBOM、執行中國來源檢查並記錄結果（SBOM China-origin check: PASS / FAIL）
 
 ## 2. DSP 核心（`src/dsp`）
 - [ ] 2.1 實作 `hzToNote` / `noteToHz`，含參考音高與 cents 計算，並附測試
