@@ -14,7 +14,12 @@ context: |
 
   測試：Vitest + React Testing Library 做單元測試；Playwright 做 e2e（dev server）與 PWA 測試
   （build 後的 vite preview）。e2e 報告寫到 test-reports/YYYY-MM-DD_HHMM_<名稱>.md，截圖嵌入案例
-  同一列。src/test/fixtures/field/ 存放真實樂器的實測資料（含原始錄音）作為回歸測試。
+  同一列。
+  實測回歸（必要）：src/test/fixtures/field/ 存放真實樂器的實測資料（含原始錄音），登記在 MANIFEST.json
+  （含 SHA-256），由 src/dsp/field.*.test.ts 重播驗證。src/dsp/field.required.test.ts 會在資料被修改、
+  刪除、未登記，或測試被 skip / only / todo 時失敗；pnpm test:all 的報告缺少任一實測測試檔也會失敗。
+  既有實測資料不得修改或刪除；要更新就新增檔案並登記。偵測、平滑、選弦、準確判定的門檻要調整時，
+  必須以實測回歸測試的結果為依據，不能只靠合成訊號。
   每個 spec Scenario 必須登記在 scripts/scenario-coverage/mapping.ts，並由 pnpm test:all 產出對照報告。
   Coverage：整體 line coverage 至少 80%，diff coverage 至少 85%；不得新增 coverage exclude。
 
@@ -35,13 +40,15 @@ rules:
     - 資訊不得只靠顏色傳達；若刻意只用顏色，需在 design 記錄取捨與輔助方式
   design:
     - 非 trivial 的決策列出替代方案與取捨，說明為何選擇目前做法
+    - 影響 src/dsp 或 src/audio 行為的決策，要說明對實測回歸測試的預期影響
     - 需要以真實樂器或實機校準的常數，列出名稱、初始值與所在模組
     - 新增相依時說明替代方案（包含不加相依的做法）
   tasks:
     - 每個任務對應一個可獨立 review 與 revert 的 commit，測試與程式碼放在同一個任務
     - 影響畫面或網頁行為的任務，要包含 Playwright 案例與截圖
     - 變更相依的任務，要包含 SBOM 檢查
-    - 最後一組任務要包含：Scenario 對照報告、openspec validate --strict、完整 lint / typecheck / test、coverage 確認
+    - 最後一組任務要包含：Scenario 對照報告（含實測回歸）、openspec validate --strict、完整 lint / typecheck / test、coverage 確認
+    - 新增實機測試時，任務要包含把實測資料（含原始錄音）存入 src/test/fixtures/field/、登記 MANIFEST.json 並加入回歸測試
     - 只能實機完成的任務獨立列出，不與可自動化的任務合併
 
 operations:
@@ -52,11 +59,12 @@ operations:
       - commit 前執行 pnpm lint、pnpm typecheck 與受影響的測試；影響畫面時執行相關 Playwright 案例並產出測試報告
       - 本機已有 dev server 佔用 5173 時，以 E2E_BASE_URL=http://localhost:5173 執行 e2e 與 commit
       - 實作發現與規格不符時，先更新 proposal / specs / design / tasks 並取得確認，再改程式碼
+      - 實測回歸測試失敗時不得放寬門檻、修改實測資料或跳過測試來通過；先回報失敗的指標與數值，由使用者決定
       - 只能實機驗證的任務不要自行勾選，回報給使用者
       - 不 push、不開 PR，除非使用者要求
   archive:
     guidance:
-      - archive 前確認 tasks.md 全部勾選、openspec validate --strict 通過，且 pnpm test:all 的 Scenario 報告沒有失敗或未執行項目
+      - archive 前確認 tasks.md 全部勾選、openspec validate --strict 通過，且 pnpm test:all 的 Scenario 報告沒有失敗或未執行項目，實測回歸為 PASS
       - archive 後、merge 回 base branch 之前，更新 README.md 與相關說明檔（CLAUDE.md、AGENTS.md 或 Agent.md，存在者才更新），讓功能說明、指令與規範反映 openspec/specs/ 的最新內容
       - README.md 與說明檔的更新和 archive 放在同一個 commit，之後才詢問使用者是否 merge
       - 摘要列出併入 openspec/specs/ 的 capability 與 Requirement 數量

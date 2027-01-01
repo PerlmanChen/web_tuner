@@ -1,4 +1,4 @@
-import { type ReplayFrame, replayWav } from '../test/fieldReplay'
+import { loadFieldSamples, type ReplayFrame, replayWav } from '../test/fieldReplay'
 
 /**
  * 回歸測試：2027-01-01 小提琴弓奏實測，MacBook Air 內建麥克風的原始錄音（24 kHz、16-bit）。
@@ -118,5 +118,57 @@ describe('實測回歸：小提琴弓奏調弦與快速換弦', () => {
   it('快速換弦時單次錯誤讀數不超過 300 ms', () => {
     // 目前最長約 233 ms
     expect(longestGlitchMs(between(crossing, 31000, 56000))).toBeLessThanOrEqual(300)
+  })
+})
+
+/**
+ * 離線重播必須與錄音當下瀏覽器畫面上的讀數一致，否則以上測試驗證的就不是使用者實際看到的行為。
+ * 實測：有無音高一致 99.5% / 97.8%，兩邊都有音高時音名一致 100% / 95.6%（後者差異集中在換弦瞬間）。
+ */
+describe('實測回歸：離線重播與瀏覽器實測一致', () => {
+  const cases = [
+    {
+      name: 'violin-bowed-open-strings',
+      readings: 'src/test/fixtures/field/violin-bowed-open-strings.jsonl',
+      frames: open,
+      minVoiced: 0.98,
+      minNote: 0.99,
+    },
+    {
+      name: 'violin-bowed-detune-crossing',
+      readings: 'src/test/fixtures/field/violin-bowed-detune-crossing.jsonl',
+      frames: crossing,
+      minVoiced: 0.95,
+      minNote: 0.92,
+    },
+  ]
+
+  it.each(cases)('$name 的有無音高判斷與瀏覽器一致', ({ readings, frames, minVoiced }) => {
+    const browser = loadFieldSamples(readings)
+    let agree = 0
+    let either = 0
+    for (const sample of browser) {
+      const frame = frames.find((f) => f.t >= sample.t)
+      if (!frame) continue
+      const inBrowser = sample.tone !== 'idle'
+      const inReplay = frame.reading !== null
+      if (inBrowser || inReplay) either++
+      if (inBrowser && inReplay) agree++
+    }
+    expect(agree / either).toBeGreaterThanOrEqual(minVoiced)
+  })
+
+  it.each(cases)('$name 兩邊都有音高時音名一致', ({ readings, frames, minNote }) => {
+    const browser = loadFieldSamples(readings)
+    let same = 0
+    let both = 0
+    for (const sample of browser) {
+      const frame = frames.find((f) => f.t >= sample.t)
+      if (!frame?.reading || sample.tone === 'idle') continue
+      both++
+      if (frame.reading.noteName === sample.note) same++
+    }
+    expect(both).toBeGreaterThan(300)
+    expect(same / both).toBeGreaterThanOrEqual(minNote)
   })
 })
