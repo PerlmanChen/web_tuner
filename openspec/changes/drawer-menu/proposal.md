@@ -45,7 +45,15 @@
   - 與移除功能相關的單元、e2e 測試與 Scenario 對照要一併刪除或改寫
   - 新增導覽的 Playwright 案例（小螢幕、桌機、收合、鍵盤與焦點）
   - 實測回歸（小提琴撥奏、弓奏）都是樂器模式、標準調弦，預期不受影響，且必須維持 PASS
-- **相依套件**：不新增。
+- **UI framework**：整個 UI 改用 shadcn/ui + Tailwind CSS v4，既有 `styles.css` 改寫成 Tailwind。shadcn 元件原始碼（MIT）直接從 shadcn registry 取得後放進 `src/components/ui/`，不執行 shadcn CLI。
+- **相依套件**（使用者已核准）：
+  - `tailwindcss`、`@tailwindcss/vite`（dev）
+  - `@radix-ui/react-dialog`、`@radix-ui/react-tooltip`、`@radix-ui/react-select`、`@radix-ui/react-slot`，以及元件實際需要的其他個別 `@radix-ui/react-*`；不使用 `radix-ui` 整合套件
+  - `class-variance-authority`、`clsx`、`tailwind-merge`、`lucide-react`
+  - 不使用 `tw-animate-css`（維護者所在地無法確認）
+  - 每次相依變更都跑 `pnpm run sbom:verify` 並回報 transitive 檢查結果
 - **交付風險**：
   - 移除功能屬於破壞性變更，已安裝 PWA 的使用者更新後會直接失去半音階、替代調弦、自訂調弦與參考音。
   - 桌機 side menu 的收合狀態、小螢幕的焦點管理在 iOS Safari 與已安裝的 PWA 上需要實機確認。
+  - 既有約 580 行的 `styles.css` 全部改寫，Tailwind preflight 會改變預設樣式，既有 e2e 與截圖都要重新確認。
+  - 複製進來的 shadcn 元件程式碼計入 coverage，不能加 exclude，未使用的部分必須裁掉。

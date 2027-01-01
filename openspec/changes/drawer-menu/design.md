@@ -5,12 +5,13 @@
 - `dsp/pipeline.ts` 以 `tuning: Tuning | null` 區分樂器模式與半音階模式；`audio/detectionRange.ts` 在 `null` 時使用 `CHROMATIC_RANGE`。
 - 實測回歸（`src/test/fieldReplay.ts`）固定以小提琴標準調弦、樂器模式、自動選弦重播，沒有用到半音階、參考音或自訂調弦。
 - `scripts/scenario-coverage/` 只讀主規格（`openspec/specs`），`coverage.test.ts` 要求對照表的 key 與主規格完全一致，而且對照表指到的測試標題都存在。pre-commit hook 會跑全部測試。
+- UI 樣式全部在手寫的 `src/ui/styles.css`（583 行），沒有 CSS framework 或元件庫。
 - 互動原型 `prototypes/drawer-menu/index.html` 已驗證版面、斷點、焦點與收合行為；360 × 640 px 下弦清單底部在 442 px、開始鍵底部在 527 px。
 
 ## Goals / Non-Goals
 **Goals:**
 - 實作期間每個 commit 都能通過 pre-commit hook（lint、typecheck、全部測試、Playwright），不需要 `--no-verify`。
-- 不新增相依套件。
+- 整個 UI 改用 shadcn/ui + Tailwind CSS v4，只引入 proposal 列出且已核准的相依套件。
 - 實測回歸測試在每個 commit 都維持 PASS，且不修改 fixture。
 
 **Non-Goals:**
@@ -34,13 +35,13 @@
 - 替代方案：react-router。新增相依，不採用。
 - 取捨：Android 在任何頁面按系統上一頁都會離開 App（與目前相同）。
 
-**3. 一份選單元件，依斷點切換呈現方式。**
-選單 DOM 只有一份，外觀由 CSS `@media (min-width: 900px)` 決定；行為面用 `useMediaQuery('(min-width: 900px)')` 決定：
-- 窄：`role="dialog"`、`aria-modal="true"`，開啟時頁面容器設 `inert`，自行處理 Tab 循環與 Esc，關閉時焦點還給 ☰。
-- 寬：移除 `role`／`aria-modal`，一直顯示，沒有 ☰。
+**3. 選單：寬版用 shadcn `Sidebar`，窄版用全螢幕 Radix `Dialog`。**
+斷點由 `useMediaQuery('(min-width: 900px)')` 決定（取代 shadcn `useIsMobile` 的 768 px），兩種呈現共用同一份選單項目元件（`NavItems`）。
+- 寬：shadcn `Sidebar`，`collapsible="icon"`。`--sidebar-width` 設為 260 px、`--sidebar-width-icon` 設為 72 px；`SidebarProvider` 用受控的 `open`／`onOpenChange`，狀態存入 `tuner:v1`（決策 6），移除它內建的 cookie 寫入與 Ctrl/Cmd+B 快捷鍵（spec 沒有要求，也可能和瀏覽器快捷鍵衝突）。不設 `role="dialog"`。
+- 窄：不用 `Sidebar` 內建的 `Sheet`（滑出式抽屜，原型階段已否決），改用 Radix `Dialog`，`DialogContent` 以 `fixed inset-0` 覆蓋整個視窗。Radix 提供焦點限制在選單內（Tab 循環）、Esc 關閉、背景 `aria-hidden` 與禁止捲動，關閉時預設把焦點還給 ☰（`DialogTrigger`）。選了項目而關閉時，在 `onCloseAutoFocus` 呼叫 `preventDefault()`，改由決策 4 把焦點移到新頁面的標題。開啟時以 `onOpenAutoFocus` 把焦點放到目前功能的項目。
 - 斷點變化時一律把 `menuOpen` 設為 `false`。
-- 替代方案：原生 `<dialog>` + `showModal()`。Esc 與背景 inert 是免費的，但 Tab 走到最後一個元素後會跳到瀏覽器 UI，不符合 spec 的「焦點限制在選單內」，仍要自己處理；而且寬版不能是 modal，需要兩份 DOM。原型已驗證目前做法，不採用。
-- 替代方案：focus-trap 套件。新增相依，不採用。
+- 替代方案：自己寫 `role="dialog"` + `inert` + Tab 循環（原本的決策，原型用的做法）。改用 shadcn 後 Radix 已提供且經過大量使用，不再自己維護。
+- 替代方案：`Sidebar` 的行動版 `Sheet` 加 `w-full`。Sheet 帶有滑出的語意與 `side` 定位，且需要 `tw-animate-css` 才有一致的動畫類別，不採用。
 
 **4. 切換頁面時焦點移到新頁面的標題。**
 每個頁面的 `<h1>` 設 `tabIndex={-1}`，切換後在下一個 frame 呼叫 `focus()`。初次載入不移動焦點，避免螢幕閱讀器一開始就跳過內容。
@@ -66,19 +67,20 @@
 - 對實測回歸的影響：`fieldReplay` 本來就以小提琴標準調弦、樂器模式重播，走的是保留下來的分支，門檻常數（`IN_TUNE_*`、`DROPOUT_HOLD_MS`、`SWITCH_*`、`EMA_*`、`CLARITY_THRESHOLD`、`SILENCE_RMS`、`PEAK_K`）都不動，預期結果完全相同。若實測回歸出現任何差異，視為回歸錯誤，不調整期望值。
 - 本 change 沒有需要實機校準的新常數。
 
-**9. 圖示用 inline SVG。**
-選單圖示（調音、節拍器、音階、和弦、設定、☰、關閉、收合）寫成小型 SVG 元件，`aria-hidden="true"`，名稱由文字提供。
+**9. 圖示用 `lucide-react`。**
+選單圖示（調音、節拍器、音階、和弦、設定、☰、關閉、收合）用 lucide 的個別 icon import（tree-shaking 只打包用到的），`aria-hidden="true"`，名稱由文字提供。實際選用的 icon 名稱在 4.1 決定並記在元件內。
 - 替代方案：原型使用的 emoji。各平台字型不同，大小與基線對不齊，收合成 72 px 時特別明顯，不採用。
-- 替代方案：圖示套件。新增相依，不採用。
+- 替代方案：inline SVG。shadcn 元件本身就以 lucide 為預設圖示來源，統一比較好維護。
 
 **10. 收合時的文字與提示。**
-收合時項目文字用 `.visually-hidden`（不是 `display: none`），accessible name 因此不變；提示用 `title` 屬性。e2e 以 `title` 屬性與 accessible name 驗證「收合時的提示」，因為原生 tooltip 無法截圖。
-- 取捨：`title` 在觸控裝置與鍵盤聚焦時不會出現。收合只在 ≥ 900 px 出現，而且 accessible name 仍在，可以接受。
+收合時項目文字以 `sr-only` 隱藏（不是 `display: none`），accessible name 因此不變；提示用 `SidebarMenuButton` 的 `tooltip`（shadcn `Tooltip`，Radix），只在收合時啟用。e2e 以 hover 後出現的 `role="tooltip"` 內容與 accessible name 驗證「收合時的提示」，並截圖。
+- 取捨：Radix Tooltip 在鍵盤聚焦時也會出現，觸控裝置不會。收合只在 ≥ 900 px 出現，而且 accessible name 仍在，可以接受。
 
 **11. 元件拆分。**
 ```
-App ─ AppShell（route、menuOpen、斷點）
-       ├─ NavMenu（窄：全頁 dialog；寬：side menu + 收合）
+App ─ AppShell（route、menuOpen、斷點、SidebarProvider）
+       ├─ 寬：AppSidebar（shadcn Sidebar + NavItems）
+       ├─ 窄：MenuDialog（Radix Dialog + NavItems）
        └─ 目前頁面
             ├─ TunerPage   讀數、樂器摘要、StringList、Start
             ├─ SettingsPage 樂器、RefPitchControl、LanguageSwitch
@@ -87,12 +89,33 @@ App ─ AppShell（route、menuOpen、斷點）
 刪除 `TunerScreen`、`ModeSwitch`、`TuningPicker`、`TuningManager`、`CustomTuningEditor`、`ReferenceTonePanel`、`useTone`、`audio/tone.ts`、`data/customTunings.ts` 及其測試。`App` 的 `toneDeps` prop 一併移除。
 
 **12. 資訊不只靠顏色。**
-目前功能除了 `aria-current` 外，窄版用外框、寬版用左側 3 px 指示條加背景色，不只是文字變色。
+目前功能除了 `aria-current` 外，窄版用外框、寬版用左側 3 px 指示條加背景色（`SidebarMenuButton` 的 `isActive` 樣式再加上指示條），不只是文字變色。
+
+**13. 採用 shadcn/ui + Tailwind CSS v4，整個 UI 一起改。**
+- Tailwind 以 `@tailwindcss/vite` 接進 Vite（peer 支援 `vite ^8`），設定寫在 CSS（`@import "tailwindcss"`、`@theme`），不建立 `tailwind.config`。
+- 配色：沿用現有配色，把現有 CSS 變數對應到 shadcn 的 token（`--background`、`--foreground`、`--primary`、`--muted`、`--border`、`--ring`、`--sidebar-*`）；準確狀態的綠色與非準確的紅色另設 `--in-tune`、`--off-tune`，不採用 shadcn 預設的中性色主題。
+- 既有元件（`Readout`、`Gauge`、`StringList`、`RefPitchControl`、`LanguageSwitch`、`UpdateNotice`、開始鍵）全部改用 Tailwind class 與 shadcn 元件（`Button`、`Select`、`ToggleGroup`、`Input`），`styles.css` 最後只留 Tailwind 入口與 theme token。`Gauge` 的 SVG 繪圖保留，只把顏色與粗細改成 token。
+- 替代方案：只有新的導覽用 shadcn，既有元件保留 `styles.css`。兩套樣式系統並存，preflight 仍會影響既有元件，使用者選擇整個 UI 一起改。
+- 替代方案：繼續手寫 CSS、不加相依（原本的決策）。使用者決定改用 shadcn + Tailwind。
+- 對 DSP 與實測回歸沒有影響：只動 `src/ui`、`src/components`、`src/lib` 與 CSS。
+
+**14. shadcn 元件來源與裁剪。**
+- 不執行 shadcn CLI（它本身約 20 個相依會在本機執行，來源未逐一確認）。直接從 shadcn registry 取得元件原始碼（MIT，`https://ui.shadcn.com/r/styles/new-york-v4/<name>.json`），手動放進 `src/components/ui/`，檔頭註明來源 URL 與取得日期。不放 `components.json`。
+- import 從 `radix-ui` 整合套件改成個別的 `@radix-ui/react-*`，SBOM 只含用到的 primitive。
+- 只保留用到的元件、export 與 variant。`sidebar.tsx` 原本約 25 個 export，只留實際使用的部分，`SidebarRail`、`SidebarInput`、`Skeleton` 這類不用的刪掉。理由是這些檔案計入 coverage，而且不能加 exclude。
+- 元件內的 `data-slot`、動畫類別（需要 `tw-animate-css`）移除或改成 Tailwind 內建的 `transition`。
+- `buttonVariants` 這類非元件 export 會觸發 `react-refresh/only-export-components`，拆到 `*-variants.ts`，不用 `eslint-disable`。
+- `cn()` 放在 `src/lib/utils.ts`（`clsx` + `tailwind-merge`）。`@/` path alias 同時設在 `tsconfig` 的 `paths` 與 Vite 的 `resolve.alias`，vitest 共用 Vite 設定。
+- 替代方案：執行 `pnpm dlx shadcn add`。操作較快，但 CLI 的相依鏈無法事先確認來源，不採用。
 
 ## Risks / Trade-offs
 - [Scenario 讀取器自己解析 delta，格式與 openspec CLI 的理解可能不一致] → 在 `scenarios.test` 以固定的 markdown fixture 測 ADDED／MODIFIED／REMOVED／RENAMED；收尾時比對 `openspec show drawer-menu --json --deltas-only` 的 requirement 清單與讀取器的結果。
 - [已安裝 PWA 的使用者更新後失去半音階、替代調弦、自訂調弦與參考音] → 更新提示維持 prompt 模式，README 與 release 說明列出移除項目。無法保留功能，屬已接受的破壞性變更。
-- [`inert` 在 iOS Safari 15.5 以前不支援] → 自己的 Tab 循環仍能把焦點留在選單內；全頁選單本來就蓋住整個畫面，點不到背後。實機確認列為獨立 task。
+- [Radix Dialog 在 iOS Safari／已安裝 PWA 上的焦點與捲動鎖定行為] → 全頁選單本來就蓋住整個畫面，點不到背後；實機確認列為獨立 task。
+- [Tailwind preflight 與改寫 `styles.css` 改變既有外觀，可能讓 360 × 640 第一屏不再成立] → 3.3 以 Playwright 量測讀數、弦清單與開始鍵的位置並截圖，觸控目標維持至少 44 px。
+- [複製進來的 shadcn 程式碼拉低 coverage] → 依決策 14 裁剪，每個元件都有單元或 e2e 測試涵蓋；收尾時確認整體至少 80%、diff 至少 85%。
+- [手動複製的 shadcn 元件之後不會自動跟上游更新] → 檔頭記錄來源 URL 與取得日期；上游有安全性修正時手動比對。shadcn 的設計本來就是複製後自行維護。
+- [新增相依的 transitive 套件（例如 Tailwind 的 `jiti`、`lightningcss`、`@tailwindcss/oxide`，Radix 的 `react-remove-scroll`、`aria-hidden`、`@floating-ui/*`）] → 每個相依變更 task 都跑 `pnpm run sbom:verify` 並回報；命中就停下來，回報相依鏈並提出替代方案。
 - [小螢幕從設定改樂器後要再開選單回調音，多一步] → 樂器摘要點一下就到設定，設定頁面不加返回鍵（原型階段已否決）。之後若使用回饋不好再評估。
 - [頁面卸載會丟掉手動目標弦] → 見決策 5，spec 沒有要求保留。
 - [預設樂器改變讓既有 e2e 隱含依賴吉他的案例失敗] → 這些案例在對應 task 內改為明確選擇樂器。
