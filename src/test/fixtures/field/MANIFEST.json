@@ -1,0 +1,40 @@
+{
+  "description": "真實樂器實測資料，列為必要的回歸測試。內容不得修改；要更新請新增檔案並登記於此，修改或刪除既有項目需經使用者同意。",
+  "files": {
+    "violin-pizzicato.jsonl": {
+      "sha256": "a49c66b24bf8e8edbfc25d1ff30717f99d60e96e06b907b0ffbb601dab1fc7ea",
+      "recorded": "2027-01-01",
+      "device": "MacBook Air 內建麥克風、桌機 Chrome",
+      "content": "小提琴撥奏 76 秒的畫面讀數（每 100 ms 一筆，無原始音訊）",
+      "tests": ["src/dsp/field.pizzicato.test.ts"]
+    },
+    "violin-bowed-open-strings.wav": {
+      "sha256": "29abfd20777e6d309d74cbc032cd44cfd5ad8f388eb5b7980af6a8cd2b9ce142",
+      "recorded": "2027-01-01",
+      "device": "MacBook Air 內建麥克風、桌機 Chrome",
+      "content": "小提琴弓奏四條空弦長弓與換弦，59.3 秒，24 kHz 16-bit mono",
+      "tests": ["src/dsp/field.bowed.test.ts"]
+    },
+    "violin-bowed-open-strings.jsonl": {
+      "sha256": "01f5fc6d2a6a0395bde222cd4b663901a71edd043132e8bfc040df8ffdc0beff",
+      "recorded": "2027-01-01",
+      "device": "MacBook Air 內建麥克風、桌機 Chrome",
+      "content": "對應 violin-bowed-open-strings.wav 的瀏覽器畫面讀數，供比對",
+      "tests": ["src/dsp/field.bowed.test.ts"]
+    },
+    "violin-bowed-detune-crossing.wav": {
+      "sha256": "439b926f2fb6789d2101e274d03f370c7af4252f1d7bcd7c9d9d1febc1c21210",
+      "recorded": "2027-01-01",
+      "device": "MacBook Air 內建麥克風、桌機 Chrome",
+      "content": "小提琴弓奏 D 弦轉鬆再調回與快速換弦，56.2 秒，24 kHz 16-bit mono",
+      "tests": ["src/dsp/field.bowed.test.ts"]
+    },
+    "violin-bowed-detune-crossing.jsonl": {
+      "sha256": "d8a5850ca9bf4860bbcf2d46f2fbdae49a15a183e5dfa5d9e9e13701d2268cab",
+      "recorded": "2027-01-01",
+      "device": "MacBook Air 內建麥克風、桌機 Chrome",
+      "content": "對應 violin-bowed-detune-crossing.wav 的瀏覽器畫面讀數，供比對",
+      "tests": ["src/dsp/field.bowed.test.ts"]
+    }
+  }
+}

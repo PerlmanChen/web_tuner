@@ -8,7 +8,7 @@ import { readScenarios, type Scenario } from './scenarios.ts'
  */
 
 type Status = 'passed' | 'failed' | 'missing'
-type TestResult = { title: string; status: Status; source: string }
+type TestResult = { title: string; status: Status; source: string; file?: string }
 
 const REPORT_DIR = 'test-reports'
 const CHANGE_ID = 'add-instrument-tuner'
@@ -32,8 +32,9 @@ function readVitest(file: string): TestResult[] {
   return (json.testResults ?? []).flatMap((suite) =>
     (suite.assertionResults ?? []).map((t) => ({
       title: t.title ?? '',
-      status: (t.status === 'passed' ? 'passed' : 'failed') as Status,
+      status: (t.status === 'passed' ? 'passed' : t.status === 'failed' ? 'failed' : 'missing') as Status,
       source: 'unit',
+      file: suite.name,
     })),
   )
 }
@@ -100,6 +101,20 @@ const passed = rows.filter((r) => r.status === 'PASS').length
 const failedRows = rows.filter((r) => r.status === 'FAIL')
 const notRun = rows.filter((r) => r.status === 'NOT RUN')
 
+/** 必要的實測回歸測試檔；任一檔缺席、有失敗或有被略過的測試，報告就判定失敗。 */
+const FIELD_SUITES = ['src/dsp/field.required.test.ts', 'src/dsp/field.pizzicato.test.ts', 'src/dsp/field.bowed.test.ts']
+const field = FIELD_SUITES.map((suite) => {
+  const runs = results.filter((r) => r.file?.endsWith(suite))
+  return {
+    suite,
+    total: runs.length,
+    passed: runs.filter((r) => r.status === 'passed').length,
+    failed: runs.filter((r) => r.status === 'failed').length,
+    skipped: runs.filter((r) => r.status === 'missing').length,
+  }
+})
+const fieldOk = field.every((f) => f.total > 0 && f.failed === 0 && f.skipped === 0)
+
 const started = new Date()
 const lines = [
   `# 測試報告：${CHANGE_ID}`,
@@ -107,6 +122,7 @@ const lines = [
   `- 產生時間：${started.toLocaleString('zh-TW', { timeZoneName: 'short' })}`,
   `- Scenario 總數：${scenarios.length}`,
   `- 通過：${passed}、失敗：${failedRows.length}、未執行：${notRun.length}`,
+  `- 實測回歸：${fieldOk ? 'PASS' : 'FAIL'}（${field.reduce((n, f) => n + f.passed, 0)} 項通過）`,
   `- 測試結果來源：unit ${results.filter((r) => r.source === 'unit').length} 項、e2e ${
     results.filter((r) => r.source === 'e2e').length
   } 項、PWA ${results.filter((r) => r.source === 'pwa').length} 項`,
@@ -140,6 +156,13 @@ if (failedRows.length > 0) {
   lines.push('')
 }
 
+lines.push('## 實測回歸（必要）', '', '| 測試檔 | 測試數 | 通過 | 失敗 | 略過 | 狀態 |', '| --- | --- | --- | --- | --- | --- |')
+for (const f of field) {
+  const ok = f.total > 0 && f.failed === 0 && f.skipped === 0
+  lines.push(`| \`${f.suite}\` | ${f.total} | ${f.passed} | ${f.failed} | ${f.skipped} | ${ok ? 'PASS' : f.total === 0 ? 'FAIL（未執行）' : 'FAIL'} |`)
+}
+lines.push('')
+
 const manual = rows.filter((r) => r.coverage.manual)
 if (manual.length > 0) {
   lines.push('## 需人工驗證的項目（tasks.md 9.2）', '')
@@ -152,4 +175,5 @@ const file = `${REPORT_DIR}/${stamp(started)}_${CHANGE_ID}.md`
 writeFileSync(file, lines.join('\n'))
 console.log(`測試報告：${file}`)
 console.log(`Scenario 通過 ${passed}/${scenarios.length}，失敗 ${failedRows.length}，未執行 ${notRun.length}`)
-process.exit(failedRows.length === 0 && notRun.length === 0 ? 0 : 1)
+console.log(`實測回歸：${fieldOk ? 'PASS' : 'FAIL'}（${field.map((f) => `${f.suite.split('/').pop()} ${f.passed}/${f.total}`).join('、')}）`)
+process.exit(failedRows.length === 0 && notRun.length === 0 && fieldOk ? 0 : 1)
