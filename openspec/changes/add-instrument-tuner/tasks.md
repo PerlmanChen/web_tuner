@@ -1,6 +1,6 @@
 ## 1. 專案設定
 - [x] 1.1 以 pnpm 建立 Vite + React + TypeScript（strict）骨架；加入 eslint、Vitest、React Testing Library、coverage
-- [ ] 1.2 新增 `.gitignore`、由 `BASE_PATH` 驅動的 Vite `base`，以及 `pnpm lint` / `typecheck` / `test` scripts
+- [x] 1.2 新增 `.gitignore`、由 `BASE_PATH` 驅動的 Vite `base`，以及 `pnpm lint` / `typecheck` / `test` scripts
 - [ ] 1.3 產生 SBOM、執行中國來源檢查並記錄結果（SBOM China-origin check: PASS / FAIL）
 
 ## 2. DSP 核心（`src/dsp`）

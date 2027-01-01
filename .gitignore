@@ -7,3 +7,9 @@
 
 # OS
 .DS_Store
+
+# Build / deps
+node_modules/
+dist/
+coverage/
+*.log
