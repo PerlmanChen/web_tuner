@@ -2,7 +2,7 @@ import { useCallback, useMemo, useState } from 'react'
 import type { MicErrorKind } from '../audio/mic'
 import type { MessageKey } from '../data/i18n/catalogs'
 import { useI18n } from '../data/i18n/context'
-import { findInstrument, standardTuning } from '../data/instruments'
+import { findInstrument } from '../data/instruments'
 import type { PipelineConfig } from '../dsp/pipeline'
 import type { UpdateApi } from '../pwa/updates'
 import { useServiceWorkerUpdate } from '../pwa/updates'
@@ -11,7 +11,7 @@ import { type Mode, ModeSwitch } from './ModeSwitch'
 import { Readout } from './Readout'
 import { RefPitchControl } from './RefPitchControl'
 import { StringList } from './StringList'
-import { TuningPicker } from './TuningPicker'
+import { InstrumentPicker } from './InstrumentPicker'
 import type { SettingsApi } from './useSettings'
 import { UpdateNotice } from './UpdateNotice'
 import { type TunerDeps, useTuner } from './useTuner'
@@ -37,8 +37,7 @@ export function TunerScreen({ settingsApi, tunerDeps, updateApi }: Props) {
   const [mode, setMode] = useState<Mode>('chromatic')
   const [manualString, setManualString] = useState<number | null>(null)
 
-  const { instrumentId, tuningId } = settings.selection
-  const selectedTuning = findInstrument(instrumentId)?.tunings.find((t) => t.id === tuningId) ?? null
+  const selectedTuning = findInstrument(settings.instrumentId)?.tuning ?? null
 
   const config = useMemo<PipelineConfig>(
     () => ({
@@ -56,24 +55,13 @@ export function TunerScreen({ settingsApi, tunerDeps, updateApi }: Props) {
 
   const selectInstrument = useCallback(
     (nextId: string) => {
-      const instrument = findInstrument(nextId)
-      if (!instrument) return
+      if (!findInstrument(nextId)) return
       setManualString(null)
-      update((current) => ({
-        ...current,
-        selection: { instrumentId: nextId, tuningId: standardTuning(instrument).id },
-      }))
+      update((current) => ({ ...current, instrumentId: nextId }))
     },
     [update],
   )
 
-  const selectTuning = useCallback(
-    (nextId: string) => {
-      setManualString(null)
-      update((current) => ({ ...current, selection: { ...current.selection, tuningId: nextId } }))
-    },
-    [update],
-  )
 
   return (
     <div className="app">
@@ -121,11 +109,7 @@ export function TunerScreen({ settingsApi, tunerDeps, updateApi }: Props) {
 
           {mode === 'instrument' && (
             <>
-              <TuningPicker
-                settings={settings}
-                onInstrumentChange={selectInstrument}
-                onTuningChange={selectTuning}
-              />
+              <InstrumentPicker instrumentId={settings.instrumentId} onChange={selectInstrument} />
               {selectedTuning && (
                 <StringList
                   tuning={selectedTuning}

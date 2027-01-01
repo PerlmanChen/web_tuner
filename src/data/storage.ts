@@ -1,5 +1,5 @@
 import { DEFAULT_REF_A4 } from '../dsp/note'
-import { DEFAULT_INSTRUMENT_ID, findInstrument, standardTuning } from './instruments'
+import { DEFAULT_INSTRUMENT_ID, findInstrument, tuningId } from './instruments'
 
 export const STORAGE_KEY = 'tuner:v1'
 export const SCHEMA_VERSION = 1
@@ -8,31 +8,31 @@ export const MAX_REF_A4 = 466
 
 export type Lang = 'en' | 'zh-Hant'
 
-export type Selection = { instrumentId: string; tuningId: string }
-
 export type Settings = {
-  selection: Selection
+  instrumentId: string
   refA4: number
   /** null means "not chosen yet": detect from the browser. */
   lang: Lang | null
 }
 
 /**
- * Stored shape. `customTunings` is always written as [] so app versions that still expect
- * the field (before their service worker updates) keep reading the data instead of
- * treating it as corrupt. Custom tunings found in old data are ignored.
+ * Stored shape, unchanged from schema version 1 so app versions whose service worker has
+ * not updated yet keep reading the data instead of treating it as corrupt. `customTunings`
+ * is always written empty, and `selection.tuningId` always names the standard tuning;
+ * custom and alternate tunings found in old data are ignored.
  */
-type StoredData = Settings & { version: number; customTunings: [] }
+type StoredData = {
+  version: number
+  customTunings: []
+  selection: { instrumentId: string; tuningId: string }
+  refA4: number
+  lang: Lang | null
+}
 
 export type LoadStatus = 'empty' | 'ok' | 'corrupt' | 'unavailable'
 
 export function defaultSettings(): Settings {
-  const instrument = findInstrument(DEFAULT_INSTRUMENT_ID)!
-  return {
-    selection: { instrumentId: instrument.id, tuningId: standardTuning(instrument).id },
-    refA4: DEFAULT_REF_A4,
-    lang: null,
-  }
+  return { instrumentId: DEFAULT_INSTRUMENT_ID, refA4: DEFAULT_REF_A4, lang: null }
 }
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null
@@ -53,25 +53,14 @@ export function parseStored(raw: string): Settings | null {
   const { selection, refA4, lang } = data
   if (!isValidRefA4(refA4)) return null
   if (lang !== null && lang !== 'en' && lang !== 'zh-Hant') return null
-  if (!isObject(selection) || typeof selection.instrumentId !== 'string' || typeof selection.tuningId !== 'string') {
-    return null
-  }
+  if (!isObject(selection) || typeof selection.instrumentId !== 'string') return null
 
-  const settings: Settings = {
-    selection: { instrumentId: selection.instrumentId, tuningId: selection.tuningId },
-    refA4,
-    lang,
-  }
-  return { ...settings, selection: resolveSelection(settings) }
+  return { instrumentId: resolveInstrumentId(selection.instrumentId), refA4, lang }
 }
 
-/** Falls back to the instrument's (or default instrument's) standard tuning when the selection is stale. */
-export function resolveSelection(settings: Settings): Selection {
-  const { instrumentId, tuningId } = settings.selection
-  const instrument = findInstrument(instrumentId)
-  if (!instrument) return defaultSettings().selection
-  const exists = instrument.tunings.some((t) => t.id === tuningId)
-  return exists ? { instrumentId, tuningId } : { instrumentId, tuningId: standardTuning(instrument).id }
+/** Falls back to the default instrument when the stored one is unknown. */
+export function resolveInstrumentId(instrumentId: string): string {
+  return findInstrument(instrumentId) ? instrumentId : DEFAULT_INSTRUMENT_ID
 }
 
 export type SettingsStore = {
@@ -124,7 +113,14 @@ export function createSettingsStore(storage: Storage | null = getLocalStorage())
     save(settings) {
       memory = settings
       if (!backing) return
-      const data: StoredData = { version: SCHEMA_VERSION, ...settings, customTunings: [] }
+      const { instrumentId, refA4, lang } = settings
+      const data: StoredData = {
+        version: SCHEMA_VERSION,
+        customTunings: [],
+        selection: { instrumentId, tuningId: tuningId(instrumentId) },
+        refA4,
+        lang,
+      }
       try {
         backing.setItem(STORAGE_KEY, JSON.stringify(data))
         status = 'ok'

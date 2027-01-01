@@ -30,7 +30,7 @@ describe('模式切換', () => {
     const { user, fake } = renderApp()
     expect(screen.getByRole('radio', { name: 'Chromatic' })).toBeChecked()
     expect(screen.queryByRole('group', { name: 'Strings' })).not.toBeInTheDocument()
-    expect(screen.queryByRole('combobox', { name: 'Tuning' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('combobox', { name: 'Instrument' })).not.toBeInTheDocument()
 
     await listen(user)
     fake.emit(fake.sine(330), 0)
@@ -53,7 +53,7 @@ describe('模式切換', () => {
   })
 })
 
-describe('樂器與調弦選單', () => {
+describe('樂器選單', () => {
   it('列出五種樂器', async () => {
     await renderInInstrumentMode()
     const names = within(screen.getByRole('combobox', { name: 'Instrument' }))
@@ -62,34 +62,41 @@ describe('樂器與調弦選單', () => {
     expect(names).toEqual(['Violin', 'Viola', 'Cello', 'Guitar', 'Ukulele'])
   })
 
-  it('選擇 Guitar 時提供五種調弦', async () => {
+  it('選擇 Guitar 時只有標準調弦，沒有調弦選單', async () => {
     await renderInInstrumentMode()
-    const names = within(screen.getByRole('combobox', { name: 'Tuning' }))
-      .getAllByRole('option')
-      .map((o) => o.textContent)
-    expect(names).toEqual(['Standard', 'Drop D', 'DADGAD', 'Open G', 'Half-step down'])
+    expect(screen.queryByRole('combobox', { name: 'Tuning' })).not.toBeInTheDocument()
+    expect(stringNames()).toEqual(['Auto', 'E2', 'A2', 'D3', 'G3', 'B3', 'E4'])
   })
 
-  it('切換樂器會改選該樂器的 Standard 調弦並更新弦清單', async () => {
+  it('切換樂器會更新弦清單並在重新載入後保留', async () => {
     const { user, store } = await renderInInstrumentMode(createSettingsStore())
     await user.selectOptions(screen.getByRole('combobox', { name: 'Instrument' }), 'cello')
     expect(stringNames()).toEqual(['Auto', 'C2', 'G2', 'D3', 'A3'])
-    expect(store.load().selection).toEqual({ instrumentId: 'cello', tuningId: 'cello.standard' })
+    expect(store.load().instrumentId).toBe('cello')
+    cleanup()
+
+    // 模式本身不持久化，重新載入後回到 Chromatic；樂器的選擇仍保留。
+    await renderInInstrumentMode(createSettingsStore())
+    expect(screen.getByRole('combobox', { name: 'Instrument' })).toHaveValue('cello')
+    expect(stringNames()).toEqual(['Auto', 'C2', 'G2', 'D3', 'A3'])
     localStorage.clear()
   })
 
-  it('切換調弦會更新弦清單並在重新載入後保留', async () => {
-    const store = createSettingsStore()
-    const { user } = await renderInInstrumentMode(store)
-    await user.selectOptions(screen.getByRole('combobox', { name: 'Tuning' }), 'guitar.dropD')
-    expect(stringNames()).toEqual(['Auto', 'D2', 'A2', 'D3', 'G3', 'B3', 'E4'])
-    expect(store.load().selection.tuningId).toBe('guitar.dropD')
-    cleanup()
-
-    // 模式本身不持久化，重新載入後回到 Chromatic；樂器與調弦的選擇仍保留。
+  it('舊版資料的替代調弦退回標準調弦，參考音高照常套用', async () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        version: SCHEMA_VERSION,
+        customTunings: [],
+        selection: { instrumentId: 'guitar', tuningId: 'guitar.dropD' },
+        refA4: 432,
+        lang: null,
+      }),
+    )
     await renderInInstrumentMode(createSettingsStore())
-    expect(screen.getByRole('combobox', { name: 'Tuning' })).toHaveValue('guitar.dropD')
-    expect(stringNames()).toEqual(['Auto', 'D2', 'A2', 'D3', 'G3', 'B3', 'E4'])
+    expect(screen.queryByRole('combobox', { name: 'Tuning' })).not.toBeInTheDocument()
+    expect(stringNames()).toEqual(['Auto', 'E2', 'A2', 'D3', 'G3', 'B3', 'E4'])
+    expect(screen.getByRole('spinbutton', { name: 'Reference pitch A4 (Hz)' })).toHaveValue(432)
     localStorage.clear()
   })
 
@@ -105,10 +112,7 @@ describe('樂器與調弦選單', () => {
       }),
     )
     await renderInInstrumentMode(createSettingsStore())
-    const tuning = screen.getByRole('combobox', { name: 'Tuning' })
-    expect(tuning).toHaveValue('guitar.standard')
-    expect(within(tuning).queryByRole('option', { name: 'Low C' })).not.toBeInTheDocument()
-    expect(within(tuning).getAllByRole('group')).toHaveLength(1)
+    expect(screen.queryByRole('option', { name: 'Low C' })).not.toBeInTheDocument()
     expect(stringNames()).toEqual(['Auto', 'E2', 'A2', 'D3', 'G3', 'B3', 'E4'])
     expect(screen.getByRole('spinbutton', { name: 'Reference pitch A4 (Hz)' })).toHaveValue(432)
     localStorage.clear()
@@ -156,10 +160,10 @@ describe('弦清單的自動與手動目標', () => {
     expect(await screen.findByTestId('target')).toHaveTextContent('Target A2')
   })
 
-  it('切換調弦會清除手動選弦', async () => {
+  it('切換樂器會清除手動選弦', async () => {
     const { user } = await renderInInstrumentMode()
     await user.click(screen.getByRole('button', { name: 'Tune string E2' }))
-    await user.selectOptions(screen.getByRole('combobox', { name: 'Tuning' }), 'guitar.dropD')
+    await user.selectOptions(screen.getByRole('combobox', { name: 'Instrument' }), 'cello')
     expect(screen.getByRole('button', { name: 'Auto' })).toHaveAttribute('aria-pressed', 'true')
   })
 })

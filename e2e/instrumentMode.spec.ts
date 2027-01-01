@@ -33,16 +33,15 @@ test.describe('樂器模式與選弦', () => {
     await expect(page.getByTestId('target')).toHaveText('Target A2')
   })
 
-  test('切換樂器與調弦會更新弦清單', async ({ page, fakeMic }, testInfo) => {
+  test('切換樂器會更新弦清單，且沒有調弦選單', async ({ page, fakeMic }, testInfo) => {
     await fakeMic()
     await page.goto('/')
     await page.getByRole('radio', { name: 'Instrument' }).check()
-    await page.getByRole('combobox', { name: 'Tuning' }).selectOption('guitar.dropD')
+    await expect(page.getByRole('combobox', { name: 'Tuning' })).toBeHidden()
     await expect(page.getByRole('button', { name: /Tune string/ })).toHaveCount(6)
-    await expect(page.getByRole('button', { name: 'Tune string D2' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Tune string E2' })).toBeVisible()
 
     await page.getByRole('combobox', { name: 'Instrument' }).selectOption('ukulele')
-    await expect(page.getByRole('combobox', { name: 'Tuning' })).toHaveValue('ukulele.standard')
     await expect(page.getByRole('group', { name: 'Strings' }).getByRole('button')).toHaveText([
       'Auto',
       'G4',

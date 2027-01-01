@@ -42,14 +42,6 @@ export const en = {
   'instrument.guitar': 'Guitar',
   'instrument.ukulele': 'Ukulele',
 
-  'tuning.label': 'Tuning',
-  'tuning.builtIn': 'Presets',
-  'tuning.standard': 'Standard',
-  'tuning.dropD': 'Drop D',
-  'tuning.dadgad': 'DADGAD',
-  'tuning.openG': 'Open G',
-  'tuning.halfStepDown': 'Half-step down',
-  'tuning.baritone': 'Baritone',
 
   'strings.label': 'Strings',
   'strings.auto': 'Auto',
@@ -117,14 +109,6 @@ export const zhHant: Catalog = {
   'instrument.guitar': '吉他',
   'instrument.ukulele': '烏克麗麗',
 
-  'tuning.label': '調弦',
-  'tuning.builtIn': '內建',
-  'tuning.standard': '標準',
-  'tuning.dropD': 'Drop D',
-  'tuning.dadgad': 'DADGAD',
-  'tuning.openG': 'Open G',
-  'tuning.halfStepDown': '降半音',
-  'tuning.baritone': '上低音',
 
   'strings.label': '琴弦',
   'strings.auto': '自動',

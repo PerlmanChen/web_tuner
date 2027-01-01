@@ -50,7 +50,7 @@ export const SCENARIO_COVERAGE: Record<string, Coverage> = {
     tests: ['繁體中文缺少 key 時退回英文', '兩份語系檔都沒有時退回 key'],
   },
   'i18n | 完整翻譯 | Key 對等': {
-    tests: ['英文與繁體中文的 key 一致', '翻譯所有內建樂器與調弦名稱', '兩種語言的 placeholder 一致'],
+    tests: ['英文與繁體中文的 key 一致', '翻譯所有內建樂器名稱', '兩種語言的 placeholder 一致'],
   },
   'i18n | 完整翻譯 | 選單與頁面翻譯': { pending: '4.1' },
   'i18n | 文件語言 | 語言變更': {
@@ -59,16 +59,25 @@ export const SCENARIO_COVERAGE: Record<string, Coverage> = {
 
   // instrument-tunings
   'instrument-tunings | 內建樂器與調弦 | 樂器清單': { pending: '4.1' },
-  'instrument-tunings | 內建樂器與調弦 | 吉他調弦': { pending: '2.3' },
+  'instrument-tunings | 內建樂器與調弦 | 吉他調弦': {
+    tests: ['吉他只有標準調弦', '選擇 Guitar 時只有標準調弦，沒有調弦選單', '切換樂器會更新弦清單，且沒有調弦選單'],
+  },
   'instrument-tunings | 內建樂器與調弦 | 烏克麗麗 re-entrant 順序': {
     tests: ['維持烏克麗麗 re-entrant 順序 G4 C4 E4 A4', '烏克麗麗以 G4 C4 E4 A4 的順序顯示'],
   },
   'instrument-tunings | 內建樂器與調弦 | 預設樂器': { pending: '2.5' },
-  'instrument-tunings | 持久化 | 重新載入': { pending: '2.3' },
+  'instrument-tunings | 持久化 | 重新載入': {
+    tests: ['重新載入後還原選取的樂器', '切換樂器會更新弦清單並在重新載入後保留'],
+  },
   'instrument-tunings | 持久化 | 儲存資料損毀': {
     tests: ['%s 時退回預設值且載入時不覆寫', '沒有變更就不儲存，保留損毀的資料', '設定損毀或 storage 無法使用時顯示提醒'],
   },
-  'instrument-tunings | 持久化 | 舊版資料的替代調弦': { pending: '2.3' },
+  'instrument-tunings | 持久化 | 舊版資料的替代調弦': {
+    tests: [
+      '舊版資料的替代調弦退回標準調弦，參考音高照常套用',
+      '寫入時維持舊版可讀的格式：空的 customTunings 與標準調弦 selection',
+    ],
+  },
   'instrument-tunings | 持久化 | 舊版資料的自訂調弦': {
     tests: ['舊版資料的自訂調弦被忽略，選取中的自訂調弦退回標準調弦', '舊版資料的自訂調弦不會出現，並改選該樂器的標準調弦', '舊版資料的自訂調弦格式錯誤也不影響其他設定'],
   },

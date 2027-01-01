@@ -59,10 +59,10 @@ test.describe('鍵盤操作', () => {
     await expect(page.getByRole('radio', { name: 'Instrument' })).toBeChecked()
     expect((await focused()).tag).toBe('input')
 
-    // 以 Tab 走訪，確認樂器、調弦與琴弦控制項都能聚焦
+    // 以 Tab 走訪，確認樂器與琴弦控制項都能聚焦
     await page.getByRole('combobox', { name: 'Instrument' }).focus()
     await page.keyboard.press('Tab')
-    await expect(page.getByRole('combobox', { name: 'Tuning' })).toBeFocused()
+    await expect(page.getByRole('button', { name: 'Auto' })).toBeFocused()
 
     await page.getByRole('button', { name: 'Tune string E2' }).focus()
     await page.keyboard.press('Enter')
