@@ -12,7 +12,7 @@
 
 ## 3. 資料與儲存（`src/data`）
 - [x] 3.1 定義樂器與內建調弦（小提琴、中提琴、大提琴、吉他、烏克麗麗），並以測試驗證推導出的標籤與頻率
-- [ ] 3.2 實作有版本的 localStorage store，含驗證、資料損毀時的 fallback 與記憶體 fallback，並附測試
+- [x] 3.2 實作有版本的 localStorage store，含驗證、資料損毀時的 fallback 與記憶體 fallback，並附測試
 - [ ] 3.3 實作自訂調弦的建立／重新命名／刪除／從內建複製邏輯與音高範圍驗證，並附測試
 
 ## 4. 音訊 adapter（`src/audio`）

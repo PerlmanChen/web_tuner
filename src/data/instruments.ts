@@ -11,6 +11,17 @@ export type Tuning = {
   builtIn: boolean
 }
 
+export type CustomTuning = Tuning & { instrumentId: string; name: string; builtIn: false }
+
+/** Supported pitch range for custom tuning strings. */
+export const MIN_PITCH_HZ = 16
+export const MAX_PITCH_HZ = 4200
+
+export function isPitchInRange(midi: number, refA4: number): boolean {
+  const hz = noteToHz(midi, refA4)
+  return Number.isInteger(midi) && hz >= MIN_PITCH_HZ && hz <= MAX_PITCH_HZ
+}
+
 export type Instrument = {
   id: string
   nameKey: string
