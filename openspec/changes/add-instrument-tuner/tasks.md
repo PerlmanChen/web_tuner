@@ -4,7 +4,7 @@
 - [x] 1.3 產生 SBOM、執行中國來源檢查並記錄結果（SBOM China-origin check: PASS / FAIL）
 
 ## 2. DSP 核心（`src/dsp`）
-- [ ] 2.1 實作 `hzToNote` / `noteToHz`，含參考音高與 cents 計算，並附測試
+- [x] 2.1 實作 `hzToNote` / `noteToHz`，含參考音高與 cents 計算，並附測試
 - [ ] 2.2 實作 MPM 音高偵測器，含範圍限制、靜音與 clarity 門檻，並以合成訊號測試（sine、sawtooth、弱基頻、noise、C2）
 - [ ] 2.3 實作平滑處理（median + EMA），並附測試
 - [ ] 2.4 實作含 hysteresis 的最近弦選擇，並附測試
