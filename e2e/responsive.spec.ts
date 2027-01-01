@@ -6,6 +6,10 @@ const noHorizontalScroll = (page: import('@playwright/test').Page) =>
 const noVerticalScroll = (page: import('@playwright/test').Page) =>
   page.evaluate(() => document.documentElement.scrollHeight <= document.documentElement.clientHeight + 1)
 
+/** 假麥克風播放 110 Hz（A2），對應吉他弦，所以明確選擇吉他。 */
+const selectGuitar = (page: import('@playwright/test').Page) =>
+  page.getByRole('combobox', { name: 'Instrument' }).selectOption('guitar')
+
 test.describe('平板與桌機版面', () => {
   test.beforeEach(async ({ fakeMic }) => {
     await fakeMic({ hz: 110 })
@@ -32,6 +36,7 @@ test.describe('平板與桌機版面', () => {
   test('桌機寬螢幕版面', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/')
+    await selectGuitar(page)
     await page.getByRole('button', { name: 'Start' }).click()
     await expect(page.getByTestId('target')).toHaveText('Target A2')
     expect(await noVerticalScroll(page)).toBe(true)
@@ -43,6 +48,7 @@ test.describe('鍵盤操作', () => {
   test('以鍵盤可操作 Start/Stop、樂器與琴弦', async ({ page, fakeMic }, testInfo) => {
     await fakeMic({ hz: 110 })
     await page.goto('/')
+    await selectGuitar(page)
 
     // 以 Tab 走訪，確認樂器與琴弦控制項都能聚焦
     await page.getByRole('combobox', { name: 'Instrument' }).focus()

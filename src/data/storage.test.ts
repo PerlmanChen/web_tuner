@@ -51,8 +51,8 @@ const stored = (overrides: Record<string, unknown> = {}) =>
   })
 
 describe('defaultSettings', () => {
-  it('預設為 Guitar、A4 = 440 Hz 且未選語言', () => {
-    expect(defaultSettings()).toEqual({ instrumentId: 'guitar', refA4: 440, lang: null })
+  it('預設為 Violin、A4 = 440 Hz 且未選語言', () => {
+    expect(defaultSettings()).toEqual({ instrumentId: 'violin', refA4: 440, lang: null })
   })
 })
 
@@ -195,7 +195,7 @@ describe('parseStored', () => {
 
 describe('resolveInstrumentId', () => {
   it('未知樂器退回預設樂器', () => {
-    expect(resolveInstrumentId('bass')).toBe('guitar')
+    expect(resolveInstrumentId('bass')).toBe('violin')
     expect(resolveInstrumentId('cello')).toBe('cello')
   })
 })

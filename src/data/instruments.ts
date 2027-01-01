@@ -36,7 +36,7 @@ export const INSTRUMENTS: readonly Instrument[] = [
   instrument('ukulele', 'instrument.ukulele', 'G4 C4 E4 A4'),
 ]
 
-export const DEFAULT_INSTRUMENT_ID = 'guitar'
+export const DEFAULT_INSTRUMENT_ID = 'violin'
 
 export function findInstrument(id: string): Instrument | undefined {
   return INSTRUMENTS.find((i) => i.id === id)

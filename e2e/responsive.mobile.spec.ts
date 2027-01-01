@@ -26,6 +26,8 @@ test.describe('手機直向版面', () => {
   test.beforeEach(async ({ page, fakeMic }) => {
     await fakeMic({ hz: 110 })
     await page.goto('/')
+    // 假麥克風播放 110 Hz（A2），對應吉他弦
+    await page.getByRole('combobox', { name: 'Instrument' }).selectOption('guitar')
   })
 
   test('360 px 寬不需水平捲動就能操作所有控制項', async ({ page }, testInfo) => {

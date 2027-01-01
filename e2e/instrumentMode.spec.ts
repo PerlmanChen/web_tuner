@@ -3,10 +3,29 @@ import { expect, shot, test } from './fixtures'
 /** Equal-tempered frequency at A4 = 440 Hz. */
 const hz = (midi: number) => 440 * 2 ** ((midi - 69) / 12)
 
+/** 讀數以目前樂器的弦為基準，所以需要特定弦的案例都明確選擇樂器。 */
+const selectInstrument = (page: import('@playwright/test').Page, id: string) =>
+  page.getByRole('combobox', { name: 'Instrument' }).selectOption(id)
+
 test.describe('樂器模式與選弦', () => {
+  test('第一次開啟時預設為 Violin', async ({ page, fakeMic }, testInfo) => {
+    await fakeMic()
+    await page.goto('/')
+    await expect(page.getByRole('combobox', { name: 'Instrument' })).toHaveValue('violin')
+    await expect(page.getByRole('group', { name: 'Strings' }).getByRole('button')).toHaveText([
+      'Auto',
+      'G3',
+      'D4',
+      'A4',
+      'E5',
+    ])
+    await shot(page, testInfo, '預設小提琴')
+  })
+
   test('自動選弦會標示最接近的弦', async ({ page, fakeMic }, testInfo) => {
     await fakeMic({ hz: hz(50) }) // D3
     await page.goto('/')
+    await selectInstrument(page, 'guitar')
     await page.getByRole('button', { name: 'Start' }).click()
 
     const d3 = page.getByRole('button', { name: 'Tune string D3' })
@@ -18,6 +37,7 @@ test.describe('樂器模式與選弦', () => {
   test('手動選弦後以該弦為基準，按 Auto 可還原', async ({ page, fakeMic }, testInfo) => {
     await fakeMic({ hz: hz(45) }) // A2
     await page.goto('/')
+    await selectInstrument(page, 'guitar')
     await page.getByRole('button', { name: 'Start' }).click()
     await expect(page.getByTestId('target')).toHaveText('Target A2')
 
@@ -34,6 +54,7 @@ test.describe('樂器模式與選弦', () => {
   test('切換樂器會更新弦清單，且沒有調弦選單', async ({ page, fakeMic }, testInfo) => {
     await fakeMic()
     await page.goto('/')
+    await selectInstrument(page, 'guitar')
     await expect(page.getByRole('combobox', { name: 'Tuning' })).toBeHidden()
     await expect(page.getByRole('button', { name: /Tune string/ })).toHaveCount(6)
     await expect(page.getByRole('button', { name: 'Tune string E2' })).toBeVisible()
@@ -52,6 +73,7 @@ test.describe('樂器模式與選弦', () => {
   test('沒有模式切換，讀數一律以最近的弦為基準', async ({ page, fakeMic }, testInfo) => {
     await fakeMic({ hz: 330 })
     await page.goto('/')
+    await selectInstrument(page, 'guitar')
     await expect(page.getByRole('radio', { name: 'Chromatic' })).toBeHidden()
     await expect(page.getByRole('group', { name: 'Strings' })).toBeVisible()
 

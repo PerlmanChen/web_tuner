@@ -65,7 +65,9 @@ export const SCENARIO_COVERAGE: Record<string, Coverage> = {
   'instrument-tunings | 內建樂器與調弦 | 烏克麗麗 re-entrant 順序': {
     tests: ['維持烏克麗麗 re-entrant 順序 G4 C4 E4 A4', '烏克麗麗以 G4 C4 E4 A4 的順序顯示'],
   },
-  'instrument-tunings | 內建樂器與調弦 | 預設樂器': { pending: '2.5' },
+  'instrument-tunings | 內建樂器與調弦 | 預設樂器': {
+    tests: ['第一次開啟時預設為 Violin', '預設為 Violin、A4 = 440 Hz 且未選語言', '未知樂器退回預設樂器'],
+  },
   'instrument-tunings | 持久化 | 重新載入': {
     tests: ['重新載入後還原選取的樂器', '切換樂器會更新弦清單並在重新載入後保留'],
   },

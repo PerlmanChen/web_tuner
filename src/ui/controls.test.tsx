@@ -14,6 +14,10 @@ function renderApp(store: SettingsStore = createSettingsStore(null), fake = fake
 const strings = () => within(screen.getByRole('group', { name: 'Strings' })).getAllByRole('button')
 const stringNames = () => strings().map((b) => b.textContent)
 
+/** 讀數以目前樂器的弦為基準，所以需要特定弦的案例都明確選擇樂器。 */
+const selectInstrument = (user: ReturnType<typeof userEvent.setup>, id: string) =>
+  user.selectOptions(screen.getByRole('combobox', { name: 'Instrument' }), id)
+
 async function listen(user: ReturnType<typeof userEvent.setup>) {
   await user.click(screen.getByRole('button', { name: 'Start' }))
 }
@@ -27,14 +31,17 @@ describe('調音模式', () => {
     expect(screen.getByRole('combobox', { name: 'Instrument' })).toBeInTheDocument()
     expect(screen.getByRole('group', { name: 'Strings' })).toBeInTheDocument()
 
+    await selectInstrument(user, 'guitar')
     await listen(user)
     for (let i = 0; i < 5; i++) fake.emit(fake.sine(330), i * 16)
+    // E4 是吉他的第 6 弦，所以 330 Hz 以 E4 為基準，而不是半音階的最近音
     expect(await screen.findByTestId('note')).toHaveTextContent('E4')
     expect(screen.getByTestId('target')).toHaveTextContent('Target E4')
   })
 
   it('Instrument 模式以目標弦為基準顯示偏差', async () => {
     const { user, fake } = renderApp()
+    await selectInstrument(user, 'guitar')
     await listen(user)
     for (let i = 0; i < 5; i++) fake.emit(fake.sine(noteToHz(50)), i * 16) // D3
     expect(await screen.findByTestId('target')).toHaveTextContent('Target D3')
@@ -50,8 +57,16 @@ describe('樂器選單', () => {
     expect(names).toEqual(['Violin', 'Viola', 'Cello', 'Guitar', 'Ukulele'])
   })
 
+  it('第一次開啟時預設為 Violin', () => {
+    localStorage.clear()
+    renderApp(createSettingsStore())
+    expect(screen.getByRole('combobox', { name: 'Instrument' })).toHaveValue('violin')
+    expect(stringNames()).toEqual(['Auto', 'G3', 'D4', 'A4', 'E5'])
+  })
+
   it('選擇 Guitar 時只有標準調弦，沒有調弦選單', async () => {
-    renderApp()
+    const { user } = renderApp()
+    await selectInstrument(user, 'guitar')
     expect(screen.queryByRole('combobox', { name: 'Tuning' })).not.toBeInTheDocument()
     expect(stringNames()).toEqual(['Auto', 'E2', 'A2', 'D3', 'G3', 'B3', 'E4'])
   })
@@ -116,6 +131,7 @@ describe('樂器選單', () => {
 describe('弦清單的自動與手動目標', () => {
   it('自動模式下標示偵測到的目標弦', async () => {
     const { user, fake } = renderApp()
+    await selectInstrument(user, 'guitar')
     await listen(user)
     for (let i = 0; i < 5; i++) fake.emit(fake.sine(noteToHz(50)), i * 16) // D3
 
@@ -127,6 +143,7 @@ describe('弦清單的自動與手動目標', () => {
 
   it('手動選弦後不論哪條最近都以該弦為基準', async () => {
     const { user, fake } = renderApp()
+    await selectInstrument(user, 'guitar')
     await listen(user)
     await user.click(screen.getByRole('button', { name: 'Tune string E2' }))
     expect(screen.getByRole('button', { name: 'Tune string E2' })).toHaveAttribute('aria-pressed', 'true')
@@ -140,6 +157,7 @@ describe('弦清單的自動與手動目標', () => {
 
   it('按 Auto 回到自動選弦', async () => {
     const { user, fake } = renderApp()
+    await selectInstrument(user, 'guitar')
     await listen(user)
     await user.click(screen.getByRole('button', { name: 'Tune string E2' }))
     await user.click(screen.getByRole('button', { name: 'Auto' }))
@@ -150,6 +168,7 @@ describe('弦清單的自動與手動目標', () => {
 
   it('切換樂器會清除手動選弦', async () => {
     const { user } = renderApp()
+    await selectInstrument(user, 'guitar')
     await user.click(screen.getByRole('button', { name: 'Tune string E2' }))
     await user.selectOptions(screen.getByRole('combobox', { name: 'Instrument' }), 'cello')
     expect(screen.getByRole('button', { name: 'Auto' })).toHaveAttribute('aria-pressed', 'true')

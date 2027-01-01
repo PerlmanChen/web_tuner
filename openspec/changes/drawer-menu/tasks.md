@@ -8,7 +8,7 @@
 - [x] 2.2 移除自訂調弦：刪除 `CustomTuningEditor`、`TuningManager`、`data/customTunings.ts` 與 `e2e/customTuning.spec.ts`、對應測試與語系 key；`parseStored` 忽略 `customTunings`、寫入時輸出 `customTunings: []`；補「舊版資料的自訂調弦」「自訂低音調弦」的測試
 - [x] 2.3 移除替代調弦與調弦選單：`INSTRUMENTS` 每種樂器只留標準調弦，刪除 `TuningPicker` 與 `tuning.*` 語系 key（含降記號標籤邏輯）；`Settings` 改為以 `instrumentId` 為主，寫入時輸出標準調弦的 `selection`；補「吉他調弦」「舊版資料的替代調弦」「重新載入（Cello）」的單元與 e2e 測試
 - [x] 2.4 移除半音階模式：刪除 `ModeSwitch`、`PipelineConfig.tuning` 的 `null` 分支與 `CHROMATIC_RANGE`；補「半音階（Violin 330 Hz → D4）」「大提琴 C 弦」「切換樂器後套用新範圍」的測試；確認實測回歸（`field.required`、`field.pizzicato`、`field.bowed`）全數 PASS 且結果不變
-- [ ] 2.5 預設樂器改為小提琴：`DEFAULT_INSTRUMENT_ID = 'violin'`，依賴預設吉他的單元與 e2e 測試改為明確選擇樂器；補「預設樂器」測試
+- [x] 2.5 預設樂器改為小提琴：`DEFAULT_INSTRUMENT_ID = 'violin'`，依賴預設吉他的單元與 e2e 測試改為明確選擇樂器；補「預設樂器」測試
 
 ## 3. UI framework
 
