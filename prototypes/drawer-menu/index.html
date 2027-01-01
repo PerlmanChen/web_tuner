@@ -98,6 +98,9 @@
         position: fixed; inset: 0; z-index: 10; background: var(--bg); display: flex; flex-direction: column;
         padding-bottom: env(safe-area-inset-bottom); animation: enter 160ms ease;
       }
+      /* 功能頁面：取代調音畫面顯示，不疊在上面 */
+      .screen.page { position: static; inset: auto; z-index: auto; min-height: 100dvh; animation: none; }
+      .bar h1:focus, .bar h2:focus { outline: none; }
       @keyframes enter { from { opacity: 0; transform: translateY(8px); } }
       @media (prefers-reduced-motion: reduce) { .screen { animation: none; } }
       .screen-body { overflow-y: auto; padding: 0.25rem 0.9rem 1.5rem; width: min(100%, 560px); margin-inline: auto; display: grid; gap: 1rem; align-content: start; }
@@ -143,8 +146,30 @@
         #menu-screen .menu-item { background: transparent; border-color: transparent; min-height: 52px; }
         #menu-screen .menu-item:hover { background: var(--surface-2); }
         #menu-screen .menu-item[aria-current='page'] { background: var(--surface-2); border-color: transparent; box-shadow: inset 3px 0 0 var(--accent); }
-        #menu-screen .menu-item .chev, #menu-close, #menu-button, [data-back], #settings-back { display: none !important; }
+        #menu-screen .menu-item .chev, #menu-close, .menu-open { display: none !important; }
         .screen .bar h2 { font-size: 1.2rem; }
+      }
+
+      #menu-collapse { display: none; }
+      @media (min-width: 900px) {
+        body { transition: grid-template-columns 180ms ease; }
+        #menu-collapse { display: grid; background: transparent; }
+        #menu-collapse svg { transition: transform 180ms ease; }
+
+        /* 收合：只剩圖示。文字改為視覺隱藏，螢幕閱讀器仍讀得到項目名稱 */
+        body.menu-collapsed { grid-template-columns: 72px 1fr; }
+        body.menu-collapsed #menu-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+        body.menu-collapsed #menu-screen .bar { justify-content: center; padding-inline: 0; }
+        body.menu-collapsed #menu-collapse svg { transform: rotate(180deg); }
+        body.menu-collapsed #menu-screen .screen-body { padding-inline: 0.5rem; }
+        body.menu-collapsed #menu-screen .menu-item { justify-content: center; padding-inline: 0; gap: 0; }
+        body.menu-collapsed #menu-screen .menu-text {
+          position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+        }
+        body.menu-collapsed #menu-screen .menu-icon { font-size: 1.35rem; width: auto; }
+      }
+      @media (min-width: 900px) and (prefers-reduced-motion: reduce) {
+        body, #menu-collapse svg { transition: none; }
       }
 
       /* 原型控制（不屬於設計） */
@@ -167,10 +192,10 @@
   <body>
     <div class="app" id="app">
       <header class="bar">
-        <button type="button" class="icon-button" id="menu-button" aria-haspopup="dialog" aria-controls="menu-screen" data-i18n-label="menu.open">
+        <button type="button" class="icon-button menu-open" id="menu-button" aria-haspopup="dialog" aria-controls="menu-screen" aria-expanded="false" data-i18n-label="menu.open">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
         </button>
-        <h1 id="app-title"></h1>
+        <h1 id="app-title" tabindex="-1"></h1>
       </header>
 
       <main class="main">
@@ -205,6 +230,9 @@
     <section class="screen" id="menu-screen" role="dialog" aria-modal="true" aria-labelledby="menu-title" hidden>
       <header class="bar">
         <h2 id="menu-title"></h2>
+        <button type="button" class="icon-button" id="menu-collapse" aria-expanded="true" aria-controls="menu-nav">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg>
+        </button>
         <button type="button" class="icon-button" id="menu-close" data-i18n-label="menu.close">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
         </button>
@@ -235,27 +263,33 @@
     </section>
 
     <!-- 音階、和弦（佔位） -->
-    <section class="screen" id="scales-screen" role="dialog" aria-modal="true" aria-labelledby="scales-title" hidden>
+    <section class="screen page" id="scales-screen" aria-labelledby="scales-title" hidden>
       <header class="bar">
-        <button type="button" class="back" data-back><span aria-hidden="true">‹</span> <span data-i18n="menu.title">選單</span></button>
-        <h2 id="scales-title" data-i18n="item.scales">音階</h2>
+        <button type="button" class="icon-button menu-open" aria-haspopup="dialog" aria-controls="menu-screen" aria-expanded="false" data-i18n-label="menu.open">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        </button>
+        <h2 id="scales-title" tabindex="-1" data-i18n="item.scales">音階</h2>
       </header>
       <div class="screen-body"><p class="placeholder" tabindex="-1" data-i18n="placeholder">此功能即將推出。</p></div>
     </section>
 
-    <section class="screen" id="chords-screen" role="dialog" aria-modal="true" aria-labelledby="chords-title" hidden>
+    <section class="screen page" id="chords-screen" aria-labelledby="chords-title" hidden>
       <header class="bar">
-        <button type="button" class="back" data-back><span aria-hidden="true">‹</span> <span data-i18n="menu.title">選單</span></button>
-        <h2 id="chords-title" data-i18n="item.chords">和弦</h2>
+        <button type="button" class="icon-button menu-open" aria-haspopup="dialog" aria-controls="menu-screen" aria-expanded="false" data-i18n-label="menu.open">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        </button>
+        <h2 id="chords-title" tabindex="-1" data-i18n="item.chords">和弦</h2>
       </header>
       <div class="screen-body"><p class="placeholder" tabindex="-1" data-i18n="placeholder">此功能即將推出。</p></div>
     </section>
 
     <!-- 設定（全頁） -->
-    <section class="screen" id="settings-screen" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+    <section class="screen page" id="settings-screen" aria-labelledby="settings-title" hidden>
       <header class="bar">
-        <button type="button" class="back" id="settings-back"><span aria-hidden="true">‹</span> <span id="settings-back-text"></span></button>
-        <h2 id="settings-title" data-i18n="item.settings">設定</h2>
+        <button type="button" class="icon-button menu-open" aria-haspopup="dialog" aria-controls="menu-screen" aria-expanded="false" data-i18n-label="menu.open">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        </button>
+        <h2 id="settings-title" tabindex="-1" data-i18n="item.settings">設定</h2>
       </header>
       <div class="screen-body">
         <section class="section">
@@ -314,7 +348,7 @@
       }
       const I18N = {
         'zh-Hant': {
-          'app.title': '調音器', 'menu.open': '開啟選單', 'menu.close': '關閉選單', 'menu.title': '選單',
+          'app.title': '調音器', 'menu.collapse': '收合選單', 'menu.expand': '展開選單', 'menu.open': '開啟選單', 'menu.close': '關閉選單', 'menu.title': '選單',
           'item.tuner': '調音', 'item.scales': '音階', 'item.chords': '和弦', 'item.pending': '即將推出', placeholder: '此功能即將推出。', 'item.settings': '設定', 'item.settings.sub': '樂器・參考音高・語言',
           'section.instrument': '樂器', 'section.ref': '參考音高', 'section.lang': '語言',
           'ref.label': 'A4（Hz）', 'ref.reset': '重設', 'ref.clamped': '參考音高須介於 415 到 466 Hz，已設為 {v} Hz。',
@@ -323,7 +357,7 @@
           up: '↑ 調高', down: '↓ 調低', flat: '♭ 偏低', sharp: '偏高 ♯', auto: '自動', gauge: '音準偏差', strings: '琴弦',
         },
         en: {
-          'app.title': 'Tuner', 'menu.open': 'Open menu', 'menu.close': 'Close menu', 'menu.title': 'Menu',
+          'app.title': 'Tuner', 'menu.collapse': 'Collapse menu', 'menu.expand': 'Expand menu', 'menu.open': 'Open menu', 'menu.close': 'Close menu', 'menu.title': 'Menu',
           'item.tuner': 'Tuner', 'item.scales': 'Scales', 'item.chords': 'Chords', 'item.pending': 'Coming soon', placeholder: 'This feature is coming soon.', 'item.settings': 'Settings', 'item.settings.sub': 'Instrument · reference pitch · language',
           'section.instrument': 'Instrument', 'section.ref': 'Reference pitch', 'section.lang': 'Language',
           'ref.label': 'A4 (Hz)', 'ref.reset': 'Reset', 'ref.clamped': 'The reference pitch must be 415–466 Hz. It was set to {v} Hz.',
@@ -346,86 +380,98 @@
         .join('')
       { const [x1, y1] = pt(-5, 92); const [x2, y2] = pt(5, 92); $('zone').setAttribute('d', `M ${x1} ${y1} A 92 92 0 0 1 ${x2} ${y2}`) }
 
-      // ---------- 全頁畫面堆疊 ----------
-      // stack 記錄目前開著的畫面（由下到上）；返回與 Esc 都只關最上層，焦點回到開啟它的按鈕
-      const stack = []
+      // ---------- 導覽 ----------
+      // route：目前使用的功能。小螢幕的選單是疊在上面的全頁；選了項目就關閉選單並切換頁面。
       const WIDE = matchMedia('(min-width: 900px)')
-      // 桌機：目前在 side menu 選取的頁面（tuner / scales / chords / settings）
+      const ROUTES = ['tuner', 'scales', 'chords', 'settings']
+      const ITEM = { tuner: 'item-tuner', scales: 'item-scales', chords: 'item-chords', settings: 'item-settings' }
+      const PAGE = { tuner: 'app', scales: 'scales-screen', chords: 'chords-screen', settings: 'settings-screen' }
+      const HEADING = { tuner: 'app-title', scales: 'scales-title', chords: 'chords-title', settings: 'settings-title' }
       let route = 'tuner'
-      const ROUTE_ITEM = { tuner: 'item-tuner', scales: 'item-scales', chords: 'item-chords', settings: 'item-settings' }
-      function goRoute(next, focusContent = true) {
-        route = next
-        sync()
-        if (!focusContent) return
-        const target = next === 'tuner' ? $('start') : $(`${next}-screen`).querySelector('select, input, .placeholder')
-        setTimeout(() => target?.focus?.(), 30)
-      }
-      function open(screenId, opener) {
-        if (WIDE.matches) { goRoute(screenId.replace('-screen', '')); return }
-        stack.push({ id: screenId, opener })
-        sync()
-        setTimeout(() => $(screenId).querySelector('.back, .icon-button, .menu-item')?.focus(), 30)
-      }
-      function back() {
-        const top = stack.pop()
-        sync()
-        top?.opener?.focus()
-      }
-      function closeAll() {
-        if (WIDE.matches) { goRoute('tuner'); return }
-        const first = stack[0]
-        stack.length = 0
-        sync()
-        first?.opener?.focus()
-      }
+      let menuOpen = false
+      let menuOpener = null
+
       function sync() {
         const wide = WIDE.matches
         $('menu-title').textContent = t(wide ? 'app.title' : 'menu.title')
-        // 桌機側欄已顯示 App 名稱，主畫面改標示目前頁面
         $('app-title').textContent = t(wide ? 'item.tuner' : 'app.title')
-        // 桌機的 side menu 與內容頁都不是對話框
-        for (const id of ['menu-screen', 'scales-screen', 'chords-screen', 'settings-screen']) {
-          const el = $(id)
-          if (wide) { el.removeAttribute('role'); el.removeAttribute('aria-modal') }
-          else { el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true') }
+
+        // 目前使用的功能在選單中 highlight
+        for (const r of ROUTES) {
+          if (r === route) $(ITEM[r]).setAttribute('aria-current', 'page')
+          else $(ITEM[r]).removeAttribute('aria-current')
+          $(PAGE[r]).hidden = r !== route
         }
-        for (const [r, item] of Object.entries(ROUTE_ITEM)) {
-          if (wide ? route === r : r === 'tuner') $(item).setAttribute('aria-current', 'page')
-          else $(item).removeAttribute('aria-current')
-        }
+
+        const menu = $('menu-screen')
         if (wide) {
-          $('menu-screen').hidden = false
-          for (const r of ['scales', 'chords', 'settings']) $(`${r}-screen`).hidden = route !== r
-          $('app').hidden = route !== 'tuner'
-          $('app').inert = false
-          return
+          menu.hidden = false
+          menu.removeAttribute('role'); menu.removeAttribute('aria-modal')
+        } else {
+          menu.hidden = !menuOpen
+          menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-modal', 'true')
         }
-        $('app').hidden = false
-        for (const id of ['menu-screen', 'scales-screen', 'chords-screen', 'settings-screen']) $(id).hidden = !stack.some((s) => s.id === id)
-        $('app').inert = stack.length > 0
-        // 設定的返回鍵：從選單進來顯示「選單」，從主畫面直接進來顯示「調音」
-        const fromMenu = stack.some((s) => s.id === 'menu-screen')
-        $('settings-back-text').textContent = t(fromMenu ? 'menu.title' : 'item.tuner')
+        // 小螢幕選單打開時，背後的頁面不可操作
+        for (const r of ROUTES) $(PAGE[r]).inert = !wide && menuOpen
+        document.querySelectorAll('.menu-open').forEach((b) => b.setAttribute('aria-expanded', String(!wide && menuOpen)))
+        if (typeof applyCollapse === 'function') applyCollapse()
       }
 
-      $('menu-button').onclick = () => open('menu-screen', $('menu-button'))
-      $('menu-close').onclick = back
-      $('item-tuner').onclick = closeAll
-      $('item-settings').onclick = () => open('settings-screen', $('item-settings'))
-      $('item-scales').onclick = () => open('scales-screen', $('item-scales'))
-      $('item-chords').onclick = () => open('chords-screen', $('item-chords'))
-      document.querySelectorAll('[data-back]').forEach((b) => (b.onclick = back))
-      $('summary').onclick = () => open('settings-screen', $('summary'))
-      $('settings-back').onclick = back
-      // 切換桌機與窄螢幕時重設狀態，回到調音畫面
-      WIDE.addEventListener('change', () => { stack.length = 0; route = 'tuner'; sync() })
+      function openMenu(opener) {
+        menuOpen = true
+        menuOpener = opener
+        sync()
+        // 焦點直接落在目前使用的功能
+        setTimeout(() => $(ITEM[route]).focus(), 30)
+      }
+
+      function closeMenu() {
+        menuOpen = false
+        sync()
+        menuOpener?.focus()
+      }
+
+      function select(next) {
+        route = next
+        menuOpen = false
+        sync()
+        // 換頁後把焦點移到新頁面的標題，螢幕閱讀器會讀出目前頁面
+        setTimeout(() => $(HEADING[next]).focus(), 30)
+      }
+
+      const COLLAPSE_KEY = 'proto:menuCollapsed'
+      let collapsed = localStorage.getItem(COLLAPSE_KEY) === '1'
+      function applyCollapse() {
+        document.body.classList.toggle('menu-collapsed', collapsed)
+        const b = $('menu-collapse')
+        b.setAttribute('aria-expanded', String(!collapsed))
+        b.setAttribute('aria-label', t(collapsed ? 'menu.expand' : 'menu.collapse'))
+        b.title = t(collapsed ? 'menu.expand' : 'menu.collapse')
+        // 收合時滑鼠移到圖示上顯示項目名稱
+        for (const r of ROUTES) {
+          const item = $(ITEM[r])
+          if (collapsed) item.title = item.querySelector('.menu-text > span').textContent
+          else item.removeAttribute('title')
+        }
+      }
+      $('menu-collapse').onclick = () => {
+        collapsed = !collapsed
+        localStorage.setItem(COLLAPSE_KEY, collapsed ? '1' : '0')
+        applyCollapse()
+      }
+
+      document.querySelectorAll('.menu-open').forEach((b) => (b.onclick = () => openMenu(b)))
+      $('menu-close').onclick = closeMenu
+      for (const r of ROUTES) $(ITEM[r]).onclick = () => select(r)
+      $('summary').onclick = () => select('settings')
+
+      WIDE.addEventListener('change', () => { menuOpen = false; sync() })
 
       document.addEventListener('keydown', (e) => {
-        if (WIDE.matches || !stack.length) return
-        const top = $(stack.at(-1).id)
-        if (e.key === 'Escape') { e.preventDefault(); back() }
+        if (WIDE.matches || !menuOpen) return
+        if (e.key === 'Escape') { e.preventDefault(); closeMenu() }
         if (e.key === 'Tab') {
-          const items = [...top.querySelectorAll('button, select, input')].filter((el) => el.offsetParent !== null)
+          const items = [...$('menu-screen').querySelectorAll('button')].filter((el) => el.offsetParent !== null)
           const first = items[0], last = items.at(-1)
           if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
           else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
