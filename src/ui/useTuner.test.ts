@@ -23,7 +23,7 @@ describe('useTuner', () => {
   it('調弦需要更低範圍時加大 analyser frame', async () => {
     const { result, fake, rerender } = setup()
     await act(() => result.current.start())
-    const low: Tuning = { id: 'x', name: 'x', strings: [28, 45, 50, 55, 59, 64], builtIn: false }
+    const low: Tuning = { id: 'x', nameKey: 'tuning.standard', strings: [28, 45, 50, 55, 59, 64] }
     rerender({ ...chromatic, tuning: low })
     expect(fake.mic.setFrameSize).toHaveBeenLastCalledWith(4096)
     rerender({ ...chromatic, tuning: findInstrument('guitar')!.tunings[0]! })

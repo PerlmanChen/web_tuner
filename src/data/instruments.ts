@@ -3,24 +3,9 @@ import type { MessageKey } from './i18n/catalogs'
 
 export type Tuning = {
   id: string
-  /** i18n key for built-in tunings. */
-  nameKey?: MessageKey
-  /** User-entered name for custom tunings (never translated). */
-  name?: string
+  nameKey: MessageKey
   /** MIDI note numbers in playing order. */
   strings: number[]
-  builtIn: boolean
-}
-
-export type CustomTuning = Tuning & { instrumentId: string; name: string; builtIn: false }
-
-/** Supported pitch range for custom tuning strings. */
-export const MIN_PITCH_HZ = 16
-export const MAX_PITCH_HZ = 4200
-
-export function isPitchInRange(midi: number, refA4: number): boolean {
-  const hz = noteToHz(midi, refA4)
-  return Number.isInteger(midi) && hz >= MIN_PITCH_HZ && hz <= MAX_PITCH_HZ
 }
 
 export type Instrument = {
@@ -39,7 +24,7 @@ function builtIn(instrumentId: string, tuningId: BuiltInTuningId, notes: string)
     return midi
   })
   const nameKey = `tuning.${tuningId}` as const satisfies MessageKey
-  return { id: `${instrumentId}.${tuningId}`, nameKey, strings, builtIn: true }
+  return { id: `${instrumentId}.${tuningId}`, nameKey, strings }
 }
 
 export const STANDARD_TUNING = 'standard' satisfies BuiltInTuningId

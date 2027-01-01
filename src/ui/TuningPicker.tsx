@@ -1,7 +1,6 @@
 import { useId } from 'react'
-import { tuningsFor } from '../data/customTunings'
 import { useI18n } from '../data/i18n/context'
-import { INSTRUMENTS, type Tuning } from '../data/instruments'
+import { findInstrument, INSTRUMENTS, type Tuning } from '../data/instruments'
 import type { Settings } from '../data/storage'
 
 type Props = {
@@ -10,10 +9,10 @@ type Props = {
   onTuningChange(tuningId: string): void
 }
 
-/** Built-in tunings use a translated name; custom tunings keep the user's own text. */
+/** Tuning names are translated. */
 export function useTuningLabel(): (tuning: Tuning) => string {
   const { t } = useI18n()
-  return (tuning) => (tuning.nameKey ? t(tuning.nameKey) : (tuning.name ?? tuning.id))
+  return (tuning) => t(tuning.nameKey)
 }
 
 export function TuningPicker({ settings, onInstrumentChange, onTuningChange }: Props) {
@@ -22,9 +21,7 @@ export function TuningPicker({ settings, onInstrumentChange, onTuningChange }: P
   const instrumentId = useId()
   const tuningId = useId()
 
-  const tunings = tuningsFor(settings, settings.selection.instrumentId)
-  const builtIn = tunings.filter((tuning) => tuning.builtIn)
-  const custom = tunings.filter((tuning) => !tuning.builtIn)
+  const builtIn = findInstrument(settings.selection.instrumentId)?.tunings ?? []
 
   return (
     <div className="tuning-picker">
@@ -53,15 +50,6 @@ export function TuningPicker({ settings, onInstrumentChange, onTuningChange }: P
               </option>
             ))}
           </optgroup>
-          {custom.length > 0 && (
-            <optgroup label={t('tuning.custom')}>
-              {custom.map((tuning) => (
-                <option key={tuning.id} value={tuning.id}>
-                  {label(tuning)}
-                </option>
-              ))}
-            </optgroup>
-          )}
         </select>
       </div>
     </div>

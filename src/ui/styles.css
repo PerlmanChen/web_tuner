@@ -306,81 +306,13 @@ input {
   outline-offset: 2px;
 }
 
-/* Custom tuning */
-.tuning-manager {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  align-items: center;
-}
-
-.tuning-manager button,
-.custom-editor button {
-  min-height: var(--tap);
-  padding: 0 0.9rem;
-  background: var(--surface);
-  border: 1px solid var(--surface-2);
-  border-radius: var(--radius);
-  cursor: pointer;
-}
-
-.custom-editor {
-  display: grid;
-  gap: 0.75rem;
-  background: var(--surface);
-  border-radius: var(--radius);
-  padding: 0.9rem;
-}
-
-.custom-editor h2 {
-  margin: 0;
-  font-size: 1rem;
-}
-
-.custom-strings {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
-  gap: 0.5rem;
-}
-
-.custom-editor input,
-.rename-form input {
-  min-height: var(--tap);
-  padding: 0 0.6rem;
-  background: var(--surface-2);
-  border: 1px solid var(--surface-2);
-  border-radius: var(--radius);
-}
-
-.custom-editor input[aria-invalid='true'],
-.rename-form input[aria-invalid='true'] {
-  border-color: var(--danger);
-}
-
-.custom-actions,
-.rename-form,
-.confirm {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  align-items: end;
-}
-
-.confirm p,
-.rename-form p {
-  margin: 0;
-  flex-basis: 100%;
-}
-
 /* input 的預設 size 屬性會撐破 grid 欄位，必須明確收斂寬度 */
-.field,
-.custom-strings .field {
+.field {
   min-width: 0;
 }
 
 .field input,
-.field select,
-.rename-form input {
+.field select {
   width: 100%;
   min-width: 0;
 }

@@ -4,7 +4,7 @@ import { centsBetween, noteToHz } from '../dsp/note'
 import { CHROMATIC_RANGE, detectionSettings } from './detectionRange'
 
 const SR = 48000
-const custom = (strings: number[]): Tuning => ({ id: 'c', name: 'c', strings, builtIn: false })
+const custom = (strings: number[]): Tuning => ({ id: 'c', nameKey: 'tuning.standard', strings })
 
 function sine(freq: number, size: number): Float32Array {
   return Float32Array.from({ length: size }, (_, i) => 0.5 * Math.sin((2 * Math.PI * freq * i) / SR))

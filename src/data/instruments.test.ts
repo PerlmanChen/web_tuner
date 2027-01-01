@@ -43,9 +43,8 @@ describe('內建樂器', () => {
     expect(g4).toBeGreaterThan(c4!)
   })
 
-  it('每個預設都標記為內建且 id 唯一', () => {
+  it('每個預設的 id 唯一', () => {
     const tunings = INSTRUMENTS.flatMap((i) => i.tunings)
-    expect(tunings.every((t) => t.builtIn)).toBe(true)
     expect(new Set(tunings.map((t) => t.id)).size).toBe(tunings.length)
   })
 

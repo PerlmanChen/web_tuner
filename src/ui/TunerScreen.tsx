@@ -1,6 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
 import type { MicErrorKind } from '../audio/mic'
-import { findTuning } from '../data/customTunings'
 import type { MessageKey } from '../data/i18n/catalogs'
 import { useI18n } from '../data/i18n/context'
 import { findInstrument, standardTuning } from '../data/instruments'
@@ -12,7 +11,6 @@ import { type Mode, ModeSwitch } from './ModeSwitch'
 import { Readout } from './Readout'
 import { RefPitchControl } from './RefPitchControl'
 import { StringList } from './StringList'
-import { TuningManager } from './TuningManager'
 import { TuningPicker } from './TuningPicker'
 import type { SettingsApi } from './useSettings'
 import { UpdateNotice } from './UpdateNotice'
@@ -40,7 +38,7 @@ export function TunerScreen({ settingsApi, tunerDeps, updateApi }: Props) {
   const [manualString, setManualString] = useState<number | null>(null)
 
   const { instrumentId, tuningId } = settings.selection
-  const selectedTuning = findTuning(settings, instrumentId, tuningId) ?? null
+  const selectedTuning = findInstrument(instrumentId)?.tunings.find((t) => t.id === tuningId) ?? null
 
   const config = useMemo<PipelineConfig>(
     () => ({
@@ -128,16 +126,6 @@ export function TunerScreen({ settingsApi, tunerDeps, updateApi }: Props) {
                 onInstrumentChange={selectInstrument}
                 onTuningChange={selectTuning}
               />
-              {selectedTuning && (
-                <TuningManager
-                  settings={settings}
-                  tuning={selectedTuning}
-                  onSettingsChange={(next) => {
-                    setManualString(null)
-                    update(() => next)
-                  }}
-                />
-              )}
               {selectedTuning && (
                 <StringList
                   tuning={selectedTuning}

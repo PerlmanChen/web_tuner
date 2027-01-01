@@ -35,10 +35,6 @@ test.describe('手機直向版面', () => {
     await page.getByRole('radio', { name: 'Instrument' }).check()
     expect(await hasHorizontalScroll(page)).toBe(false)
 
-    await page.getByRole('button', { name: 'Copy as custom' }).click()
-    expect(await hasHorizontalScroll(page)).toBe(false)
-    await shot(page, testInfo, '手機直向-自訂調弦編輯器')
-    await page.getByRole('button', { name: 'Cancel' }).click()
 
     await page.getByRole('button', { name: 'Start' }).click()
     await expect(page.getByTestId('note')).toHaveText('A2')

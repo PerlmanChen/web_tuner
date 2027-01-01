@@ -50,7 +50,7 @@ export const SCENARIO_COVERAGE: Record<string, Coverage> = {
     tests: ['繁體中文缺少 key 時退回英文', '兩份語系檔都沒有時退回 key'],
   },
   'i18n | 完整翻譯 | Key 對等': {
-    tests: ['英文與繁體中文的 key 一致', '翻譯所有內建樂器與調弦名稱', '兩種語言的 placeholder 一致', '不翻譯自訂調弦名稱'],
+    tests: ['英文與繁體中文的 key 一致', '翻譯所有內建樂器與調弦名稱', '兩種語言的 placeholder 一致'],
   },
   'i18n | 完整翻譯 | 選單與頁面翻譯': { pending: '4.1' },
   'i18n | 文件語言 | 語言變更': {
@@ -69,7 +69,9 @@ export const SCENARIO_COVERAGE: Record<string, Coverage> = {
     tests: ['%s 時退回預設值且載入時不覆寫', '沒有變更就不儲存，保留損毀的資料', '設定損毀或 storage 無法使用時顯示提醒'],
   },
   'instrument-tunings | 持久化 | 舊版資料的替代調弦': { pending: '2.3' },
-  'instrument-tunings | 持久化 | 舊版資料的自訂調弦': { pending: '2.2' },
+  'instrument-tunings | 持久化 | 舊版資料的自訂調弦': {
+    tests: ['舊版資料的自訂調弦被忽略，選取中的自訂調弦退回標準調弦', '舊版資料的自訂調弦不會出現，並改選該樂器的標準調弦', '舊版資料的自訂調弦格式錯誤也不影響其他設定'],
+  },
   'instrument-tunings | 持久化 | Storage 無法使用': {
     tests: ['localStorage 丟例外時改用記憶體', '沒有可用 storage 時改用記憶體', '寫入失敗時改用記憶體'],
   },
@@ -124,7 +126,9 @@ export const SCENARIO_COVERAGE: Record<string, Coverage> = {
   'pitch-detection | 顯示平滑 | 穩定音帶有小幅波動': {
     tests: ['±3 cents 抖動下顯示偏差變動不超過 2 cents', '±3 cents 交替變化時同樣維持穩定', '以中位數濾掉單一離群值'],
   },
-  'pitch-detection | 偵測範圍隨調弦調整 | 自訂低音調弦': { pending: '2.2' },
+  'pitch-detection | 偵測範圍隨調弦調整 | 自訂低音調弦': {
+    tests: ['舊版資料選取 Cello 低音自訂調弦時，偵測範圍依 Cello 標準調弦計算'],
+  },
 
   // navigation（drawer-menu 新增）
   'navigation | 選單項目 | 項目順序': { pending: '4.1' },

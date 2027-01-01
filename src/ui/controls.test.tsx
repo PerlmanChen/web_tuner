@@ -1,8 +1,7 @@
 import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { App } from '../App'
-import { saveCustomTuning } from '../data/customTunings'
-import { createSettingsStore, defaultSettings, type SettingsStore } from '../data/storage'
+import { createSettingsStore, SCHEMA_VERSION, type SettingsStore, STORAGE_KEY } from '../data/storage'
 import { noteToHz } from '../dsp/note'
 import { fakeTunerDeps } from '../test/audioDoubles'
 
@@ -94,19 +93,25 @@ describe('樂器與調弦選單', () => {
     localStorage.clear()
   })
 
-  it('以 Presets 與 Custom 分組列出調弦', async () => {
-    const base = saveCustomTuning(defaultSettings(), {
-      instrumentId: 'guitar',
-      name: 'Low C',
-      strings: [36, 45, 50, 55, 59, 64],
-    })
-    const store = createSettingsStore(null)
-    if (base.ok) store.save(base.settings)
-    await renderInInstrumentMode(store)
-
-    const groups = within(screen.getByRole('combobox', { name: 'Tuning' })).getAllByRole('group')
-    expect(groups.map((g) => g.getAttribute('label'))).toEqual(['Presets', 'Custom'])
-    expect(within(groups[1]!).getByRole('option')).toHaveTextContent('Low C')
+  it('舊版資料的自訂調弦不會出現，並改選該樂器的標準調弦', async () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        version: SCHEMA_VERSION,
+        customTunings: [{ id: 'custom-1', name: 'Low C', instrumentId: 'guitar', strings: [36, 45, 50, 55, 59, 64], builtIn: false }],
+        selection: { instrumentId: 'guitar', tuningId: 'custom-1' },
+        refA4: 432,
+        lang: null,
+      }),
+    )
+    await renderInInstrumentMode(createSettingsStore())
+    const tuning = screen.getByRole('combobox', { name: 'Tuning' })
+    expect(tuning).toHaveValue('guitar.standard')
+    expect(within(tuning).queryByRole('option', { name: 'Low C' })).not.toBeInTheDocument()
+    expect(within(tuning).getAllByRole('group')).toHaveLength(1)
+    expect(stringNames()).toEqual(['Auto', 'E2', 'A2', 'D3', 'G3', 'B3', 'E4'])
+    expect(screen.getByRole('spinbutton', { name: 'Reference pitch A4 (Hz)' })).toHaveValue(432)
+    localStorage.clear()
   })
 
   it('烏克麗麗以 G4 C4 E4 A4 的順序顯示', async () => {

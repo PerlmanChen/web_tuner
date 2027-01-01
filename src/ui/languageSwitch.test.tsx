@@ -60,15 +60,4 @@ describe('語言切換', () => {
     expect(document.documentElement.lang).toBe('en')
   })
 
-  it('不翻譯自訂調弦名稱', async () => {
-    const { user } = renderApp()
-    await user.click(screen.getByRole('radio', { name: 'Instrument' }))
-    await user.click(screen.getByRole('button', { name: 'Copy as custom' }))
-    await user.clear(screen.getByLabelText('Name'))
-    await user.type(screen.getByLabelText('Name'), 'My Tuning')
-    await user.click(screen.getByRole('button', { name: 'Save' }))
-
-    await user.selectOptions(langSelect(), 'zh-Hant')
-    expect(screen.getByRole('combobox', { name: '調弦' })).toHaveDisplayValue('My Tuning')
-  })
 })

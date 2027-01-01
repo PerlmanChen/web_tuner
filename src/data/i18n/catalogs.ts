@@ -44,7 +44,6 @@ export const en = {
 
   'tuning.label': 'Tuning',
   'tuning.builtIn': 'Presets',
-  'tuning.custom': 'Custom',
   'tuning.standard': 'Standard',
   'tuning.dropD': 'Drop D',
   'tuning.dadgad': 'DADGAD',
@@ -57,21 +56,6 @@ export const en = {
   'strings.autoHint': 'Detect the string automatically',
   'strings.select': 'Tune string {note}',
 
-  'custom.copy': 'Copy as custom',
-  'custom.edit': 'Edit',
-  'custom.rename': 'Rename',
-  'custom.delete': 'Delete',
-  'custom.deleteConfirm': 'Delete the tuning “{name}”?',
-  'custom.editorTitle': 'Custom tuning',
-  'custom.name': 'Name',
-  'custom.string': 'String {n}',
-  'custom.save': 'Save',
-  'custom.cancel': 'Cancel',
-  'custom.error.nameRequired': 'Enter a name.',
-  'custom.error.nameTooLong': 'The name is too long (max {max} characters).',
-  'custom.error.invalidNote': 'String {n}: enter a note such as E2 or C#3.',
-  'custom.error.pitchOutOfRange': 'String {n}: the pitch must be between 16 Hz and 4200 Hz.',
-  'custom.error.generic': 'The tuning could not be saved.',
 
 
   'refPitch.label': 'Reference pitch A4 (Hz)',
@@ -135,7 +119,6 @@ export const zhHant: Catalog = {
 
   'tuning.label': '調弦',
   'tuning.builtIn': '內建',
-  'tuning.custom': '自訂',
   'tuning.standard': '標準',
   'tuning.dropD': 'Drop D',
   'tuning.dadgad': 'DADGAD',
@@ -148,21 +131,6 @@ export const zhHant: Catalog = {
   'strings.autoHint': '自動偵測琴弦',
   'strings.select': '調 {note} 弦',
 
-  'custom.copy': '複製為自訂調弦',
-  'custom.edit': '編輯',
-  'custom.rename': '重新命名',
-  'custom.delete': '刪除',
-  'custom.deleteConfirm': '要刪除調弦「{name}」嗎？',
-  'custom.editorTitle': '自訂調弦',
-  'custom.name': '名稱',
-  'custom.string': '第 {n} 弦',
-  'custom.save': '儲存',
-  'custom.cancel': '取消',
-  'custom.error.nameRequired': '請輸入名稱。',
-  'custom.error.nameTooLong': '名稱太長（最多 {max} 個字元）。',
-  'custom.error.invalidNote': '第 {n} 弦：請輸入音名，例如 E2 或 C#3。',
-  'custom.error.pitchOutOfRange': '第 {n} 弦：音高必須介於 16 Hz 到 4200 Hz。',
-  'custom.error.generic': '無法儲存這個調弦。',
 
 
   'refPitch.label': '參考音高 A4（Hz）',
