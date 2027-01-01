@@ -8,6 +8,7 @@ import type { PipelineConfig } from '../dsp/pipeline'
 import { type Mode, ModeSwitch } from './ModeSwitch'
 import { Readout } from './Readout'
 import { StringList } from './StringList'
+import { TuningManager } from './TuningManager'
 import { TuningPicker } from './TuningPicker'
 import type { SettingsApi } from './useSettings'
 import { type TunerDeps, useTuner } from './useTuner'
@@ -116,6 +117,16 @@ export function TunerScreen({ settingsApi, tunerDeps }: Props) {
                 onInstrumentChange={selectInstrument}
                 onTuningChange={selectTuning}
               />
+              {selectedTuning && (
+                <TuningManager
+                  settings={settings}
+                  tuning={selectedTuning}
+                  onSettingsChange={(next) => {
+                    setManualString(null)
+                    update(() => next)
+                  }}
+                />
+              )}
               {selectedTuning && (
                 <StringList
                   tuning={selectedTuning}
