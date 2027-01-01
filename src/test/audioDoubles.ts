@@ -32,57 +32,18 @@ export function fakeAnalyser(): FakeAnalyser {
   return analyser as unknown as FakeAnalyser
 }
 
-export type FakeParam = AudioParam & { events: Array<[string, number, number]> }
-
-export function fakeParam(initial = 0): FakeParam {
-  const events: Array<[string, number, number]> = []
-  return {
-    value: initial,
-    events,
-    setValueAtTime: vi.fn((v: number, t: number) => events.push(['set', v, t])),
-    linearRampToValueAtTime: vi.fn((v: number, t: number) => events.push(['ramp', v, t])),
-    cancelScheduledValues: vi.fn((t: number) => events.push(['cancel', 0, t])),
-  } as unknown as FakeParam
-}
-
-export function fakeOscillator() {
-  return {
-    type: 'sine',
-    frequency: fakeParam(440),
-    connect: vi.fn(),
-    disconnect: vi.fn(),
-    start: vi.fn(),
-    stop: vi.fn(),
-    onended: null as null | (() => void),
-  }
-}
-
 export function fakeAudioContext(overrides: Partial<Record<string, unknown>> = {}) {
   const analyser = fakeAnalyser()
-  const oscillators: ReturnType<typeof fakeOscillator>[] = []
-  const gains: Array<{ gain: FakeParam; connect: ReturnType<typeof vi.fn>; disconnect: ReturnType<typeof vi.fn> }> = []
   const source = { connect: vi.fn(), disconnect: vi.fn() }
   const ctx = {
     sampleRate: 48000,
-    currentTime: 1,
     state: 'running',
-    destination: {},
     resume: vi.fn(async () => undefined),
     createAnalyser: vi.fn(() => analyser),
     createMediaStreamSource: vi.fn(() => source),
-    createOscillator: vi.fn(() => {
-      const o = fakeOscillator()
-      oscillators.push(o)
-      return o
-    }),
-    createGain: vi.fn(() => {
-      const g = { gain: fakeParam(1), connect: vi.fn(), disconnect: vi.fn() }
-      gains.push(g)
-      return g
-    }),
     ...overrides,
   }
-  return { ctx: ctx as unknown as AudioContext, analyser, source, oscillators, gains }
+  return { ctx: ctx as unknown as AudioContext, analyser, source }
 }
 
 /** Manual requestAnimationFrame replacement. */
@@ -110,11 +71,9 @@ export function manualScheduler() {
 /** Fake microphone pipeline for UI tests; push frames with `emit`. */
 export function fakeTunerDeps(options: { openMicError?: unknown; contextError?: unknown; sampleRate?: number } = {}) {
   const sampleRate = options.sampleRate ?? 48000
-  const { ctx, oscillators, gains } = fakeAudioContext({ sampleRate })
+  const { ctx } = fakeAudioContext({ sampleRate })
   let onFrame: ((frame: Float32Array, ts: number) => void) | null = null
-  const loop = { suspended: false, suspend: vi.fn(), resume: vi.fn(), stop: vi.fn() }
-  loop.suspend.mockImplementation(() => void (loop.suspended = true))
-  loop.resume.mockImplementation(() => void (loop.suspended = false))
+  const loop = { stop: vi.fn() }
   const mic = { analyser: fakeAnalyser(), sampleRate, setFrameSize: vi.fn(), stop: vi.fn() }
 
   const deps = {
@@ -136,8 +95,6 @@ export function fakeTunerDeps(options: { openMicError?: unknown; contextError?: 
     ctx,
     mic,
     loop,
-    oscillators,
-    gains,
     emit(frame: Float32Array, ts: number) {
       if (!onFrame) throw new Error('frame loop not started')
       onFrame(frame, ts)

@@ -10,14 +10,12 @@ import { useServiceWorkerUpdate } from '../pwa/updates'
 import { LanguageSwitch } from './LanguageSwitch'
 import { type Mode, ModeSwitch } from './ModeSwitch'
 import { Readout } from './Readout'
-import { ReferenceTonePanel } from './ReferenceTonePanel'
 import { RefPitchControl } from './RefPitchControl'
 import { StringList } from './StringList'
 import { TuningManager } from './TuningManager'
 import { TuningPicker } from './TuningPicker'
 import type { SettingsApi } from './useSettings'
 import { UpdateNotice } from './UpdateNotice'
-import { type ToneDeps, useTone } from './useTone'
 import { type TunerDeps, useTuner } from './useTuner'
 import { useWakeLock } from './useWakeLock'
 
@@ -31,11 +29,10 @@ const ERROR_KEYS: Record<MicErrorKind, MessageKey> = {
 type Props = {
   settingsApi: SettingsApi
   tunerDeps?: TunerDeps
-  toneDeps?: ToneDeps
   updateApi?: UpdateApi
 }
 
-export function TunerScreen({ settingsApi, tunerDeps, toneDeps, updateApi }: Props) {
+export function TunerScreen({ settingsApi, tunerDeps, updateApi }: Props) {
   const { t } = useI18n()
   const { settings, storageStatus, update } = settingsApi
   // Chromatic 為預設：任何樂器都能用，不會預設以吉他弦為基準。
@@ -54,7 +51,6 @@ export function TunerScreen({ settingsApi, tunerDeps, toneDeps, updateApi }: Pro
     [settings.refA4, mode, selectedTuning, manualString],
   )
   const tuner = useTuner(config, tunerDeps)
-  const tone = useTone({ onStart: tuner.pauseDetection, onEnd: tuner.resumeDetection }, toneDeps)
   const updateState = useServiceWorkerUpdate(updateApi)
   const listening = tuner.status === 'listening'
   useWakeLock(listening)
@@ -155,7 +151,6 @@ export function TunerScreen({ settingsApi, tunerDeps, toneDeps, updateApi }: Pro
         </section>
 
         <section className="settings">
-          <ReferenceTonePanel tone={tone} refA4={settings.refA4} />
           <RefPitchControl
             refA4={settings.refA4}
             onChange={(refA4) => update((current) => ({ ...current, refA4 }))}

@@ -50,6 +50,8 @@ export function RefPitchControl({ refA4, onChange }: Props) {
 
       <button
         type="button"
+        // 不讓按下時先 blur 輸入框：blur 會清掉提示並移動版面，使這次點擊落空
+        onMouseDown={(e) => e.preventDefault()}
         onClick={() => {
           setClamped(null)
           setText(String(DEFAULT_REF_A4))

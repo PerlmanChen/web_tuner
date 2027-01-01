@@ -26,7 +26,6 @@ function renderApp(update = fakeUpdateApi(), languages: readonly string[] = ['en
       store={createSettingsStore(null)}
       languages={languages}
       tunerDeps={fake.deps}
-      toneDeps={fake.deps}
       updateApi={update.api}
     />,
   )

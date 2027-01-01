@@ -119,7 +119,7 @@ export const SCENARIO_COVERAGE: Record<string, Coverage> = {
     tests: ['高於 A4 5 cents 時回報 +5 cents', '低於該音時回報負的 cents'],
   },
   'pitch-detection | 頻率轉音名 | 自訂參考音高': {
-    tests: ['套用自訂參考音高', '套用參考音高', '預設 440 Hz，可設為 432 Hz 並同時套用到偵測與參考音'],
+    tests: ['套用自訂參考音高', '套用參考音高', '預設 440 Hz，可設為 432 Hz 並套用到偵測'],
   },
   'pitch-detection | 顯示平滑 | 穩定音帶有小幅波動': {
     tests: ['±3 cents 抖動下顯示偏差變動不超過 2 cents', '±3 cents 交替變化時同樣維持穩定', '以中位數濾掉單一離群值'],
@@ -180,7 +180,14 @@ export const SCENARIO_COVERAGE: Record<string, Coverage> = {
   },
 
   // reference-tone
-  'reference-tone | 參考音高設定 | 變更參考音高': { pending: '2.1' },
+  'reference-tone | 參考音高設定 | 變更參考音高': {
+    tests: [
+      '預設 440 Hz，可設為 432 Hz 並套用到偵測',
+      '參考音高改成 432 Hz 後套用到偵測並在重新載入後保留',
+      '參考音高 432 Hz 時 Violin A 弦的目標頻率為 432 Hz',
+      '以 1 Hz 為步進、限制在 415-466',
+    ],
+  },
   'reference-tone | 參考音高設定 | 超出範圍': {
     tests: ['輸入 400 Hz 會被夾到 415 Hz 並告知使用者', '超過上限會被夾到 466 Hz'],
   },

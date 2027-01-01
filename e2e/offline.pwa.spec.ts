@@ -70,9 +70,6 @@ test.describe('PWA 安裝性與離線', () => {
     await expect(page.getByTestId('readout')).toHaveAttribute('data-tone', 'in-tune', { timeout: 3000 })
     await shot(page, testInfo, '離線重新載入')
 
-    // 參考音也必須能離線運作
-    await page.getByRole('button', { name: 'Play' }).click()
-    await expect(page.getByText('Detection is paused while the tone plays.')).toBeVisible()
     await context.setOffline(false)
   })
 
@@ -85,7 +82,6 @@ test.describe('PWA 安裝性與離線', () => {
     await waitForServiceWorker(page)
     await page.getByRole('button', { name: 'Start' }).click()
     await expect(page.getByTestId('note')).toHaveText('A4')
-    await page.getByRole('button', { name: 'Play' }).click()
     await page.waitForTimeout(1000)
 
     const foreign = requests.filter((url) => !url.startsWith(ORIGIN) && !url.startsWith('data:') && !url.startsWith('blob:'))

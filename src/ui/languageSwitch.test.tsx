@@ -31,7 +31,7 @@ describe('語言切換', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('調音器')
     expect(screen.getByRole('button', { name: '開始' })).toBeInTheDocument()
     expect(screen.getByRole('radio', { name: '半音階' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: '播放' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '重設' })).toBeInTheDocument()
   })
 
   it('同步更新 <html lang>', async () => {

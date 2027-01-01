@@ -20,19 +20,6 @@ describe('useTuner', () => {
     expect(result.current.reading?.noteName).toBe('A4')
   })
 
-  it('可暫停與恢復偵測', async () => {
-    const { result, fake } = setup()
-    act(() => result.current.pauseDetection())
-    await act(() => result.current.start())
-    expect(fake.loop.suspend).toHaveBeenCalled()
-
-    act(() => result.current.resumeDetection())
-    expect(fake.loop.resume).toHaveBeenCalled()
-    act(() => fake.emit(fake.sine(440), 0))
-    act(() => result.current.pauseDetection())
-    expect(result.current.reading).toBeNull()
-  })
-
   it('調弦需要更低範圍時加大 analyser frame', async () => {
     const { result, fake, rerender } = setup()
     await act(() => result.current.start())

@@ -73,12 +73,6 @@ export const en = {
   'custom.error.pitchOutOfRange': 'String {n}: the pitch must be between 16 Hz and 4200 Hz.',
   'custom.error.generic': 'The tuning could not be saved.',
 
-  'tone.title': 'Reference tone',
-  'tone.note': 'Note',
-  'tone.octave': 'Octave',
-  'tone.play': 'Play',
-  'tone.stop': 'Stop tone',
-  'tone.detectionPaused': 'Detection is paused while the tone plays.',
 
   'refPitch.label': 'Reference pitch A4 (Hz)',
   'refPitch.reset': 'Reset',
@@ -170,12 +164,6 @@ export const zhHant: Catalog = {
   'custom.error.pitchOutOfRange': '第 {n} 弦：音高必須介於 16 Hz 到 4200 Hz。',
   'custom.error.generic': '無法儲存這個調弦。',
 
-  'tone.title': '參考音',
-  'tone.note': '音名',
-  'tone.octave': '八度',
-  'tone.play': '播放',
-  'tone.stop': '停止參考音',
-  'tone.detectionPaused': '播放參考音時暫停偵測。',
 
   'refPitch.label': '參考音高 A4（Hz）',
   'refPitch.reset': '重設',

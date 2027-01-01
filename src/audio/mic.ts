@@ -92,13 +92,10 @@ const rafScheduler: Scheduler = {
 }
 
 export type FrameLoop = {
-  suspend(): void
-  resume(): void
   stop(): void
-  readonly suspended: boolean
 }
 
-/** Polls the analyser once per animation frame while not suspended. */
+/** Polls the analyser once per animation frame until stopped. */
 export function startFrameLoop(
   analyser: AnalyserNode,
   onFrame: FrameCallback,
@@ -106,41 +103,23 @@ export function startFrameLoop(
 ): FrameLoop {
   let buffer = new Float32Array(analyser.fftSize)
   let handle: number | null = null
-  let suspended = false
   let stopped = false
 
   const tick = (timestampMs: number) => {
     handle = null
-    if (stopped || suspended) return
+    if (stopped) return
     if (buffer.length !== analyser.fftSize) buffer = new Float32Array(analyser.fftSize)
     analyser.getFloatTimeDomainData(buffer)
     onFrame(buffer, timestampMs)
     handle = scheduler.request(tick)
   }
-  const schedule = () => {
-    if (handle === null && !stopped && !suspended) handle = scheduler.request(tick)
-  }
-  const cancel = () => {
-    if (handle !== null) scheduler.cancel(handle)
-    handle = null
-  }
 
-  schedule()
+  handle = scheduler.request(tick)
   return {
-    get suspended() {
-      return suspended
-    },
-    suspend() {
-      suspended = true
-      cancel()
-    },
-    resume() {
-      suspended = false
-      schedule()
-    },
     stop() {
       stopped = true
-      cancel()
+      if (handle !== null) scheduler.cancel(handle)
+      handle = null
     },
   }
 }

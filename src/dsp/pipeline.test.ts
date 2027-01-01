@@ -1,4 +1,4 @@
-import { findInstrument, standardTuning } from '../data/instruments'
+import { findInstrument, standardTuning, stringFrequencies } from '../data/instruments'
 import { noteToHz } from './note'
 import { createPipeline, DROPOUT_HOLD_MS, type Pipeline } from './pipeline'
 
@@ -32,6 +32,17 @@ describe('createPipeline', () => {
     expect(reading.targetName).toBe('D3')
     expect(reading.targetIndex).toBe(2)
     expect(reading.cents).toBeCloseTo(10, 0)
+  })
+
+  it('參考音高 432 Hz 時 Violin A 弦的目標頻率為 432 Hz', () => {
+    const violin = standardTuning(findInstrument('violin')!)
+    const p = createPipeline({ refA4: 432, tuning: violin, manualString: null })
+    const reading = run(p, 432, 5)!
+    expect(reading.noteName).toBe('A4')
+    expect(reading.targetName).toBe('A4')
+    expect(reading.targetIndex).toBe(2)
+    expect(Math.abs(reading.cents)).toBeLessThan(1)
+    expect(stringFrequencies(violin, 432)[2]).toBeCloseTo(432, 6)
   })
 
   it('手動選弦時不論哪條最近都以該弦為基準', () => {
