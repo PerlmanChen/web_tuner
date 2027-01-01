@@ -107,3 +107,44 @@ export function timeToInTune(segment: Segment, enterCents = 5): number | null {
   const green = segment.frames.find((f) => f.reading!.inTune)
   return entered && green ? green.t - entered.t : null
 }
+
+/** 讀 16-bit mono PCM WAV，回傳 [-1, 1] 的樣本與取樣率。 */
+export function loadWav(path: string): { samples: Float32Array; sampleRate: number } {
+  const buf = readFileSync(path)
+  if (buf.toString('ascii', 0, 4) !== 'RIFF' || buf.toString('ascii', 8, 12) !== 'WAVE') throw new Error(`${path} 不是 WAV`)
+  if (buf.readUInt16LE(20) !== 1 || buf.readUInt16LE(22) !== 1 || buf.readUInt16LE(34) !== 16) {
+    throw new Error(`${path} 必須是 16-bit mono PCM`)
+  }
+  const sampleRate = buf.readUInt32LE(24)
+  const length = buf.readUInt32LE(40) / 2
+  const samples = new Float32Array(length)
+  for (let i = 0; i < length; i++) samples[i] = buf.readInt16LE(44 + i * 2) / 0x8000
+  return { samples, sampleRate }
+}
+
+/**
+ * 把真實錄音以與瀏覽器相同的方式送進 pipeline：每個 frame 取「到目前為止」最後 frameSize 個樣本，
+ * 60 fps 前進（等同 AnalyserNode 在 requestAnimationFrame 中讀取）。
+ */
+export function replayWav(
+  path: string,
+  options: { instrumentId?: string; refA4?: number; fps?: number } = {},
+): ReplayFrame[] {
+  const { instrumentId = 'violin', refA4 = 440, fps = 60 } = options
+  const { samples, sampleRate } = loadWav(path)
+  const tuning = standardTuning(findInstrument(instrumentId)!)
+  const pipeline = createPipeline({ refA4, tuning, manualString: null })
+  const { frameSize } = pipeline.detection(sampleRate)
+
+  const frames: ReplayFrame[] = []
+  const frameMs = 1000 / fps
+  for (let t = 0; ; t += frameMs) {
+    const end = Math.floor((t / 1000) * sampleRate)
+    if (end > samples.length) break
+    const frame = new Float32Array(frameSize)
+    const start = end - frameSize
+    frame.set(samples.subarray(Math.max(0, start), end), Math.max(0, -start))
+    frames.push({ t, reading: pipeline.process(frame, sampleRate, t) })
+  }
+  return frames
+}
