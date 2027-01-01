@@ -1,7 +1,8 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
-export const SPEC_DIR = 'openspec/changes/add-instrument-tuner/specs'
+// 主規格（archive 後 change 內的 delta 已併入這裡）
+export const SPEC_DIR = 'openspec/specs'
 
 export type Scenario = {
   capability: string
