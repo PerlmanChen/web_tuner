@@ -1,4 +1,6 @@
 import { useI18n } from '../data/i18n/context'
+import { IN_TUNE_ENTER_CENTS } from '../dsp/inTune'
+import type { Tone } from './Readout'
 
 export const GAUGE_RANGE_CENTS = 50
 const MAX_ANGLE = 60
@@ -9,14 +11,14 @@ export function needleAngle(cents: number): number {
   return (clamped / GAUGE_RANGE_CENTS) * MAX_ANGLE
 }
 
-type Props = { cents: number | null; inTune: boolean }
+type Props = { cents: number | null; tone: Tone }
 
 const TICKS = [-50, -40, -30, -20, -10, 0, 10, 20, 30, 40, 50]
 
-export function Gauge({ cents, inTune }: Props) {
+export function Gauge({ cents, tone }: Props) {
   const { t } = useI18n()
   const angle = cents === null ? 0 : needleAngle(cents)
-  const className = ['gauge', cents === null ? 'gauge--idle' : '', inTune ? 'gauge--in-tune' : ''].join(' ').trim()
+  const className = `gauge gauge--${tone}`
 
   return (
     <div className={className}>
@@ -28,7 +30,8 @@ export function Gauge({ cents, inTune }: Props) {
         aria-valuemax={GAUGE_RANGE_CENTS}
         aria-valuenow={cents === null ? undefined : Math.round(Math.max(-50, Math.min(50, cents)))}
       >
-        <path className="gauge-zone" d={arc(-6, 6, 92)} />
+        {/* 綠色區間對齊進入準確的門檻 */}
+        <path className="gauge-zone" d={arc(-IN_TUNE_ENTER_CENTS, IN_TUNE_ENTER_CENTS, 92)} />
         {TICKS.map((c) => {
           const a = (needleAngle(c) * Math.PI) / 180
           const inner = c % 50 === 0 ? 78 : c === 0 ? 76 : 84
@@ -47,6 +50,7 @@ export function Gauge({ cents, inTune }: Props) {
           className="gauge-needle"
           data-testid="needle"
           data-angle={angle.toFixed(1)}
+          data-tone={tone}
           x1={0}
           y1={0}
           x2={0}

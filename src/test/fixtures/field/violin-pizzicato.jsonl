@@ -1,0 +1,740 @@
+{"t":2,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":109,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":213,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":315,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":416,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":518,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":620,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":722,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":824,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":926,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":1028,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":1130,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":1234,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":1336,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":1438,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":1540,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":1656,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":1758,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":1861,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":1963,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":2064,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":2167,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":2269,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":2371,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":2473,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":2575,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":2677,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":2779,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":2880,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":2982,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":3084,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":3186,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":3288,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":3390,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":3492,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":3594,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":3696,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":3798,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":3900,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":4002,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":4104,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":4206,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":4308,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":4410,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":4512,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":4614,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":4762,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":4865,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":4966,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":5069,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":5171,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":5273,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":5375,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":5477,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":5579,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":5681,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":5783,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":5885,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":5987,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":6091,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":6193,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":6295,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":6397,"tone":"off","note":"A4","hz":"440.2 Hz","cents":"+1 cents","target":"目標 A4","cue":""}
+{"t":6500,"tone":"off","note":"A4","hz":"440.7 Hz","cents":"+3 cents","target":"目標 A4","cue":""}
+{"t":6602,"tone":"off","note":"A4","hz":"440.7 Hz","cents":"+3 cents","target":"目標 A4","cue":""}
+{"t":6704,"tone":"off","note":"A4","hz":"440.7 Hz","cents":"+3 cents","target":"目標 A4","cue":""}
+{"t":6805,"tone":"off","note":"A4","hz":"440.6 Hz","cents":"+3 cents","target":"目標 A4","cue":""}
+{"t":6907,"tone":"in-tune","note":"A4","hz":"440.6 Hz","cents":"+2 cents","target":"目標 A4","cue":""}
+{"t":7011,"tone":"in-tune","note":"A4","hz":"440.6 Hz","cents":"+2 cents","target":"目標 A4","cue":""}
+{"t":7112,"tone":"in-tune","note":"A4","hz":"440.7 Hz","cents":"+3 cents","target":"目標 A4","cue":""}
+{"t":7214,"tone":"in-tune","note":"A4","hz":"440.8 Hz","cents":"+3 cents","target":"目標 A4","cue":""}
+{"t":7317,"tone":"in-tune","note":"A4","hz":"440.8 Hz","cents":"+3 cents","target":"目標 A4","cue":""}
+{"t":7419,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":7521,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":7622,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":7723,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":7825,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":7927,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":8029,"tone":"off","note":"A4","hz":"438.8 Hz","cents":"−5 cents","target":"目標 A4","cue":""}
+{"t":8131,"tone":"off","note":"A4","hz":"440.3 Hz","cents":"+1 cents","target":"目標 A4","cue":""}
+{"t":8232,"tone":"off","note":"A4","hz":"440.7 Hz","cents":"+3 cents","target":"目標 A4","cue":""}
+{"t":8334,"tone":"off","note":"A4","hz":"440.7 Hz","cents":"+3 cents","target":"目標 A4","cue":""}
+{"t":8435,"tone":"off","note":"A4","hz":"440.6 Hz","cents":"+2 cents","target":"目標 A4","cue":""}
+{"t":8537,"tone":"in-tune","note":"A4","hz":"440.6 Hz","cents":"+2 cents","target":"目標 A4","cue":""}
+{"t":8639,"tone":"in-tune","note":"A4","hz":"440.6 Hz","cents":"+2 cents","target":"目標 A4","cue":""}
+{"t":8741,"tone":"in-tune","note":"A4","hz":"440.6 Hz","cents":"+2 cents","target":"目標 A4","cue":""}
+{"t":8843,"tone":"in-tune","note":"A4","hz":"440.7 Hz","cents":"+3 cents","target":"目標 A4","cue":""}
+{"t":8945,"tone":"in-tune","note":"A4","hz":"440.7 Hz","cents":"+3 cents","target":"目標 A4","cue":""}
+{"t":9047,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":9149,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":9251,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":9353,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":9455,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":9557,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":9658,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":9765,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":9868,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":10009,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":10167,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":10270,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":10373,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":10475,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":10577,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":10679,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":10781,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":10883,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":10984,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":11086,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":11189,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":11291,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":11393,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":11495,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":11597,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":11699,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":11801,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":11903,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":12005,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":12107,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":12209,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":12312,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":12414,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":12516,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":12618,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":12720,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":12822,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":12923,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":13026,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":13136,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":13238,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":13340,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":13442,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":13544,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":13646,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":13748,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":13873,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":13975,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":14077,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":14178,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":14280,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":14382,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":14484,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":14585,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":14687,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":14789,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":14891,"tone":"off","note":"D4","hz":"295.0 Hz","cents":"+8 cents","target":"目標 D4","cue":"↓ 調低"}
+{"t":14995,"tone":"off","note":"D4","hz":"294.9 Hz","cents":"+8 cents","target":"目標 D4","cue":"↓ 調低"}
+{"t":15097,"tone":"off","note":"D4","hz":"294.7 Hz","cents":"+6 cents","target":"目標 D4","cue":"↓ 調低"}
+{"t":15200,"tone":"off","note":"D4","hz":"294.6 Hz","cents":"+5 cents","target":"目標 D4","cue":"↓ 調低"}
+{"t":15301,"tone":"off","note":"D4","hz":"294.5 Hz","cents":"+5 cents","target":"目標 D4","cue":"↓ 調低"}
+{"t":15403,"tone":"off","note":"D4","hz":"294.3 Hz","cents":"+3 cents","target":"目標 D4","cue":""}
+{"t":15505,"tone":"off","note":"D4","hz":"293.9 Hz","cents":"+1 cents","target":"目標 D4","cue":""}
+{"t":15607,"tone":"off","note":"D4","hz":"293.8 Hz","cents":"+1 cents","target":"目標 D4","cue":""}
+{"t":15710,"tone":"off","note":"D4","hz":"293.8 Hz","cents":"+1 cents","target":"目標 D4","cue":""}
+{"t":15811,"tone":"off","note":"D4","hz":"293.8 Hz","cents":"+1 cents","target":"目標 D4","cue":""}
+{"t":15913,"tone":"in-tune","note":"D4","hz":"293.8 Hz","cents":"+1 cents","target":"目標 D4","cue":""}
+{"t":16015,"tone":"in-tune","note":"D4","hz":"293.8 Hz","cents":"+1 cents","target":"目標 D4","cue":""}
+{"t":16117,"tone":"in-tune","note":"D4","hz":"293.7 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":16219,"tone":"in-tune","note":"D4","hz":"293.7 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":16322,"tone":"in-tune","note":"D4","hz":"293.7 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":16425,"tone":"in-tune","note":"D4","hz":"293.6 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":16527,"tone":"in-tune","note":"D4","hz":"293.6 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":16629,"tone":"in-tune","note":"D4","hz":"293.7 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":16731,"tone":"in-tune","note":"D4","hz":"293.7 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":16834,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":16936,"tone":"off","note":"D4","hz":"295.0 Hz","cents":"+8 cents","target":"目標 D4","cue":"↓ 調低"}
+{"t":17038,"tone":"off","note":"D4","hz":"295.0 Hz","cents":"+8 cents","target":"目標 D4","cue":"↓ 調低"}
+{"t":17140,"tone":"off","note":"D4","hz":"294.9 Hz","cents":"+7 cents","target":"目標 D4","cue":"↓ 調低"}
+{"t":17243,"tone":"off","note":"D4","hz":"294.8 Hz","cents":"+7 cents","target":"目標 D4","cue":"↓ 調低"}
+{"t":17345,"tone":"off","note":"D4","hz":"294.7 Hz","cents":"+6 cents","target":"目標 D4","cue":"↓ 調低"}
+{"t":17447,"tone":"off","note":"D4","hz":"294.5 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":17549,"tone":"off","note":"D4","hz":"293.9 Hz","cents":"+1 cents","target":"目標 D4","cue":""}
+{"t":17651,"tone":"off","note":"D4","hz":"293.8 Hz","cents":"+1 cents","target":"目標 D4","cue":""}
+{"t":17753,"tone":"off","note":"D4","hz":"293.8 Hz","cents":"+1 cents","target":"目標 D4","cue":""}
+{"t":17855,"tone":"off","note":"D4","hz":"293.8 Hz","cents":"+1 cents","target":"目標 D4","cue":""}
+{"t":17957,"tone":"in-tune","note":"D4","hz":"293.7 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":18060,"tone":"in-tune","note":"D4","hz":"293.7 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":18162,"tone":"in-tune","note":"D4","hz":"293.6 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":18263,"tone":"in-tune","note":"D4","hz":"293.6 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":18365,"tone":"in-tune","note":"D4","hz":"293.6 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":18467,"tone":"in-tune","note":"D4","hz":"293.6 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":18569,"tone":"in-tune","note":"D4","hz":"293.7 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":18671,"tone":"in-tune","note":"D4","hz":"293.8 Hz","cents":"+1 cents","target":"目標 D4","cue":""}
+{"t":18774,"tone":"in-tune","note":"D4","hz":"293.8 Hz","cents":"+1 cents","target":"目標 D4","cue":""}
+{"t":18876,"tone":"in-tune","note":"D4","hz":"293.6 Hz","cents":"−1 cents","target":"目標 D4","cue":""}
+{"t":18978,"tone":"in-tune","note":"D4","hz":"293.5 Hz","cents":"−1 cents","target":"目標 D4","cue":""}
+{"t":19080,"tone":"in-tune","note":"D4","hz":"293.5 Hz","cents":"−1 cents","target":"目標 D4","cue":""}
+{"t":19182,"tone":"in-tune","note":"D4","hz":"293.5 Hz","cents":"−1 cents","target":"目標 D4","cue":""}
+{"t":19284,"tone":"in-tune","note":"D4","hz":"293.7 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":19386,"tone":"in-tune","note":"D4","hz":"294.0 Hz","cents":"+2 cents","target":"目標 D4","cue":""}
+{"t":19488,"tone":"in-tune","note":"D4","hz":"294.0 Hz","cents":"+2 cents","target":"目標 D4","cue":""}
+{"t":19590,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":19692,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":19795,"tone":"off","note":"G3","hz":"196.9 Hz","cents":"+8 cents","target":"目標 G3","cue":"↓ 調低"}
+{"t":19897,"tone":"off","note":"G3","hz":"196.1 Hz","cents":"+1 cents","target":"目標 G3","cue":""}
+{"t":19998,"tone":"off","note":"G3","hz":"196.1 Hz","cents":"+1 cents","target":"目標 G3","cue":""}
+{"t":20100,"tone":"off","note":"G3","hz":"196.3 Hz","cents":"+3 cents","target":"目標 G3","cue":""}
+{"t":20202,"tone":"off","note":"G3","hz":"196.3 Hz","cents":"+3 cents","target":"目標 G3","cue":""}
+{"t":20304,"tone":"off","note":"G3","hz":"196.3 Hz","cents":"+2 cents","target":"目標 G3","cue":""}
+{"t":20406,"tone":"off","note":"G3","hz":"196.2 Hz","cents":"+2 cents","target":"目標 G3","cue":""}
+{"t":20508,"tone":"off","note":"G3","hz":"196.2 Hz","cents":"+2 cents","target":"目標 G3","cue":""}
+{"t":20609,"tone":"in-tune","note":"G3","hz":"196.2 Hz","cents":"+1 cents","target":"目標 G3","cue":""}
+{"t":20711,"tone":"in-tune","note":"G3","hz":"196.1 Hz","cents":"+1 cents","target":"目標 G3","cue":""}
+{"t":20813,"tone":"in-tune","note":"G3","hz":"196.2 Hz","cents":"+1 cents","target":"目標 G3","cue":""}
+{"t":20915,"tone":"in-tune","note":"G3","hz":"196.1 Hz","cents":"+1 cents","target":"目標 G3","cue":""}
+{"t":21016,"tone":"in-tune","note":"G3","hz":"196.1 Hz","cents":"+1 cents","target":"目標 G3","cue":""}
+{"t":21118,"tone":"in-tune","note":"G3","hz":"196.6 Hz","cents":"+5 cents","target":"目標 G3","cue":""}
+{"t":21220,"tone":"in-tune","note":"G3","hz":"196.1 Hz","cents":"+1 cents","target":"目標 G3","cue":""}
+{"t":21322,"tone":"in-tune","note":"G3","hz":"195.9 Hz","cents":"−1 cents","target":"目標 G3","cue":""}
+{"t":21433,"tone":"in-tune","note":"G3","hz":"195.9 Hz","cents":"−1 cents","target":"目標 G3","cue":""}
+{"t":21535,"tone":"in-tune","note":"G3","hz":"195.9 Hz","cents":"−1 cents","target":"目標 G3","cue":""}
+{"t":21637,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":21739,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":21842,"tone":"off","note":"G3","hz":"197.1 Hz","cents":"+9 cents","target":"目標 G3","cue":"↓ 調低"}
+{"t":21944,"tone":"off","note":"G3","hz":"196.3 Hz","cents":"+3 cents","target":"目標 G3","cue":""}
+{"t":22047,"tone":"off","note":"G3","hz":"196.1 Hz","cents":"+1 cents","target":"目標 G3","cue":""}
+{"t":22149,"tone":"off","note":"G4","hz":"391.7 Hz","cents":"−201 cents","target":"目標 A4","cue":"↑ 調高"}
+{"t":22250,"tone":"off","note":"G3","hz":"196.5 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":22352,"tone":"off","note":"G3","hz":"196.3 Hz","cents":"+3 cents","target":"目標 G3","cue":""}
+{"t":22454,"tone":"off","note":"G3","hz":"196.3 Hz","cents":"+2 cents","target":"目標 G3","cue":""}
+{"t":22556,"tone":"off","note":"G3","hz":"196.2 Hz","cents":"+2 cents","target":"目標 G3","cue":""}
+{"t":22659,"tone":"off","note":"G3","hz":"196.2 Hz","cents":"+2 cents","target":"目標 G3","cue":""}
+{"t":22760,"tone":"in-tune","note":"G3","hz":"196.2 Hz","cents":"+2 cents","target":"目標 G3","cue":""}
+{"t":22861,"tone":"in-tune","note":"G3","hz":"196.1 Hz","cents":"+1 cents","target":"目標 G3","cue":""}
+{"t":22963,"tone":"in-tune","note":"G3","hz":"196.1 Hz","cents":"+1 cents","target":"目標 G3","cue":""}
+{"t":23065,"tone":"in-tune","note":"G3","hz":"196.1 Hz","cents":"+1 cents","target":"目標 G3","cue":""}
+{"t":23167,"tone":"in-tune","note":"G3","hz":"196.1 Hz","cents":"+1 cents","target":"目標 G3","cue":""}
+{"t":23269,"tone":"in-tune","note":"G3","hz":"196.1 Hz","cents":"+1 cents","target":"目標 G3","cue":""}
+{"t":23371,"tone":"in-tune","note":"G3","hz":"196.2 Hz","cents":"+1 cents","target":"目標 G3","cue":""}
+{"t":23473,"tone":"in-tune","note":"G3","hz":"196.2 Hz","cents":"+2 cents","target":"目標 G3","cue":""}
+{"t":23575,"tone":"in-tune","note":"G3","hz":"196.2 Hz","cents":"+2 cents","target":"目標 G3","cue":""}
+{"t":23677,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":23779,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":23881,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":23982,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":24084,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":24186,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":24288,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":24394,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":24496,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":24598,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":24704,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":24806,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":24908,"tone":"off","note":"E5","hz":"664.1 Hz","cents":"+13 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":25011,"tone":"off","note":"E5","hz":"664.0 Hz","cents":"+12 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":25112,"tone":"off","note":"E5","hz":"661.9 Hz","cents":"+7 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":25214,"tone":"off","note":"E5","hz":"661.3 Hz","cents":"+5 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":25316,"tone":"off","note":"E5","hz":"661.1 Hz","cents":"+5 cents","target":"目標 E5","cue":""}
+{"t":25418,"tone":"off","note":"E5","hz":"661.0 Hz","cents":"+5 cents","target":"目標 E5","cue":""}
+{"t":25520,"tone":"off","note":"E5","hz":"661.0 Hz","cents":"+5 cents","target":"目標 E5","cue":""}
+{"t":25622,"tone":"off","note":"E5","hz":"662.3 Hz","cents":"+8 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":25726,"tone":"off","note":"E5","hz":"662.2 Hz","cents":"+8 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":25828,"tone":"off","note":"E5","hz":"661.9 Hz","cents":"+7 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":25930,"tone":"off","note":"E5","hz":"662.4 Hz","cents":"+8 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":26032,"tone":"off","note":"E5","hz":"662.4 Hz","cents":"+8 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":26135,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":26237,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":26339,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":26441,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":26543,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":26645,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":26747,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":26848,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":26950,"tone":"off","note":"E5","hz":"663.5 Hz","cents":"+11 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":27052,"tone":"off","note":"E5","hz":"663.4 Hz","cents":"+11 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":27154,"tone":"off","note":"E5","hz":"663.4 Hz","cents":"+11 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":27256,"tone":"off","note":"E5","hz":"663.3 Hz","cents":"+11 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":27358,"tone":"off","note":"E5","hz":"662.0 Hz","cents":"+7 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":27460,"tone":"off","note":"E5","hz":"661.7 Hz","cents":"+6 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":27562,"tone":"off","note":"E5","hz":"661.5 Hz","cents":"+6 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":27664,"tone":"off","note":"E5","hz":"661.4 Hz","cents":"+6 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":27766,"tone":"off","note":"E5","hz":"661.3 Hz","cents":"+5 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":27868,"tone":"off","note":"E5","hz":"661.4 Hz","cents":"+6 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":27970,"tone":"off","note":"E5","hz":"661.4 Hz","cents":"+6 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":28072,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":28174,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":28275,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":28376,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":28478,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":28579,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":28681,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":28783,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":28893,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":28995,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":29096,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":29198,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":29300,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":29402,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":29502,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":29604,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":29708,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":29808,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":29910,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":30012,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":30113,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":30215,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":30317,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":30419,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":30520,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":30622,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":30724,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":30826,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":30928,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":31030,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":31132,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":31233,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":31335,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":31437,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":31539,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":31640,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":31742,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":31843,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":31945,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":32047,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":32149,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":32251,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":32352,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":32454,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":32556,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":32657,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":32759,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":32861,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":32963,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":33065,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":33167,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":33268,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":33370,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":33472,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":33574,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":33676,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":33778,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":33879,"tone":"off","note":"G3","hz":"196.8 Hz","cents":"+7 cents","target":"目標 G3","cue":"↓ 調低"}
+{"t":33982,"tone":"off","note":"G3","hz":"196.1 Hz","cents":"+1 cents","target":"目標 G3","cue":""}
+{"t":34083,"tone":"off","note":"G3","hz":"196.1 Hz","cents":"0 cents","target":"目標 G3","cue":""}
+{"t":34185,"tone":"off","note":"G3","hz":"196.1 Hz","cents":"+1 cents","target":"目標 G3","cue":""}
+{"t":34287,"tone":"off","note":"G3","hz":"196.1 Hz","cents":"+1 cents","target":"目標 G3","cue":""}
+{"t":34389,"tone":"off","note":"G3","hz":"196.1 Hz","cents":"+1 cents","target":"目標 G3","cue":""}
+{"t":34492,"tone":"in-tune","note":"G3","hz":"196.1 Hz","cents":"+1 cents","target":"目標 G3","cue":""}
+{"t":34594,"tone":"in-tune","note":"G3","hz":"196.1 Hz","cents":"+1 cents","target":"目標 G3","cue":""}
+{"t":34696,"tone":"in-tune","note":"G3","hz":"196.1 Hz","cents":"+1 cents","target":"目標 G3","cue":""}
+{"t":34797,"tone":"in-tune","note":"G3","hz":"196.0 Hz","cents":"0 cents","target":"目標 G3","cue":""}
+{"t":34899,"tone":"in-tune","note":"G3","hz":"196.0 Hz","cents":"0 cents","target":"目標 G3","cue":""}
+{"t":35001,"tone":"in-tune","note":"G3","hz":"196.2 Hz","cents":"+2 cents","target":"目標 G3","cue":""}
+{"t":35103,"tone":"in-tune","note":"G3","hz":"196.2 Hz","cents":"+1 cents","target":"目標 G3","cue":""}
+{"t":35205,"tone":"in-tune","note":"G3","hz":"196.2 Hz","cents":"+1 cents","target":"目標 G3","cue":""}
+{"t":35307,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":35409,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":35511,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":35613,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":35715,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":35817,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":35918,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":36020,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":36122,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":36224,"tone":"off","note":"D4","hz":"296.4 Hz","cents":"+16 cents","target":"目標 D4","cue":"↓ 調低"}
+{"t":36326,"tone":"off","note":"D4","hz":"295.4 Hz","cents":"+10 cents","target":"目標 D4","cue":"↓ 調低"}
+{"t":36428,"tone":"off","note":"D4","hz":"295.1 Hz","cents":"+8 cents","target":"目標 D4","cue":"↓ 調低"}
+{"t":36530,"tone":"off","note":"D4","hz":"295.0 Hz","cents":"+8 cents","target":"目標 D4","cue":"↓ 調低"}
+{"t":36632,"tone":"off","note":"D4","hz":"294.9 Hz","cents":"+7 cents","target":"目標 D4","cue":"↓ 調低"}
+{"t":36734,"tone":"off","note":"D4","hz":"294.6 Hz","cents":"+5 cents","target":"目標 D4","cue":"↓ 調低"}
+{"t":36836,"tone":"off","note":"D4","hz":"294.0 Hz","cents":"+2 cents","target":"目標 D4","cue":""}
+{"t":36938,"tone":"off","note":"D4","hz":"293.7 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":37040,"tone":"off","note":"D4","hz":"293.6 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":37142,"tone":"off","note":"D4","hz":"293.6 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":37245,"tone":"off","note":"D4","hz":"293.6 Hz","cents":"−1 cents","target":"目標 D4","cue":""}
+{"t":37346,"tone":"in-tune","note":"D4","hz":"293.5 Hz","cents":"−1 cents","target":"目標 D4","cue":""}
+{"t":37448,"tone":"in-tune","note":"D4","hz":"293.5 Hz","cents":"−1 cents","target":"目標 D4","cue":""}
+{"t":37550,"tone":"in-tune","note":"D4","hz":"293.5 Hz","cents":"−1 cents","target":"目標 D4","cue":""}
+{"t":37652,"tone":"in-tune","note":"D4","hz":"293.5 Hz","cents":"−1 cents","target":"目標 D4","cue":""}
+{"t":37754,"tone":"in-tune","note":"D4","hz":"293.6 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":37856,"tone":"in-tune","note":"D4","hz":"293.7 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":37957,"tone":"in-tune","note":"D4","hz":"293.7 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":38060,"tone":"in-tune","note":"D4","hz":"293.8 Hz","cents":"+1 cents","target":"目標 D4","cue":""}
+{"t":38162,"tone":"in-tune","note":"D4","hz":"293.7 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":38263,"tone":"in-tune","note":"D4","hz":"293.7 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":38365,"tone":"in-tune","note":"D4","hz":"293.6 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":38467,"tone":"in-tune","note":"D4","hz":"293.8 Hz","cents":"+1 cents","target":"目標 D4","cue":""}
+{"t":38569,"tone":"off","note":"A4","hz":"442.2 Hz","cents":"+9 cents","target":"目標 A4","cue":"↓ 調低"}
+{"t":38671,"tone":"off","note":"A4","hz":"441.6 Hz","cents":"+6 cents","target":"目標 A4","cue":"↓ 調低"}
+{"t":38773,"tone":"off","note":"A4","hz":"441.2 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":38875,"tone":"off","note":"A4","hz":"441.0 Hz","cents":"+4 cents","target":"目標 A4","cue":""}
+{"t":38977,"tone":"off","note":"A4","hz":"440.5 Hz","cents":"+2 cents","target":"目標 A4","cue":""}
+{"t":39079,"tone":"off","note":"A4","hz":"440.5 Hz","cents":"+2 cents","target":"目標 A4","cue":""}
+{"t":39181,"tone":"off","note":"A4","hz":"440.5 Hz","cents":"+2 cents","target":"目標 A4","cue":""}
+{"t":39283,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":39384,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":39485,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":39587,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":39688,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":39790,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":39892,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":39994,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":40096,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":40197,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":40299,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":40401,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":40502,"tone":"off","note":"A4","hz":"441.5 Hz","cents":"+6 cents","target":"目標 A4","cue":"↓ 調低"}
+{"t":40603,"tone":"off","note":"A4","hz":"441.5 Hz","cents":"+6 cents","target":"目標 A4","cue":"↓ 調低"}
+{"t":40705,"tone":"off","note":"A4","hz":"441.4 Hz","cents":"+5 cents","target":"目標 A4","cue":"↓ 調低"}
+{"t":40807,"tone":"off","note":"A4","hz":"441.2 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":40911,"tone":"off","note":"A4","hz":"440.7 Hz","cents":"+3 cents","target":"目標 A4","cue":""}
+{"t":41013,"tone":"off","note":"A4","hz":"440.6 Hz","cents":"+2 cents","target":"目標 A4","cue":""}
+{"t":41115,"tone":"off","note":"A4","hz":"440.5 Hz","cents":"+2 cents","target":"目標 A4","cue":""}
+{"t":41217,"tone":"off","note":"A4","hz":"440.4 Hz","cents":"+2 cents","target":"目標 A4","cue":""}
+{"t":41318,"tone":"in-tune","note":"A4","hz":"440.5 Hz","cents":"+2 cents","target":"目標 A4","cue":""}
+{"t":41420,"tone":"in-tune","note":"A4","hz":"440.5 Hz","cents":"+2 cents","target":"目標 A4","cue":""}
+{"t":41522,"tone":"in-tune","note":"A4","hz":"440.6 Hz","cents":"+2 cents","target":"目標 A4","cue":""}
+{"t":41624,"tone":"in-tune","note":"A4","hz":"440.6 Hz","cents":"+2 cents","target":"目標 A4","cue":""}
+{"t":41727,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":41829,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":41931,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":42033,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":42135,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":42237,"tone":"off","note":"E5","hz":"668.2 Hz","cents":"+23 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":42339,"tone":"off","note":"E5","hz":"666.7 Hz","cents":"+20 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":42440,"tone":"off","note":"E5","hz":"666.2 Hz","cents":"+18 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":42542,"tone":"off","note":"E5","hz":"666.0 Hz","cents":"+18 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":42644,"tone":"off","note":"E5","hz":"665.6 Hz","cents":"+17 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":42746,"tone":"off","note":"E5","hz":"665.3 Hz","cents":"+16 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":42848,"tone":"off","note":"E5","hz":"665.2 Hz","cents":"+15 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":42950,"tone":"off","note":"E5","hz":"665.0 Hz","cents":"+15 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":43051,"tone":"off","note":"E5","hz":"665.1 Hz","cents":"+15 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":43152,"tone":"off","note":"E5","hz":"666.1 Hz","cents":"+18 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":43254,"tone":"off","note":"E5","hz":"666.1 Hz","cents":"+18 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":43356,"tone":"off","note":"E5","hz":"666.1 Hz","cents":"+18 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":43458,"tone":"off","note":"E5","hz":"666.1 Hz","cents":"+18 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":43560,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":43662,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":43764,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":43866,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":43968,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":44069,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":44170,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":44272,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":44374,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":44476,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":44578,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":44680,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":44782,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":44883,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":44985,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":45087,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":45189,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":45291,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":45393,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":45494,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":45596,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":45698,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":45800,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":45902,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":46003,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":46105,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":46207,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":46308,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":46409,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":46511,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":46613,"tone":"off","note":"E5","hz":"662.2 Hz","cents":"+8 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":46715,"tone":"off","note":"E5","hz":"662.0 Hz","cents":"+7 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":46816,"tone":"off","note":"E5","hz":"661.8 Hz","cents":"+7 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":46918,"tone":"off","note":"E5","hz":"661.5 Hz","cents":"+6 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":47019,"tone":"off","note":"E5","hz":"661.3 Hz","cents":"+5 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":47121,"tone":"off","note":"E5","hz":"661.2 Hz","cents":"+5 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":47223,"tone":"off","note":"E5","hz":"661.2 Hz","cents":"+5 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":47325,"tone":"off","note":"E5","hz":"661.2 Hz","cents":"+5 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":47427,"tone":"off","note":"E5","hz":"663.4 Hz","cents":"+11 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":47529,"tone":"off","note":"E5","hz":"663.5 Hz","cents":"+11 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":47631,"tone":"off","note":"E5","hz":"663.5 Hz","cents":"+11 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":47733,"tone":"off","note":"E5","hz":"663.5 Hz","cents":"+11 cents","target":"目標 E5","cue":"↓ 調低"}
+{"t":47835,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":47937,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":48038,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":48140,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":48242,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":48344,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":48446,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":48547,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":48650,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":48752,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":48853,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":48955,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":49056,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":49157,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":49259,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":49361,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":49461,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":49563,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":49664,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":49766,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":49868,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":49970,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":50072,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":50173,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":50275,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":50377,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":50479,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":50581,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":50683,"tone":"off","note":"E5","hz":"658.1 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":50785,"tone":"off","note":"E5","hz":"656.6 Hz","cents":"−7 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":50887,"tone":"off","note":"E5","hz":"656.5 Hz","cents":"−7 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":50988,"tone":"off","note":"E5","hz":"656.4 Hz","cents":"−8 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":51090,"tone":"off","note":"E5","hz":"656.2 Hz","cents":"−8 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":51192,"tone":"off","note":"E5","hz":"656.1 Hz","cents":"−8 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":51294,"tone":"off","note":"E5","hz":"656.1 Hz","cents":"−8 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":51396,"tone":"off","note":"E5","hz":"656.1 Hz","cents":"−8 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":51498,"tone":"off","note":"E5","hz":"656.2 Hz","cents":"−8 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":51599,"tone":"off","note":"E5","hz":"656.3 Hz","cents":"−8 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":51701,"tone":"off","note":"E5","hz":"656.3 Hz","cents":"−8 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":51803,"tone":"off","note":"E5","hz":"657.4 Hz","cents":"−5 cents","target":"目標 E5","cue":""}
+{"t":51905,"tone":"off","note":"E5","hz":"657.5 Hz","cents":"−5 cents","target":"目標 E5","cue":""}
+{"t":52007,"tone":"off","note":"E5","hz":"657.5 Hz","cents":"−5 cents","target":"目標 E5","cue":""}
+{"t":52109,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":52211,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":52313,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":52415,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":52516,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":52618,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":52720,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":52821,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":52923,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":53025,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":53126,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":53228,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":53330,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":53432,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":53533,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":53634,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":53737,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":53839,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":53941,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":54043,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":54145,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":54246,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":54348,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":54450,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":54552,"tone":"off","note":"E5","hz":"660.1 Hz","cents":"+2 cents","target":"目標 E5","cue":""}
+{"t":54654,"tone":"off","note":"E5","hz":"658.4 Hz","cents":"−2 cents","target":"目標 E5","cue":""}
+{"t":54756,"tone":"off","note":"E5","hz":"658.2 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":54859,"tone":"off","note":"E5","hz":"658.0 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":54961,"tone":"off","note":"E5","hz":"657.8 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":55063,"tone":"in-tune","note":"E5","hz":"657.6 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":55164,"tone":"in-tune","note":"E5","hz":"657.5 Hz","cents":"−5 cents","target":"目標 E5","cue":""}
+{"t":55266,"tone":"in-tune","note":"E5","hz":"657.5 Hz","cents":"−5 cents","target":"目標 E5","cue":""}
+{"t":55367,"tone":"in-tune","note":"E5","hz":"657.5 Hz","cents":"−5 cents","target":"目標 E5","cue":""}
+{"t":55469,"tone":"in-tune","note":"E5","hz":"657.6 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":55571,"tone":"in-tune","note":"E5","hz":"657.7 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":55673,"tone":"in-tune","note":"E5","hz":"657.8 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":55773,"tone":"in-tune","note":"E5","hz":"657.8 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":55876,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":55977,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":56079,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":56181,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":56283,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":56385,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":56486,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":56588,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":56690,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":56792,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":56894,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":56996,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":57098,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":57199,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":57301,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":57404,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":57506,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":57608,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":57713,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":57815,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":57920,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":58041,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":58143,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":58245,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":58356,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":58459,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":58561,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":58662,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":58763,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":58865,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":58967,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":59139,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":59245,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":59349,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":59451,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":59553,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":59655,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":59757,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":59859,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":59960,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":60061,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":60163,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":60265,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":60367,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":60468,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":60570,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":60671,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":60774,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":60876,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":60978,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":61079,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":61181,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":61283,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":61385,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":61487,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":61588,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":61690,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":61792,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":61894,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":61996,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":62098,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":62200,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":62302,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":62404,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":62505,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":62607,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":62709,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":62811,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":62913,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":63016,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":63118,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":63220,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":63322,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":63423,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":63526,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":63627,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":63729,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":63831,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":63933,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":64036,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":64139,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":64241,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":64343,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":64445,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":64547,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":64649,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":64751,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":64853,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":64954,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":65056,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":65157,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":65258,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":65360,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":65462,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":65564,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":65665,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":65767,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":65869,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":65971,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":66073,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":66176,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":66278,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":66379,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":66482,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":66591,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":66692,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":66794,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":66896,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":66997,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":67099,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":67201,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":67303,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":67405,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":67507,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":67609,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":67711,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":67813,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":67915,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":68016,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":68117,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":68219,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":68321,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":68423,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":68525,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":68627,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":68728,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":68830,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":68932,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":69034,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":69136,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":69237,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":69339,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":69441,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":69543,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":69645,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":69747,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":69848,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":69950,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":70052,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":70154,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":70256,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":70357,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":70459,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":70561,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":70663,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":70764,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":70867,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":70970,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":71072,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":71174,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":71276,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":71378,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":71481,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":71583,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":71685,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":71788,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":71888,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":71990,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":72092,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":72194,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":72296,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":72397,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":72499,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":72601,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":72703,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":72805,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":72914,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":73030,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":73131,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":73233,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":73335,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":73437,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":73539,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":73641,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":73743,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":73845,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":73946,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":74048,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":74150,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":74251,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":74353,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":74455,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":74557,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":74659,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":74761,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":74863,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":74965,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":75067,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":75169,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":75271,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":75373,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":75474,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":75576,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":75679,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}

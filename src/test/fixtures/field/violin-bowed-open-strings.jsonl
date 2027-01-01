@@ -1,0 +1,581 @@
+{"t":95,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":197,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":299,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":401,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":502,"tone":"off","note":"G3","hz":"193.9 Hz","cents":"−18 cents","target":"目標 G3","cue":"↑ 調高"}
+{"t":605,"tone":"off","note":"G3","hz":"195.3 Hz","cents":"−7 cents","target":"目標 G3","cue":"↑ 調高"}
+{"t":708,"tone":"off","note":"G3","hz":"195.8 Hz","cents":"−2 cents","target":"目標 G3","cue":""}
+{"t":811,"tone":"off","note":"G3","hz":"195.9 Hz","cents":"−1 cents","target":"目標 G3","cue":""}
+{"t":913,"tone":"off","note":"G3","hz":"195.0 Hz","cents":"−9 cents","target":"目標 G3","cue":"↑ 調高"}
+{"t":1014,"tone":"off","note":"G3","hz":"193.9 Hz","cents":"−18 cents","target":"目標 G3","cue":"↑ 調高"}
+{"t":1116,"tone":"off","note":"G3","hz":"194.8 Hz","cents":"−11 cents","target":"目標 G3","cue":"↑ 調高"}
+{"t":1217,"tone":"off","note":"G3","hz":"195.8 Hz","cents":"−1 cents","target":"目標 G3","cue":""}
+{"t":1319,"tone":"off","note":"G3","hz":"196.2 Hz","cents":"+2 cents","target":"目標 G3","cue":""}
+{"t":1421,"tone":"off","note":"G3","hz":"196.3 Hz","cents":"+3 cents","target":"目標 G3","cue":""}
+{"t":1524,"tone":"off","note":"G3","hz":"196.3 Hz","cents":"+3 cents","target":"目標 G3","cue":""}
+{"t":1626,"tone":"off","note":"G3","hz":"196.4 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":1728,"tone":"in-tune","note":"G3","hz":"196.5 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":1829,"tone":"in-tune","note":"G3","hz":"196.5 Hz","cents":"+5 cents","target":"目標 G3","cue":""}
+{"t":1930,"tone":"in-tune","note":"G3","hz":"196.5 Hz","cents":"+5 cents","target":"目標 G3","cue":""}
+{"t":2032,"tone":"in-tune","note":"G3","hz":"196.6 Hz","cents":"+5 cents","target":"目標 G3","cue":""}
+{"t":2135,"tone":"in-tune","note":"G3","hz":"196.5 Hz","cents":"+5 cents","target":"目標 G3","cue":""}
+{"t":2238,"tone":"in-tune","note":"G3","hz":"196.5 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":2341,"tone":"in-tune","note":"G3","hz":"196.3 Hz","cents":"+3 cents","target":"目標 G3","cue":""}
+{"t":2443,"tone":"in-tune","note":"G3","hz":"195.7 Hz","cents":"−3 cents","target":"目標 G3","cue":""}
+{"t":2545,"tone":"in-tune","note":"G3","hz":"195.3 Hz","cents":"−6 cents","target":"目標 G3","cue":""}
+{"t":2646,"tone":"in-tune","note":"G3","hz":"195.4 Hz","cents":"−6 cents","target":"目標 G3","cue":""}
+{"t":2747,"tone":"in-tune","note":"G3","hz":"195.5 Hz","cents":"−4 cents","target":"目標 G3","cue":""}
+{"t":2849,"tone":"in-tune","note":"G3","hz":"195.3 Hz","cents":"−6 cents","target":"目標 G3","cue":""}
+{"t":2951,"tone":"in-tune","note":"G3","hz":"195.3 Hz","cents":"−6 cents","target":"目標 G3","cue":""}
+{"t":3053,"tone":"in-tune","note":"G3","hz":"195.6 Hz","cents":"−3 cents","target":"目標 G3","cue":""}
+{"t":3155,"tone":"in-tune","note":"G3","hz":"195.6 Hz","cents":"−4 cents","target":"目標 G3","cue":""}
+{"t":3258,"tone":"in-tune","note":"G3","hz":"195.6 Hz","cents":"−4 cents","target":"目標 G3","cue":""}
+{"t":3359,"tone":"in-tune","note":"G3","hz":"195.3 Hz","cents":"−6 cents","target":"目標 G3","cue":""}
+{"t":3461,"tone":"in-tune","note":"G3","hz":"195.2 Hz","cents":"−7 cents","target":"目標 G3","cue":""}
+{"t":3563,"tone":"in-tune","note":"G3","hz":"195.2 Hz","cents":"−7 cents","target":"目標 G3","cue":""}
+{"t":3665,"tone":"in-tune","note":"G3","hz":"195.3 Hz","cents":"−6 cents","target":"目標 G3","cue":""}
+{"t":3767,"tone":"in-tune","note":"G3","hz":"195.4 Hz","cents":"−6 cents","target":"目標 G3","cue":""}
+{"t":3869,"tone":"in-tune","note":"G3","hz":"195.4 Hz","cents":"−5 cents","target":"目標 G3","cue":""}
+{"t":3971,"tone":"in-tune","note":"G3","hz":"195.7 Hz","cents":"−3 cents","target":"目標 G3","cue":""}
+{"t":4073,"tone":"in-tune","note":"G3","hz":"195.7 Hz","cents":"−3 cents","target":"目標 G3","cue":""}
+{"t":4177,"tone":"in-tune","note":"G3","hz":"195.5 Hz","cents":"−4 cents","target":"目標 G3","cue":""}
+{"t":4278,"tone":"in-tune","note":"G3","hz":"195.7 Hz","cents":"−3 cents","target":"目標 G3","cue":""}
+{"t":4380,"tone":"in-tune","note":"G3","hz":"195.7 Hz","cents":"−2 cents","target":"目標 G3","cue":""}
+{"t":4482,"tone":"in-tune","note":"G3","hz":"195.7 Hz","cents":"−3 cents","target":"目標 G3","cue":""}
+{"t":4584,"tone":"in-tune","note":"G3","hz":"195.8 Hz","cents":"−2 cents","target":"目標 G3","cue":""}
+{"t":4686,"tone":"in-tune","note":"G3","hz":"195.9 Hz","cents":"−1 cents","target":"目標 G3","cue":""}
+{"t":4788,"tone":"in-tune","note":"G3","hz":"196.0 Hz","cents":"0 cents","target":"目標 G3","cue":""}
+{"t":4890,"tone":"in-tune","note":"G3","hz":"196.0 Hz","cents":"0 cents","target":"目標 G3","cue":""}
+{"t":4993,"tone":"in-tune","note":"G3","hz":"196.0 Hz","cents":"0 cents","target":"目標 G3","cue":""}
+{"t":5095,"tone":"in-tune","note":"G3","hz":"196.0 Hz","cents":"0 cents","target":"目標 G3","cue":""}
+{"t":5197,"tone":"in-tune","note":"G3","hz":"195.7 Hz","cents":"−2 cents","target":"目標 G3","cue":""}
+{"t":5299,"tone":"in-tune","note":"G3","hz":"195.9 Hz","cents":"−1 cents","target":"目標 G3","cue":""}
+{"t":5401,"tone":"in-tune","note":"G3","hz":"195.9 Hz","cents":"−1 cents","target":"目標 G3","cue":""}
+{"t":5503,"tone":"in-tune","note":"G3","hz":"195.9 Hz","cents":"−1 cents","target":"目標 G3","cue":""}
+{"t":5605,"tone":"in-tune","note":"G3","hz":"196.0 Hz","cents":"0 cents","target":"目標 G3","cue":""}
+{"t":5708,"tone":"in-tune","note":"G3","hz":"196.2 Hz","cents":"+1 cents","target":"目標 G3","cue":""}
+{"t":5810,"tone":"in-tune","note":"G3","hz":"196.2 Hz","cents":"+2 cents","target":"目標 G3","cue":""}
+{"t":5912,"tone":"in-tune","note":"G3","hz":"196.3 Hz","cents":"+3 cents","target":"目標 G3","cue":""}
+{"t":6014,"tone":"in-tune","note":"G3","hz":"196.3 Hz","cents":"+3 cents","target":"目標 G3","cue":""}
+{"t":6115,"tone":"in-tune","note":"G3","hz":"196.4 Hz","cents":"+3 cents","target":"目標 G3","cue":""}
+{"t":6216,"tone":"in-tune","note":"G3","hz":"196.4 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":6318,"tone":"in-tune","note":"G3","hz":"196.4 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":6420,"tone":"in-tune","note":"G3","hz":"196.4 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":6522,"tone":"in-tune","note":"G3","hz":"196.4 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":6624,"tone":"in-tune","note":"G3","hz":"196.4 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":6727,"tone":"in-tune","note":"G3","hz":"196.4 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":6829,"tone":"in-tune","note":"G3","hz":"196.4 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":6931,"tone":"in-tune","note":"G3","hz":"196.4 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":7032,"tone":"in-tune","note":"G3","hz":"196.4 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":7134,"tone":"in-tune","note":"G3","hz":"196.4 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":7236,"tone":"in-tune","note":"G3","hz":"196.4 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":7337,"tone":"in-tune","note":"G3","hz":"196.4 Hz","cents":"+3 cents","target":"目標 G3","cue":""}
+{"t":7439,"tone":"in-tune","note":"G3","hz":"196.4 Hz","cents":"+3 cents","target":"目標 G3","cue":""}
+{"t":7542,"tone":"in-tune","note":"G3","hz":"196.4 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":7644,"tone":"in-tune","note":"G3","hz":"196.4 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":7746,"tone":"in-tune","note":"G3","hz":"196.5 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":7848,"tone":"in-tune","note":"G3","hz":"196.5 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":7951,"tone":"in-tune","note":"G3","hz":"196.5 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":8052,"tone":"in-tune","note":"G3","hz":"196.5 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":8154,"tone":"in-tune","note":"G3","hz":"196.5 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":8256,"tone":"in-tune","note":"G3","hz":"196.5 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":8359,"tone":"in-tune","note":"G3","hz":"196.5 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":8461,"tone":"in-tune","note":"G3","hz":"196.5 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":8580,"tone":"in-tune","note":"G3","hz":"196.5 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":8682,"tone":"in-tune","note":"G3","hz":"196.5 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":8784,"tone":"in-tune","note":"G3","hz":"196.5 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":8886,"tone":"in-tune","note":"G3","hz":"196.4 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":8988,"tone":"in-tune","note":"G3","hz":"196.4 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":9090,"tone":"in-tune","note":"G3","hz":"196.4 Hz","cents":"+3 cents","target":"目標 G3","cue":""}
+{"t":9193,"tone":"in-tune","note":"G3","hz":"196.4 Hz","cents":"+3 cents","target":"目標 G3","cue":""}
+{"t":9294,"tone":"in-tune","note":"G3","hz":"196.3 Hz","cents":"+3 cents","target":"目標 G3","cue":""}
+{"t":9396,"tone":"in-tune","note":"G3","hz":"196.1 Hz","cents":"+1 cents","target":"目標 G3","cue":""}
+{"t":9498,"tone":"in-tune","note":"G3","hz":"196.0 Hz","cents":"0 cents","target":"目標 G3","cue":""}
+{"t":9600,"tone":"in-tune","note":"G3","hz":"196.0 Hz","cents":"0 cents","target":"目標 G3","cue":""}
+{"t":9701,"tone":"in-tune","note":"G3","hz":"196.2 Hz","cents":"+2 cents","target":"目標 G3","cue":""}
+{"t":9803,"tone":"in-tune","note":"G3","hz":"196.2 Hz","cents":"+2 cents","target":"目標 G3","cue":""}
+{"t":9905,"tone":"in-tune","note":"G3","hz":"196.4 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":10008,"tone":"in-tune","note":"G3","hz":"196.5 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":10110,"tone":"in-tune","note":"G3","hz":"196.5 Hz","cents":"+4 cents","target":"目標 G3","cue":""}
+{"t":10211,"tone":"in-tune","note":"G3","hz":"196.5 Hz","cents":"+5 cents","target":"目標 G3","cue":""}
+{"t":10313,"tone":"in-tune","note":"G3","hz":"196.6 Hz","cents":"+5 cents","target":"目標 G3","cue":""}
+{"t":10427,"tone":"in-tune","note":"G3","hz":"196.4 Hz","cents":"+3 cents","target":"目標 G3","cue":""}
+{"t":10529,"tone":"in-tune","note":"G3","hz":"196.3 Hz","cents":"+3 cents","target":"目標 G3","cue":""}
+{"t":10631,"tone":"in-tune","note":"G3","hz":"196.3 Hz","cents":"+3 cents","target":"目標 G3","cue":""}
+{"t":10733,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":10836,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":10937,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":11039,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":11141,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":11243,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":11345,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":11446,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":11548,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":11650,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":11751,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":11853,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":11955,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":12056,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":12158,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":12260,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":12361,"tone":"off","note":"D4","hz":"293.4 Hz","cents":"−1 cents","target":"目標 D4","cue":""}
+{"t":12464,"tone":"off","note":"D4","hz":"294.4 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":12566,"tone":"off","note":"D4","hz":"294.4 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":12667,"tone":"off","note":"D4","hz":"294.5 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":12769,"tone":"off","note":"D4","hz":"294.5 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":12871,"tone":"in-tune","note":"D4","hz":"294.5 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":12974,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":13076,"tone":"in-tune","note":"D4","hz":"294.5 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":13179,"tone":"in-tune","note":"D4","hz":"294.5 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":13281,"tone":"in-tune","note":"D4","hz":"294.5 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":13383,"tone":"in-tune","note":"D4","hz":"294.6 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":13484,"tone":"in-tune","note":"D4","hz":"294.6 Hz","cents":"+6 cents","target":"目標 D4","cue":""}
+{"t":13586,"tone":"in-tune","note":"D4","hz":"294.6 Hz","cents":"+6 cents","target":"目標 D4","cue":""}
+{"t":13688,"tone":"in-tune","note":"D4","hz":"294.6 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":13791,"tone":"in-tune","note":"D4","hz":"294.5 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":13893,"tone":"in-tune","note":"D4","hz":"294.3 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":13995,"tone":"in-tune","note":"D4","hz":"294.3 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":14097,"tone":"in-tune","note":"D4","hz":"294.2 Hz","cents":"+3 cents","target":"目標 D4","cue":""}
+{"t":14198,"tone":"in-tune","note":"D4","hz":"293.1 Hz","cents":"−3 cents","target":"目標 D4","cue":""}
+{"t":14299,"tone":"in-tune","note":"D4","hz":"292.4 Hz","cents":"−7 cents","target":"目標 D4","cue":""}
+{"t":14401,"tone":"in-tune","note":"D4","hz":"292.3 Hz","cents":"−8 cents","target":"目標 D4","cue":""}
+{"t":14503,"tone":"in-tune","note":"D4","hz":"292.6 Hz","cents":"−7 cents","target":"目標 D4","cue":""}
+{"t":14605,"tone":"in-tune","note":"D4","hz":"293.2 Hz","cents":"−3 cents","target":"目標 D4","cue":""}
+{"t":14708,"tone":"in-tune","note":"D4","hz":"293.5 Hz","cents":"−1 cents","target":"目標 D4","cue":""}
+{"t":14810,"tone":"in-tune","note":"D4","hz":"293.7 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":14912,"tone":"in-tune","note":"D4","hz":"293.8 Hz","cents":"+1 cents","target":"目標 D4","cue":""}
+{"t":15013,"tone":"in-tune","note":"D4","hz":"293.8 Hz","cents":"+1 cents","target":"目標 D4","cue":""}
+{"t":15115,"tone":"in-tune","note":"D4","hz":"293.5 Hz","cents":"−1 cents","target":"目標 D4","cue":""}
+{"t":15217,"tone":"in-tune","note":"D4","hz":"293.4 Hz","cents":"−2 cents","target":"目標 D4","cue":""}
+{"t":15319,"tone":"in-tune","note":"D4","hz":"293.4 Hz","cents":"−1 cents","target":"目標 D4","cue":""}
+{"t":15421,"tone":"in-tune","note":"D4","hz":"293.5 Hz","cents":"−1 cents","target":"目標 D4","cue":""}
+{"t":15523,"tone":"in-tune","note":"D4","hz":"293.7 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":15625,"tone":"in-tune","note":"D4","hz":"293.8 Hz","cents":"+1 cents","target":"目標 D4","cue":""}
+{"t":15727,"tone":"in-tune","note":"D4","hz":"293.7 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":15829,"tone":"in-tune","note":"D4","hz":"293.8 Hz","cents":"+1 cents","target":"目標 D4","cue":""}
+{"t":15930,"tone":"in-tune","note":"D4","hz":"293.7 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":16033,"tone":"in-tune","note":"D4","hz":"293.7 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":16135,"tone":"in-tune","note":"D4","hz":"293.6 Hz","cents":"−1 cents","target":"目標 D4","cue":""}
+{"t":16236,"tone":"in-tune","note":"D4","hz":"293.4 Hz","cents":"−1 cents","target":"目標 D4","cue":""}
+{"t":16339,"tone":"in-tune","note":"D4","hz":"293.0 Hz","cents":"−4 cents","target":"目標 D4","cue":""}
+{"t":16441,"tone":"in-tune","note":"D4","hz":"292.9 Hz","cents":"−4 cents","target":"目標 D4","cue":""}
+{"t":16542,"tone":"in-tune","note":"D4","hz":"294.0 Hz","cents":"+2 cents","target":"目標 D4","cue":""}
+{"t":16644,"tone":"in-tune","note":"D4","hz":"294.2 Hz","cents":"+3 cents","target":"目標 D4","cue":""}
+{"t":16746,"tone":"in-tune","note":"D4","hz":"294.3 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":16848,"tone":"in-tune","note":"D4","hz":"294.3 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":16950,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":17052,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":17154,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":17256,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":17358,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":17460,"tone":"in-tune","note":"D4","hz":"294.5 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":17562,"tone":"in-tune","note":"D4","hz":"294.5 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":17664,"tone":"in-tune","note":"D4","hz":"294.6 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":17766,"tone":"in-tune","note":"D4","hz":"294.6 Hz","cents":"+6 cents","target":"目標 D4","cue":""}
+{"t":17868,"tone":"in-tune","note":"D4","hz":"294.6 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":17970,"tone":"in-tune","note":"D4","hz":"294.6 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":18072,"tone":"in-tune","note":"D4","hz":"294.5 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":18174,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":18276,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":18378,"tone":"in-tune","note":"D4","hz":"294.5 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":18480,"tone":"in-tune","note":"D4","hz":"294.6 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":18582,"tone":"in-tune","note":"D4","hz":"294.6 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":18684,"tone":"in-tune","note":"D4","hz":"294.6 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":18786,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":18887,"tone":"in-tune","note":"D4","hz":"294.3 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":18989,"tone":"in-tune","note":"D4","hz":"294.2 Hz","cents":"+3 cents","target":"目標 D4","cue":""}
+{"t":19093,"tone":"in-tune","note":"D4","hz":"293.7 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":19195,"tone":"in-tune","note":"D4","hz":"293.7 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":19297,"tone":"in-tune","note":"D4","hz":"293.8 Hz","cents":"+1 cents","target":"目標 D4","cue":""}
+{"t":19399,"tone":"in-tune","note":"D4","hz":"293.9 Hz","cents":"+1 cents","target":"目標 D4","cue":""}
+{"t":19501,"tone":"in-tune","note":"D4","hz":"294.0 Hz","cents":"+2 cents","target":"目標 D4","cue":""}
+{"t":19603,"tone":"in-tune","note":"D4","hz":"294.3 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":19705,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":19807,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":19909,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":20011,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":20113,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":20214,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":20315,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":20417,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":20519,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":20621,"tone":"in-tune","note":"D4","hz":"294.5 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":20724,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":20826,"tone":"in-tune","note":"D4","hz":"294.1 Hz","cents":"+3 cents","target":"目標 D4","cue":""}
+{"t":20929,"tone":"in-tune","note":"D4","hz":"294.1 Hz","cents":"+2 cents","target":"目標 D4","cue":""}
+{"t":21054,"tone":"in-tune","note":"D4","hz":"294.1 Hz","cents":"+2 cents","target":"目標 D4","cue":""}
+{"t":21159,"tone":"in-tune","note":"D4","hz":"294.1 Hz","cents":"+3 cents","target":"目標 D4","cue":""}
+{"t":21261,"tone":"in-tune","note":"D4","hz":"294.2 Hz","cents":"+3 cents","target":"目標 D4","cue":""}
+{"t":21363,"tone":"in-tune","note":"D4","hz":"294.2 Hz","cents":"+3 cents","target":"目標 D4","cue":""}
+{"t":21465,"tone":"in-tune","note":"D4","hz":"294.2 Hz","cents":"+3 cents","target":"目標 D4","cue":""}
+{"t":21568,"tone":"in-tune","note":"D4","hz":"294.2 Hz","cents":"+3 cents","target":"目標 D4","cue":""}
+{"t":21670,"tone":"in-tune","note":"D4","hz":"294.2 Hz","cents":"+3 cents","target":"目標 D4","cue":""}
+{"t":21771,"tone":"in-tune","note":"D4","hz":"294.2 Hz","cents":"+3 cents","target":"目標 D4","cue":""}
+{"t":21875,"tone":"in-tune","note":"D4","hz":"294.2 Hz","cents":"+3 cents","target":"目標 D4","cue":""}
+{"t":21977,"tone":"in-tune","note":"D4","hz":"294.2 Hz","cents":"+3 cents","target":"目標 D4","cue":""}
+{"t":22079,"tone":"in-tune","note":"D4","hz":"293.7 Hz","cents":"0 cents","target":"目標 D4","cue":""}
+{"t":22181,"tone":"in-tune","note":"D4","hz":"293.4 Hz","cents":"−1 cents","target":"目標 D4","cue":""}
+{"t":22283,"tone":"in-tune","note":"D4","hz":"293.0 Hz","cents":"−4 cents","target":"目標 D4","cue":""}
+{"t":22385,"tone":"in-tune","note":"D4","hz":"293.4 Hz","cents":"−2 cents","target":"目標 D4","cue":""}
+{"t":22487,"tone":"in-tune","note":"D4","hz":"293.9 Hz","cents":"+1 cents","target":"目標 D4","cue":""}
+{"t":22589,"tone":"in-tune","note":"D4","hz":"294.0 Hz","cents":"+2 cents","target":"目標 D4","cue":""}
+{"t":22691,"tone":"in-tune","note":"D4","hz":"294.1 Hz","cents":"+3 cents","target":"目標 D4","cue":""}
+{"t":22793,"tone":"in-tune","note":"D4","hz":"294.2 Hz","cents":"+3 cents","target":"目標 D4","cue":""}
+{"t":22894,"tone":"in-tune","note":"D4","hz":"294.3 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":22995,"tone":"in-tune","note":"D4","hz":"294.3 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":23097,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":23199,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":23301,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":23403,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":23505,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":23606,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":23709,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":23811,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":23913,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":24015,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":24117,"tone":"in-tune","note":"D4","hz":"294.5 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":24218,"tone":"in-tune","note":"D4","hz":"294.5 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":24320,"tone":"in-tune","note":"D4","hz":"294.5 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":24422,"tone":"in-tune","note":"D4","hz":"294.6 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":24523,"tone":"in-tune","note":"D4","hz":"294.6 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":24625,"tone":"in-tune","note":"D4","hz":"294.6 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":24727,"tone":"in-tune","note":"D4","hz":"294.6 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":24829,"tone":"in-tune","note":"D4","hz":"294.5 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":24931,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":25033,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":25135,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+4 cents","target":"目標 D4","cue":""}
+{"t":25236,"tone":"in-tune","note":"D4","hz":"294.4 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":25338,"tone":"in-tune","note":"D4","hz":"294.5 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":25441,"tone":"in-tune","note":"D4","hz":"294.5 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":25543,"tone":"in-tune","note":"D4","hz":"294.5 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":25645,"tone":"in-tune","note":"D4","hz":"294.6 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":25747,"tone":"in-tune","note":"D4","hz":"294.6 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":25849,"tone":"in-tune","note":"D4","hz":"294.6 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":25950,"tone":"in-tune","note":"D4","hz":"294.6 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":26052,"tone":"in-tune","note":"D4","hz":"294.5 Hz","cents":"+5 cents","target":"目標 D4","cue":""}
+{"t":26154,"tone":"off","note":"D4","hz":"295.1 Hz","cents":"+8 cents","target":"目標 D4","cue":"↓ 調低"}
+{"t":26256,"tone":"off","note":"D4","hz":"293.9 Hz","cents":"+2 cents","target":"目標 D4","cue":""}
+{"t":26360,"tone":"off","note":"D5","hz":"589.1 Hz","cents":"−195 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":26461,"tone":"off","note":"D5","hz":"589.3 Hz","cents":"−194 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":26563,"tone":"off","note":"D5","hz":"589.4 Hz","cents":"−194 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":26665,"tone":"off","note":"D5","hz":"589.8 Hz","cents":"−193 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":26766,"tone":"off","note":"D5","hz":"589.8 Hz","cents":"−193 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":26868,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":26970,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":27072,"tone":"off","note":"A4","hz":"439.3 Hz","cents":"−3 cents","target":"目標 A4","cue":""}
+{"t":27175,"tone":"off","note":"A4","hz":"440.0 Hz","cents":"0 cents","target":"目標 A4","cue":""}
+{"t":27278,"tone":"off","note":"A4","hz":"441.1 Hz","cents":"+4 cents","target":"目標 A4","cue":""}
+{"t":27380,"tone":"off","note":"A4","hz":"441.0 Hz","cents":"+4 cents","target":"目標 A4","cue":""}
+{"t":27481,"tone":"off","note":"A4","hz":"441.0 Hz","cents":"+4 cents","target":"目標 A4","cue":""}
+{"t":27583,"tone":"in-tune","note":"A4","hz":"441.0 Hz","cents":"+4 cents","target":"目標 A4","cue":""}
+{"t":27685,"tone":"in-tune","note":"A4","hz":"441.0 Hz","cents":"+4 cents","target":"目標 A4","cue":""}
+{"t":27787,"tone":"in-tune","note":"A4","hz":"441.1 Hz","cents":"+4 cents","target":"目標 A4","cue":""}
+{"t":27889,"tone":"in-tune","note":"A4","hz":"441.2 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":27992,"tone":"in-tune","note":"A4","hz":"441.3 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":28094,"tone":"in-tune","note":"A4","hz":"441.3 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":28196,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":28298,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":28399,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":28501,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":28603,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":28705,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":28807,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":28909,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":29011,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":29113,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":29215,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":29317,"tone":"in-tune","note":"A4","hz":"441.3 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":29419,"tone":"in-tune","note":"A4","hz":"441.3 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":29521,"tone":"in-tune","note":"A4","hz":"441.3 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":29623,"tone":"in-tune","note":"A4","hz":"441.3 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":29725,"tone":"in-tune","note":"A4","hz":"441.2 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":29827,"tone":"in-tune","note":"A4","hz":"441.2 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":29929,"tone":"in-tune","note":"A4","hz":"441.3 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":30031,"tone":"in-tune","note":"A4","hz":"439.5 Hz","cents":"−2 cents","target":"目標 A4","cue":""}
+{"t":30133,"tone":"in-tune","note":"A4","hz":"440.2 Hz","cents":"+1 cents","target":"目標 A4","cue":""}
+{"t":30235,"tone":"in-tune","note":"A4","hz":"441.0 Hz","cents":"+4 cents","target":"目標 A4","cue":""}
+{"t":30337,"tone":"in-tune","note":"A4","hz":"441.2 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":30439,"tone":"in-tune","note":"A4","hz":"441.3 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":30541,"tone":"in-tune","note":"A4","hz":"441.5 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":30643,"tone":"in-tune","note":"A4","hz":"441.5 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":30745,"tone":"in-tune","note":"A4","hz":"441.6 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":30846,"tone":"in-tune","note":"A4","hz":"441.6 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":30947,"tone":"in-tune","note":"A4","hz":"441.7 Hz","cents":"+7 cents","target":"目標 A4","cue":""}
+{"t":31049,"tone":"in-tune","note":"A4","hz":"441.7 Hz","cents":"+7 cents","target":"目標 A4","cue":""}
+{"t":31150,"tone":"in-tune","note":"A4","hz":"441.8 Hz","cents":"+7 cents","target":"目標 A4","cue":""}
+{"t":31252,"tone":"in-tune","note":"A4","hz":"441.8 Hz","cents":"+7 cents","target":"目標 A4","cue":""}
+{"t":31354,"tone":"in-tune","note":"A4","hz":"441.7 Hz","cents":"+7 cents","target":"目標 A4","cue":""}
+{"t":31456,"tone":"in-tune","note":"A4","hz":"441.7 Hz","cents":"+7 cents","target":"目標 A4","cue":""}
+{"t":31559,"tone":"in-tune","note":"A4","hz":"441.6 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":31661,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":31763,"tone":"in-tune","note":"A4","hz":"441.0 Hz","cents":"+4 cents","target":"目標 A4","cue":""}
+{"t":31864,"tone":"in-tune","note":"A4","hz":"440.7 Hz","cents":"+3 cents","target":"目標 A4","cue":""}
+{"t":31965,"tone":"in-tune","note":"A4","hz":"440.8 Hz","cents":"+3 cents","target":"目標 A4","cue":""}
+{"t":32066,"tone":"in-tune","note":"A4","hz":"441.2 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":32168,"tone":"in-tune","note":"A4","hz":"441.3 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":32270,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":32372,"tone":"in-tune","note":"A4","hz":"441.5 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":32474,"tone":"in-tune","note":"A4","hz":"441.6 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":32576,"tone":"in-tune","note":"A4","hz":"441.6 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":32678,"tone":"in-tune","note":"A4","hz":"441.7 Hz","cents":"+7 cents","target":"目標 A4","cue":""}
+{"t":32781,"tone":"in-tune","note":"A4","hz":"441.8 Hz","cents":"+7 cents","target":"目標 A4","cue":""}
+{"t":32882,"tone":"in-tune","note":"A4","hz":"441.8 Hz","cents":"+7 cents","target":"目標 A4","cue":""}
+{"t":32984,"tone":"in-tune","note":"A4","hz":"441.9 Hz","cents":"+7 cents","target":"目標 A4","cue":""}
+{"t":33086,"tone":"in-tune","note":"A4","hz":"441.9 Hz","cents":"+8 cents","target":"目標 A4","cue":""}
+{"t":33187,"tone":"in-tune","note":"A4","hz":"441.9 Hz","cents":"+8 cents","target":"目標 A4","cue":""}
+{"t":33289,"tone":"in-tune","note":"A4","hz":"441.9 Hz","cents":"+7 cents","target":"目標 A4","cue":""}
+{"t":33392,"tone":"in-tune","note":"A4","hz":"441.9 Hz","cents":"+8 cents","target":"目標 A4","cue":""}
+{"t":33494,"tone":"in-tune","note":"A4","hz":"441.9 Hz","cents":"+7 cents","target":"目標 A4","cue":""}
+{"t":33595,"tone":"in-tune","note":"A4","hz":"441.9 Hz","cents":"+7 cents","target":"目標 A4","cue":""}
+{"t":33697,"tone":"in-tune","note":"A4","hz":"441.8 Hz","cents":"+7 cents","target":"目標 A4","cue":""}
+{"t":33798,"tone":"in-tune","note":"A4","hz":"441.7 Hz","cents":"+7 cents","target":"目標 A4","cue":""}
+{"t":33900,"tone":"in-tune","note":"A4","hz":"441.6 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":34002,"tone":"in-tune","note":"A4","hz":"441.5 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":34104,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":34206,"tone":"in-tune","note":"A4","hz":"441.3 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":34308,"tone":"in-tune","note":"A4","hz":"441.3 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":34410,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":34512,"tone":"in-tune","note":"A4","hz":"441.5 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":34614,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":34715,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":34817,"tone":"in-tune","note":"A4","hz":"441.3 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":34918,"tone":"in-tune","note":"A4","hz":"441.0 Hz","cents":"+4 cents","target":"目標 A4","cue":""}
+{"t":35020,"tone":"in-tune","note":"A4","hz":"441.0 Hz","cents":"+4 cents","target":"目標 A4","cue":""}
+{"t":35122,"tone":"in-tune","note":"A4","hz":"441.3 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":35224,"tone":"in-tune","note":"A4","hz":"440.9 Hz","cents":"+3 cents","target":"目標 A4","cue":""}
+{"t":35326,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":35428,"tone":"in-tune","note":"A4","hz":"441.5 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":35530,"tone":"in-tune","note":"A4","hz":"441.7 Hz","cents":"+7 cents","target":"目標 A4","cue":""}
+{"t":35632,"tone":"in-tune","note":"A4","hz":"441.8 Hz","cents":"+7 cents","target":"目標 A4","cue":""}
+{"t":35734,"tone":"in-tune","note":"A4","hz":"441.7 Hz","cents":"+7 cents","target":"目標 A4","cue":""}
+{"t":35836,"tone":"in-tune","note":"A4","hz":"441.6 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":35937,"tone":"in-tune","note":"A4","hz":"441.6 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":36038,"tone":"in-tune","note":"A4","hz":"441.6 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":36140,"tone":"in-tune","note":"A4","hz":"441.5 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":36242,"tone":"in-tune","note":"A4","hz":"441.5 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":36344,"tone":"in-tune","note":"A4","hz":"441.5 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":36446,"tone":"in-tune","note":"A4","hz":"441.6 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":36548,"tone":"in-tune","note":"A4","hz":"441.5 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":36650,"tone":"in-tune","note":"A4","hz":"441.5 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":36752,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":36854,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":36956,"tone":"in-tune","note":"A4","hz":"441.3 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":37057,"tone":"in-tune","note":"A4","hz":"440.5 Hz","cents":"+2 cents","target":"目標 A4","cue":""}
+{"t":37160,"tone":"in-tune","note":"A4","hz":"440.0 Hz","cents":"0 cents","target":"目標 A4","cue":""}
+{"t":37262,"tone":"in-tune","note":"A4","hz":"439.9 Hz","cents":"0 cents","target":"目標 A4","cue":""}
+{"t":37364,"tone":"in-tune","note":"A4","hz":"439.9 Hz","cents":"0 cents","target":"目標 A4","cue":""}
+{"t":37465,"tone":"in-tune","note":"A4","hz":"440.0 Hz","cents":"0 cents","target":"目標 A4","cue":""}
+{"t":37567,"tone":"in-tune","note":"A4","hz":"440.0 Hz","cents":"0 cents","target":"目標 A4","cue":""}
+{"t":37669,"tone":"in-tune","note":"A4","hz":"440.4 Hz","cents":"+2 cents","target":"目標 A4","cue":""}
+{"t":37771,"tone":"in-tune","note":"A4","hz":"440.1 Hz","cents":"0 cents","target":"目標 A4","cue":""}
+{"t":37873,"tone":"in-tune","note":"A4","hz":"440.0 Hz","cents":"0 cents","target":"目標 A4","cue":""}
+{"t":37976,"tone":"in-tune","note":"A4","hz":"440.2 Hz","cents":"+1 cents","target":"目標 A4","cue":""}
+{"t":38078,"tone":"in-tune","note":"A4","hz":"440.3 Hz","cents":"+1 cents","target":"目標 A4","cue":""}
+{"t":38179,"tone":"in-tune","note":"A4","hz":"440.5 Hz","cents":"+2 cents","target":"目標 A4","cue":""}
+{"t":38281,"tone":"in-tune","note":"A4","hz":"440.5 Hz","cents":"+2 cents","target":"目標 A4","cue":""}
+{"t":38383,"tone":"in-tune","note":"A4","hz":"440.6 Hz","cents":"+2 cents","target":"目標 A4","cue":""}
+{"t":38485,"tone":"in-tune","note":"A4","hz":"440.6 Hz","cents":"+2 cents","target":"目標 A4","cue":""}
+{"t":38587,"tone":"in-tune","note":"A4","hz":"440.5 Hz","cents":"+2 cents","target":"目標 A4","cue":""}
+{"t":38689,"tone":"in-tune","note":"A4","hz":"440.6 Hz","cents":"+2 cents","target":"目標 A4","cue":""}
+{"t":38791,"tone":"in-tune","note":"A4","hz":"440.6 Hz","cents":"+2 cents","target":"目標 A4","cue":""}
+{"t":38892,"tone":"in-tune","note":"A4","hz":"440.7 Hz","cents":"+3 cents","target":"目標 A4","cue":""}
+{"t":38994,"tone":"in-tune","note":"A4","hz":"440.9 Hz","cents":"+3 cents","target":"目標 A4","cue":""}
+{"t":39096,"tone":"in-tune","note":"A4","hz":"441.0 Hz","cents":"+4 cents","target":"目標 A4","cue":""}
+{"t":39198,"tone":"in-tune","note":"A4","hz":"440.3 Hz","cents":"+1 cents","target":"目標 A4","cue":""}
+{"t":39300,"tone":"in-tune","note":"A4","hz":"440.7 Hz","cents":"+3 cents","target":"目標 A4","cue":""}
+{"t":39402,"tone":"in-tune","note":"A4","hz":"440.8 Hz","cents":"+3 cents","target":"目標 A4","cue":""}
+{"t":39504,"tone":"in-tune","note":"A4","hz":"441.0 Hz","cents":"+4 cents","target":"目標 A4","cue":""}
+{"t":39606,"tone":"in-tune","note":"A4","hz":"441.1 Hz","cents":"+4 cents","target":"目標 A4","cue":""}
+{"t":39708,"tone":"in-tune","note":"A4","hz":"441.3 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":39810,"tone":"in-tune","note":"A4","hz":"441.3 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":39912,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":40014,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":40115,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":40217,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":40319,"tone":"in-tune","note":"A4","hz":"441.5 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":40422,"tone":"in-tune","note":"A4","hz":"441.5 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":40524,"tone":"in-tune","note":"A4","hz":"441.5 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":40626,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":40728,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":40830,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":40931,"tone":"in-tune","note":"A4","hz":"441.3 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":41033,"tone":"in-tune","note":"A4","hz":"441.3 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":41135,"tone":"in-tune","note":"A4","hz":"441.3 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":41237,"tone":"in-tune","note":"A4","hz":"441.3 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":41339,"tone":"in-tune","note":"A4","hz":"441.3 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":41441,"tone":"in-tune","note":"A4","hz":"441.3 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":41543,"tone":"in-tune","note":"A4","hz":"441.3 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":41645,"tone":"in-tune","note":"A4","hz":"441.3 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":41746,"tone":"in-tune","note":"A4","hz":"441.3 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":41848,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":41950,"tone":"in-tune","note":"A4","hz":"441.4 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":42051,"tone":"in-tune","note":"A4","hz":"441.5 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":42153,"tone":"in-tune","note":"A4","hz":"441.6 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":42255,"tone":"in-tune","note":"A4","hz":"441.6 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":42359,"tone":"in-tune","note":"A4","hz":"441.6 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":42461,"tone":"in-tune","note":"A4","hz":"441.6 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":42563,"tone":"in-tune","note":"A4","hz":"441.5 Hz","cents":"+6 cents","target":"目標 A4","cue":""}
+{"t":42664,"tone":"in-tune","note":"A4","hz":"441.3 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":42766,"tone":"in-tune","note":"A4","hz":"441.2 Hz","cents":"+5 cents","target":"目標 A4","cue":""}
+{"t":42868,"tone":"in-tune","note":"A4","hz":"441.1 Hz","cents":"+4 cents","target":"目標 A4","cue":""}
+{"t":42970,"tone":"in-tune","note":"A4","hz":"441.0 Hz","cents":"+4 cents","target":"目標 A4","cue":""}
+{"t":43072,"tone":"in-tune","note":"A4","hz":"441.0 Hz","cents":"+4 cents","target":"目標 A4","cue":""}
+{"t":43177,"tone":"in-tune","note":"A4","hz":"440.7 Hz","cents":"+3 cents","target":"目標 A4","cue":""}
+{"t":43280,"tone":"off","note":"E5","hz":"656.1 Hz","cents":"−8 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":43382,"tone":"off","note":"E5","hz":"657.4 Hz","cents":"−5 cents","target":"目標 E5","cue":""}
+{"t":43483,"tone":"off","note":"E5","hz":"657.6 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":43585,"tone":"off","note":"E5","hz":"657.8 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":43687,"tone":"off","note":"E5","hz":"658.0 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":43789,"tone":"off","note":"E5","hz":"657.8 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":43891,"tone":"in-tune","note":"E5","hz":"657.6 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":43993,"tone":"in-tune","note":"E5","hz":"657.7 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":44094,"tone":"in-tune","note":"E5","hz":"657.7 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":44196,"tone":"in-tune","note":"E5","hz":"657.9 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":44298,"tone":"in-tune","note":"E5","hz":"657.9 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":44399,"tone":"in-tune","note":"E5","hz":"657.8 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":44501,"tone":"in-tune","note":"E5","hz":"657.6 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":44603,"tone":"in-tune","note":"E5","hz":"657.4 Hz","cents":"−5 cents","target":"目標 E5","cue":""}
+{"t":44705,"tone":"in-tune","note":"E5","hz":"656.5 Hz","cents":"−7 cents","target":"目標 E5","cue":""}
+{"t":44807,"tone":"off","note":"E5","hz":"656.2 Hz","cents":"−8 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":44909,"tone":"off","note":"E5","hz":"655.9 Hz","cents":"−9 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":45011,"tone":"off","note":"E5","hz":"655.3 Hz","cents":"−10 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":45113,"tone":"off","note":"E5","hz":"654.7 Hz","cents":"−12 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":45215,"tone":"off","note":"E5","hz":"654.6 Hz","cents":"−12 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":45317,"tone":"off","note":"E5","hz":"654.5 Hz","cents":"−13 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":45419,"tone":"off","note":"E5","hz":"654.4 Hz","cents":"−13 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":45521,"tone":"off","note":"E5","hz":"654.5 Hz","cents":"−12 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":45622,"tone":"off","note":"E5","hz":"654.8 Hz","cents":"−12 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":45724,"tone":"off","note":"E5","hz":"654.9 Hz","cents":"−12 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":45826,"tone":"off","note":"E5","hz":"656.1 Hz","cents":"−8 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":45928,"tone":"off","note":"E5","hz":"656.3 Hz","cents":"−8 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":46030,"tone":"off","note":"E5","hz":"656.2 Hz","cents":"−8 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":46132,"tone":"off","note":"E5","hz":"655.6 Hz","cents":"−10 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":46234,"tone":"off","note":"E5","hz":"655.3 Hz","cents":"−10 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":46336,"tone":"off","note":"E5","hz":"654.8 Hz","cents":"−12 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":46437,"tone":"off","note":"E5","hz":"654.7 Hz","cents":"−12 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":46540,"tone":"off","note":"E5","hz":"654.6 Hz","cents":"−12 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":46642,"tone":"off","note":"E5","hz":"654.6 Hz","cents":"−12 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":46744,"tone":"off","note":"E5","hz":"654.4 Hz","cents":"−13 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":46846,"tone":"off","note":"E5","hz":"653.9 Hz","cents":"−14 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":46948,"tone":"off","note":"E5","hz":"654.8 Hz","cents":"−12 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":47050,"tone":"off","note":"E5","hz":"656.2 Hz","cents":"−8 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":47150,"tone":"off","note":"E5","hz":"656.5 Hz","cents":"−7 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":47252,"tone":"off","note":"E5","hz":"656.8 Hz","cents":"−7 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":47354,"tone":"off","note":"E5","hz":"656.9 Hz","cents":"−6 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":47456,"tone":"off","note":"E5","hz":"657.0 Hz","cents":"−6 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":47559,"tone":"off","note":"E5","hz":"657.0 Hz","cents":"−6 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":47661,"tone":"off","note":"E5","hz":"657.0 Hz","cents":"−6 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":47764,"tone":"off","note":"E5","hz":"657.0 Hz","cents":"−6 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":47866,"tone":"off","note":"E5","hz":"657.1 Hz","cents":"−6 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":47968,"tone":"off","note":"E5","hz":"655.6 Hz","cents":"−10 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":48070,"tone":"off","note":"E5","hz":"655.5 Hz","cents":"−10 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":48172,"tone":"off","note":"E5","hz":"655.5 Hz","cents":"−10 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":48275,"tone":"off","note":"E5","hz":"657.7 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":48377,"tone":"off","note":"E5","hz":"658.0 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":48479,"tone":"off","note":"E5","hz":"658.0 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":48580,"tone":"off","note":"E5","hz":"658.1 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":48681,"tone":"off","note":"E5","hz":"658.2 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":48783,"tone":"in-tune","note":"E5","hz":"658.4 Hz","cents":"−2 cents","target":"目標 E5","cue":""}
+{"t":48885,"tone":"in-tune","note":"E5","hz":"658.5 Hz","cents":"−2 cents","target":"目標 E5","cue":""}
+{"t":48987,"tone":"in-tune","note":"E5","hz":"658.5 Hz","cents":"−2 cents","target":"目標 E5","cue":""}
+{"t":49090,"tone":"in-tune","note":"E5","hz":"658.5 Hz","cents":"−2 cents","target":"目標 E5","cue":""}
+{"t":49192,"tone":"in-tune","note":"E5","hz":"658.4 Hz","cents":"−2 cents","target":"目標 E5","cue":""}
+{"t":49294,"tone":"in-tune","note":"E5","hz":"658.3 Hz","cents":"−2 cents","target":"目標 E5","cue":""}
+{"t":49396,"tone":"in-tune","note":"E5","hz":"658.2 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":49498,"tone":"in-tune","note":"E5","hz":"658.1 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":49598,"tone":"in-tune","note":"E5","hz":"658.0 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":49700,"tone":"in-tune","note":"E5","hz":"658.1 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":49801,"tone":"in-tune","note":"E5","hz":"658.2 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":49903,"tone":"in-tune","note":"E5","hz":"658.2 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":50005,"tone":"in-tune","note":"E5","hz":"658.3 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":50108,"tone":"in-tune","note":"E5","hz":"658.3 Hz","cents":"−2 cents","target":"目標 E5","cue":""}
+{"t":50209,"tone":"in-tune","note":"E5","hz":"658.4 Hz","cents":"−2 cents","target":"目標 E5","cue":""}
+{"t":50310,"tone":"in-tune","note":"E5","hz":"658.5 Hz","cents":"−2 cents","target":"目標 E5","cue":""}
+{"t":50412,"tone":"in-tune","note":"E5","hz":"658.6 Hz","cents":"−2 cents","target":"目標 E5","cue":""}
+{"t":50514,"tone":"in-tune","note":"E5","hz":"658.6 Hz","cents":"−2 cents","target":"目標 E5","cue":""}
+{"t":50616,"tone":"in-tune","note":"E5","hz":"658.5 Hz","cents":"−2 cents","target":"目標 E5","cue":""}
+{"t":50718,"tone":"in-tune","note":"E5","hz":"658.4 Hz","cents":"−2 cents","target":"目標 E5","cue":""}
+{"t":50819,"tone":"in-tune","note":"E5","hz":"658.1 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":50921,"tone":"in-tune","note":"E5","hz":"657.9 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":51024,"tone":"in-tune","note":"E5","hz":"657.9 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":51126,"tone":"in-tune","note":"E5","hz":"657.9 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":51228,"tone":"in-tune","note":"E5","hz":"657.8 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":51330,"tone":"in-tune","note":"E5","hz":"657.8 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":51432,"tone":"in-tune","note":"E5","hz":"657.9 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":51533,"tone":"in-tune","note":"E5","hz":"658.0 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":51635,"tone":"in-tune","note":"E5","hz":"658.1 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":51737,"tone":"in-tune","note":"E5","hz":"658.2 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":51838,"tone":"in-tune","note":"E5","hz":"658.3 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":51940,"tone":"in-tune","note":"E5","hz":"658.3 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":52042,"tone":"in-tune","note":"E5","hz":"658.2 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":52144,"tone":"in-tune","note":"E5","hz":"658.2 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":52246,"tone":"in-tune","note":"E5","hz":"658.2 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":52348,"tone":"in-tune","note":"E5","hz":"658.2 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":52450,"tone":"in-tune","note":"E5","hz":"658.2 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":52552,"tone":"in-tune","note":"E5","hz":"658.3 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":52654,"tone":"in-tune","note":"E5","hz":"658.5 Hz","cents":"−2 cents","target":"目標 E5","cue":""}
+{"t":52755,"tone":"in-tune","note":"E5","hz":"658.6 Hz","cents":"−2 cents","target":"目標 E5","cue":""}
+{"t":52857,"tone":"in-tune","note":"E5","hz":"658.6 Hz","cents":"−2 cents","target":"目標 E5","cue":""}
+{"t":52959,"tone":"in-tune","note":"E5","hz":"658.4 Hz","cents":"−2 cents","target":"目標 E5","cue":""}
+{"t":53061,"tone":"in-tune","note":"E5","hz":"658.3 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":53162,"tone":"in-tune","note":"E5","hz":"658.3 Hz","cents":"−2 cents","target":"目標 E5","cue":""}
+{"t":53264,"tone":"in-tune","note":"E5","hz":"658.3 Hz","cents":"−2 cents","target":"目標 E5","cue":""}
+{"t":53366,"tone":"in-tune","note":"E5","hz":"658.2 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":53468,"tone":"in-tune","note":"E5","hz":"657.7 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":53570,"tone":"in-tune","note":"E5","hz":"657.9 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":53672,"tone":"in-tune","note":"E5","hz":"658.1 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":53774,"tone":"in-tune","note":"E5","hz":"658.1 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":53876,"tone":"in-tune","note":"E5","hz":"658.2 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":53978,"tone":"in-tune","note":"E5","hz":"658.4 Hz","cents":"−2 cents","target":"目標 E5","cue":""}
+{"t":54079,"tone":"in-tune","note":"E5","hz":"658.3 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":54181,"tone":"in-tune","note":"E5","hz":"658.2 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":54283,"tone":"in-tune","note":"E5","hz":"658.1 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":54385,"tone":"in-tune","note":"E5","hz":"658.2 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":54487,"tone":"in-tune","note":"E5","hz":"658.0 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":54588,"tone":"in-tune","note":"E5","hz":"657.9 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":54690,"tone":"in-tune","note":"E5","hz":"658.5 Hz","cents":"−2 cents","target":"目標 E5","cue":""}
+{"t":54792,"tone":"in-tune","note":"E5","hz":"658.5 Hz","cents":"−2 cents","target":"目標 E5","cue":""}
+{"t":54894,"tone":"in-tune","note":"E5","hz":"658.3 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":54996,"tone":"in-tune","note":"E5","hz":"657.6 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":55098,"tone":"in-tune","note":"E5","hz":"657.5 Hz","cents":"−5 cents","target":"目標 E5","cue":""}
+{"t":55198,"tone":"in-tune","note":"E5","hz":"657.4 Hz","cents":"−5 cents","target":"目標 E5","cue":""}
+{"t":55300,"tone":"in-tune","note":"E5","hz":"657.3 Hz","cents":"−5 cents","target":"目標 E5","cue":""}
+{"t":55402,"tone":"in-tune","note":"E5","hz":"657.3 Hz","cents":"−5 cents","target":"目標 E5","cue":""}
+{"t":55504,"tone":"in-tune","note":"E5","hz":"656.7 Hz","cents":"−7 cents","target":"目標 E5","cue":""}
+{"t":55606,"tone":"in-tune","note":"E5","hz":"656.6 Hz","cents":"−7 cents","target":"目標 E5","cue":""}
+{"t":55709,"tone":"in-tune","note":"E5","hz":"656.7 Hz","cents":"−7 cents","target":"目標 E5","cue":""}
+{"t":55811,"tone":"in-tune","note":"E5","hz":"657.0 Hz","cents":"−6 cents","target":"目標 E5","cue":""}
+{"t":55913,"tone":"in-tune","note":"E5","hz":"657.2 Hz","cents":"−5 cents","target":"目標 E5","cue":""}
+{"t":56014,"tone":"in-tune","note":"E5","hz":"658.0 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":56115,"tone":"in-tune","note":"E5","hz":"658.2 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":56217,"tone":"in-tune","note":"E5","hz":"658.1 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":56318,"tone":"in-tune","note":"E5","hz":"658.1 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":56420,"tone":"in-tune","note":"E5","hz":"658.1 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":56522,"tone":"in-tune","note":"E5","hz":"658.1 Hz","cents":"−3 cents","target":"目標 E5","cue":""}
+{"t":56625,"tone":"in-tune","note":"E5","hz":"657.9 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":56726,"tone":"in-tune","note":"E5","hz":"657.6 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":56828,"tone":"in-tune","note":"E5","hz":"657.5 Hz","cents":"−5 cents","target":"目標 E5","cue":""}
+{"t":56930,"tone":"in-tune","note":"E5","hz":"657.3 Hz","cents":"−5 cents","target":"目標 E5","cue":""}
+{"t":57031,"tone":"in-tune","note":"E5","hz":"657.3 Hz","cents":"−5 cents","target":"目標 E5","cue":""}
+{"t":57133,"tone":"in-tune","note":"E5","hz":"657.4 Hz","cents":"−5 cents","target":"目標 E5","cue":""}
+{"t":57235,"tone":"in-tune","note":"E5","hz":"657.6 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":57337,"tone":"in-tune","note":"E5","hz":"657.8 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":57438,"tone":"in-tune","note":"E5","hz":"657.6 Hz","cents":"−4 cents","target":"目標 E5","cue":""}
+{"t":57539,"tone":"in-tune","note":"E5","hz":"656.7 Hz","cents":"−7 cents","target":"目標 E5","cue":""}
+{"t":57641,"tone":"off","note":"E5","hz":"656.1 Hz","cents":"−8 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":57743,"tone":"off","note":"E5","hz":"655.2 Hz","cents":"−11 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":57845,"tone":"off","note":"E5","hz":"655.4 Hz","cents":"−10 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":57947,"tone":"off","note":"E5","hz":"654.4 Hz","cents":"−13 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":58049,"tone":"off","note":"E5","hz":"655.7 Hz","cents":"−9 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":58151,"tone":"off","note":"E5","hz":"656.7 Hz","cents":"−7 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":58253,"tone":"off","note":"E5","hz":"656.7 Hz","cents":"−7 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":58355,"tone":"off","note":"E5","hz":"656.8 Hz","cents":"−7 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":58457,"tone":"off","note":"E5","hz":"656.8 Hz","cents":"−6 cents","target":"目標 E5","cue":"↑ 調高"}
+{"t":58559,"tone":"off","note":"A3","hz":"219.6 Hz","cents":"+196 cents","target":"目標 G3","cue":"↓ 調低"}
+{"t":58661,"tone":"off","note":"A3","hz":"219.1 Hz","cents":"+193 cents","target":"目標 G3","cue":"↓ 調低"}
+{"t":58763,"tone":"off","note":"A3","hz":"219.3 Hz","cents":"+194 cents","target":"目標 G3","cue":"↓ 調低"}
+{"t":58865,"tone":"off","note":"A3","hz":"219.3 Hz","cents":"+194 cents","target":"目標 G3","cue":"↓ 調低"}
+{"t":58966,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":59069,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":59170,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}
+{"t":59272,"tone":"idle","note":"–","hz":"","cents":"","target":"","cue":""}

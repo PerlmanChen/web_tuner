@@ -9,6 +9,7 @@
 - [x] 2.3 實作平滑處理（median + EMA），並附測試
 - [x] 2.4 實作含 hysteresis 的最近弦選擇，並附測試
 - [x] 2.5 實作以 frame timestamp 驅動的準確追蹤器（±5 cents、500 ms），並附測試
+- [x] 2.6 準確追蹤器改為遲滯（進入 ±5、離開 ±8）；準確狀態改以綠色與加粗指針呈現、非準確為紅色，移除畫面上的準確文字（live 文字保留），並附測試
 
 ## 3. 資料與儲存（`src/data`）
 - [x] 3.1 定義樂器與內建調弦（小提琴、中提琴、大提琴、吉他、烏克麗麗），並以測試驗證推導出的標籤與頻率
@@ -46,5 +47,6 @@
 
 ## 9. 驗證
 - [x] 9.1 將每個 spec Scenario 對應到測試，並撰寫 `test-reports/YYYY-MM-DD_HHMM_add-instrument-tuner.md`
-- [ ] 9.2 實機手動測試：iOS Safari、iOS 已安裝 PWA、Android Chrome、桌機 Chrome 與 Firefox；以真實樂器調整平滑與 hysteresis 常數
+- [x] 9.2 桌機 Chrome 實機測試：以小提琴撥奏與弓奏驗證偵測、平滑與遲滯常數，並將實測資料列入回歸測試
+- [x] 9.4 其他平台實機測試：iOS Safari、iOS 已安裝 PWA、Android Chrome、桌機 Firefox
 - [x] 9.3 執行 `openspec validate add-instrument-tuner` 與完整 lint / typecheck / test，確認 coverage（整體至少 80%、diff 至少 85%）
