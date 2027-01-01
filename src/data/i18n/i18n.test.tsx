@@ -7,21 +7,21 @@ import { I18nProvider } from './I18nProvider'
 import { browserLanguages, detectLanguage, matchLanguage, translate } from './translate'
 
 describe('translate', () => {
-  it('returns the active language text', () => {
+  it('回傳目前語言的文字', () => {
     expect(translate('en', 'app.title')).toBe('Tuner')
     expect(translate('zh-Hant', 'app.title')).toBe('調音器')
   })
 
-  it('falls back to English when a Traditional Chinese key is missing', () => {
+  it('繁體中文缺少 key 時退回英文', () => {
     const catalogs: Record<'en' | 'zh-Hant', Catalog> = { en: { 'app.title': 'Tuner' }, 'zh-Hant': {} }
     expect(translate('zh-Hant', 'app.title', undefined, catalogs)).toBe('Tuner')
   })
 
-  it('falls back to the key when both catalogs miss it', () => {
+  it('兩份語系檔都沒有時退回 key', () => {
     expect(translate('zh-Hant', 'app.title', undefined, { en: {}, 'zh-Hant': {} })).toBe('app.title')
   })
 
-  it('interpolates parameters and leaves unknown placeholders', () => {
+  it('帶入參數並保留未知的 placeholder', () => {
     const catalogs: Record<'en' | 'zh-Hant', Catalog> = { en: { 'app.title': '{note} at {hz} Hz {x}' }, 'zh-Hant': {} }
     expect(translate('en', 'app.title', { note: 'A4', hz: 440 }, catalogs)).toBe('A4 at 440 Hz {x}')
   })
@@ -43,11 +43,11 @@ describe('detectLanguage', () => {
     [['ja', 'zh-TW', 'en'], 'zh-Hant'],
     [['en-GB', 'zh-TW'], 'en'],
     [['zh-CN', 'zh-TW'], 'en'],
-  ])('%j -> %s', (languages, expected) => {
+  ])('%j 對應到 %s', (languages, expected) => {
     expect(detectLanguage(languages)).toBe(expected)
   })
 
-  it('classifies single tags', () => {
+  it('判斷單一語言標籤', () => {
     expect(matchLanguage('en-US')).toBe('en')
     expect(matchLanguage('zh-MO')).toBe('zh-Hant')
     expect(matchLanguage('zh-SG')).toBe('unsupported')
@@ -56,7 +56,7 @@ describe('detectLanguage', () => {
 })
 
 describe('browserLanguages', () => {
-  it('prefers navigator.languages, then navigator.language', () => {
+  it('優先使用 navigator.languages，其次 navigator.language', () => {
     expect(browserLanguages({ languages: ['zh-TW', 'en'], language: 'x' })).toEqual(['zh-TW', 'en'])
     expect(browserLanguages({ languages: [], language: 'fr' })).toEqual(['fr'])
     expect(browserLanguages({ languages: [], language: '' })).toEqual([])
@@ -81,7 +81,7 @@ describe('I18nProvider', () => {
     localStorage.clear()
   })
 
-  it('shows English by default for unsupported browser languages', () => {
+  it('不支援的瀏覽器語言預設顯示英文', () => {
     render(
       <I18nProvider initialLang={null} languages={['fr']}>
         <Probe />
@@ -91,7 +91,7 @@ describe('I18nProvider', () => {
     expect(document.documentElement.lang).toBe('en')
   })
 
-  it('shows Traditional Chinese on first visit with a zh-TW browser', () => {
+  it('zh-TW 瀏覽器首次造訪顯示繁體中文', () => {
     render(
       <I18nProvider initialLang={null} languages={['zh-TW']}>
         <Probe />
@@ -101,7 +101,7 @@ describe('I18nProvider', () => {
     expect(document.documentElement.lang).toBe('zh-Hant')
   })
 
-  it('prefers the saved choice over the browser language', () => {
+  it('已儲存的選擇優先於瀏覽器語言', () => {
     render(
       <I18nProvider initialLang="en" languages={['zh-TW']}>
         <Probe />
@@ -110,7 +110,7 @@ describe('I18nProvider', () => {
     expect(screen.getByTestId('lang')).toHaveTextContent('en')
   })
 
-  it('switches immediately, updates <html lang> and persists across reload', () => {
+  it('立即切換、更新 <html lang> 並在重新載入後保留', () => {
     const store = createSettingsStore()
     const save = (lang: 'en' | 'zh-Hant') => store.save({ ...store.load(), lang })
     const { unmount } = render(
@@ -133,14 +133,14 @@ describe('I18nProvider', () => {
     expect(screen.getByRole('heading')).toHaveTextContent('調音器')
   })
 
-  it('detects from navigator when no languages are passed', () => {
+  it('未傳入語言清單時由 navigator 偵測', () => {
     vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['zh-HK'])
     const wrapper = ({ children }: { children: ReactNode }) => <I18nProvider initialLang={null}>{children}</I18nProvider>
     expect(renderHook(() => useI18n(), { wrapper }).result.current.lang).toBe('zh-Hant')
     vi.restoreAllMocks()
   })
 
-  it('throws when used outside the provider', () => {
+  it('在 provider 外使用時丟出錯誤', () => {
     vi.spyOn(console, 'error').mockImplementation(() => undefined)
     expect(() => renderHook(() => useI18n())).toThrow('useI18n must be used inside I18nProvider')
     vi.restoreAllMocks()

@@ -56,7 +56,7 @@ async function installFakeMic(page: Page, options: FakeMicOptions = {}) {
 }
 
 export async function shot(page: Page, testInfo: TestInfo, name: string) {
-  const safe = `${testInfo.project.name}-${name}`.replace(/[^\w.-]+/g, '_')
+  const safe = `${testInfo.project.name}-${name}`.replace(/[^\p{L}\p{N}._-]+/gu, '_')
   const path = testInfo.outputPath(`${safe}.png`)
   await page.screenshot({ path, fullPage: true })
   await testInfo.attach(name, { path, contentType: 'image/png' })

@@ -5,7 +5,18 @@ import type { FullResult, Reporter, TestCase, TestResult } from '@playwright/tes
 const REPORT_DIR = 'test-reports'
 const SHOT_DIR = join(REPORT_DIR, 'screenshots')
 
+const STATUS_TEXT: Record<string, string> = {
+  passed: '通過',
+  failed: '失敗',
+  timedOut: '逾時',
+  skipped: '略過',
+  interrupted: '中斷',
+}
+
 const pad = (n: number) => String(n).padStart(2, '0')
+
+/** 去掉路徑不安全的字元，保留中文與英數。 */
+const safeName = (s: string) => s.replace(/[^\p{L}\p{N}._-]+/gu, '_')
 
 function stamp(d: Date): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}`
@@ -13,7 +24,7 @@ function stamp(d: Date): string {
 
 type Row = { title: string; project: string; status: string; ms: number; shots: string[]; error?: string }
 
-/** Writes test-reports/YYYY-MM-DD_HHMM_<name>.md listing each case with its screenshots. */
+/** 產出 test-reports/YYYY-MM-DD_HHMM_<name>.md，列出每個案例與對應截圖。 */
 export default class MarkdownReporter implements Reporter {
   private rows: Row[] = []
   private readonly started = new Date()
@@ -25,7 +36,7 @@ export default class MarkdownReporter implements Reporter {
     const shots = result.attachments
       .filter((a) => a.contentType === 'image/png' && a.path)
       .map((a) => {
-        const file = `${this.name}_${project}_${a.name}.png`.replace(/[^\w.-]+/g, '_')
+        const file = safeName(`${this.name}_${project}_${a.name}`) + '.png'
         const target = join(SHOT_DIR, file)
         copyFileSync(a.path!, target)
         return relative(REPORT_DIR, target)
@@ -44,25 +55,26 @@ export default class MarkdownReporter implements Reporter {
     mkdirSync(REPORT_DIR, { recursive: true })
     const passed = this.rows.filter((r) => r.status === 'passed').length
     const lines = [
-      `# E2E report: ${this.name}`,
+      `# E2E 測試報告：${this.name}`,
       '',
-      `- Run: ${this.started.toISOString()}`,
-      `- Result: **${result.status}** (${passed}/${this.rows.length} passed)`,
+      `- 執行時間：${this.started.toLocaleString('zh-TW', { timeZoneName: 'short' })}`,
+      `- 結果：**${STATUS_TEXT[result.status] ?? result.status}**（${this.rows.length} 個案例中 ${passed} 個通過）`,
       '',
-      '| Case | Project | Status | Time | Screenshots |',
+      '| 案例 | 執行環境 | 結果 | 耗時 | 截圖 |',
       '| --- | --- | --- | --- | --- |',
       ...this.rows.map(
         (r) =>
-          `| ${r.title} | ${r.project} | ${r.status === 'passed' ? 'PASS' : `FAIL (${r.status})`} | ${r.ms} ms | ${
+          `| ${r.title} | ${r.project} | ${r.status === 'passed' ? 'PASS' : `FAIL（${STATUS_TEXT[r.status] ?? r.status}）`} | ${r.ms} ms | ${
             r.shots.map((s) => `[${basename(s)}](${s})`).join('<br>') || '-'
           } |`,
       ),
       '',
-      ...this.rows.filter((r) => r.error).map((r) => `- **${r.title}**: ${r.error}`),
+      ...(this.rows.some((r) => r.error) ? ['## 失敗細節', ''] : []),
+      ...this.rows.filter((r) => r.error).map((r) => `- **${r.title}**：${r.error}`),
       '',
     ]
     const file = join(REPORT_DIR, `${stamp(this.started)}_${this.name}.md`)
     writeFileSync(file, lines.join('\n'))
-    console.log(`Markdown report: ${file}`)
+    console.log(`測試報告：${file}`)
   }
 }

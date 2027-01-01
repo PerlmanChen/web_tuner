@@ -5,7 +5,7 @@ import { useSettings } from './useSettings'
 describe('useSettings', () => {
   afterEach(() => localStorage.clear())
 
-  it('loads, updates and saves settings', () => {
+  it('載入、更新並儲存設定', () => {
     const store = createSettingsStore()
     const { result } = renderHook(() => useSettings(store))
     expect(result.current.storageStatus).toBe('empty')
@@ -16,7 +16,7 @@ describe('useSettings', () => {
     expect(createSettingsStore().load().refA4).toBe(442)
   })
 
-  it('does not save when nothing changed, keeping corrupt data intact', () => {
+  it('沒有變更就不儲存，保留損毀的資料', () => {
     localStorage.setItem(STORAGE_KEY, 'broken')
     const store = createSettingsStore()
     const { result } = renderHook(() => useSettings(store))

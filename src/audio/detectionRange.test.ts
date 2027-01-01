@@ -11,11 +11,11 @@ function sine(freq: number, size: number): Float32Array {
 }
 
 describe('detectionSettings', () => {
-  it('uses the chromatic range without a tuning', () => {
+  it('沒有調弦時使用 Chromatic 範圍', () => {
     expect(detectionSettings(null, 440, SR)).toEqual({ range: CHROMATIC_RANGE, frameSize: 4096 })
   })
 
-  it('sets the lower bound three semitones below the lowest string', () => {
+  it('下限為最低弦再低 3 個半音', () => {
     const guitar = standardTuning(findInstrument('guitar')!)
     const { range, frameSize } = detectionSettings(guitar, 440, SR)
     expect(centsBetween(noteToHz(40), range.minHz)).toBeCloseTo(300, 6) // E2
@@ -23,14 +23,14 @@ describe('detectionSettings', () => {
     expect(frameSize).toBe(2048)
   })
 
-  it('follows the reference pitch', () => {
+  it('隨參考音高變動', () => {
     const cello = standardTuning(findInstrument('cello')!)
     const at440 = detectionSettings(cello, 440, SR).range.minHz
     const at415 = detectionSettings(cello, 415, SR).range.minHz
     expect(at415).toBeLessThan(at440)
   })
 
-  it('widens the range and frame for a custom tuning below C2', () => {
+  it('低於 C2 的自訂調弦會放寬範圍並加大 frame', () => {
     const low = custom([28, 45, 50, 55, 59, 64]) // E1 = 41.2 Hz
     const { range, frameSize } = detectionSettings(low, 440, SR)
     expect(range.minHz).toBeLessThan(noteToHz(28))
@@ -41,12 +41,12 @@ describe('detectionSettings', () => {
     expect(Math.abs(centsBetween(result!.hz, noteToHz(28)))).toBeLessThan(1)
   })
 
-  it('raises the upper bound for very high custom strings', () => {
+  it('自訂極高音弦時提高上限', () => {
     const high = custom([96, 100, 103, 108]) // up to C8
     expect(detectionSettings(high, 440, SR).range.maxHz).toBeGreaterThan(noteToHz(108))
   })
 
-  it('treats an empty tuning like chromatic', () => {
+  it('空調弦視同 Chromatic', () => {
     expect(detectionSettings(custom([]), 440, SR).range).toEqual(CHROMATIC_RANGE)
   })
 })

@@ -12,7 +12,7 @@ function setup(config = chromatic, fake = fakeTunerDeps()) {
 }
 
 describe('useTuner', () => {
-  it('produces readings from frames while listening', async () => {
+  it('聆聽時由 frame 產生讀數', async () => {
     const { result, fake } = setup()
     await act(() => result.current.start())
     expect(result.current.status).toBe('listening')
@@ -20,7 +20,7 @@ describe('useTuner', () => {
     expect(result.current.reading?.noteName).toBe('A4')
   })
 
-  it('pauses and resumes detection', async () => {
+  it('可暫停與恢復偵測', async () => {
     const { result, fake } = setup()
     act(() => result.current.pauseDetection())
     await act(() => result.current.start())
@@ -33,7 +33,7 @@ describe('useTuner', () => {
     expect(result.current.reading).toBeNull()
   })
 
-  it('resizes the analyser frame when the tuning needs a lower range', async () => {
+  it('調弦需要更低範圍時加大 analyser frame', async () => {
     const { result, fake, rerender } = setup()
     await act(() => result.current.start())
     const low: Tuning = { id: 'x', name: 'x', strings: [28, 45, 50, 55, 59, 64], builtIn: false }
@@ -43,7 +43,7 @@ describe('useTuner', () => {
     expect(fake.mic.setFrameSize).toHaveBeenLastCalledWith(2048)
   })
 
-  it('drops a microphone that resolves after stop was pressed', async () => {
+  it('按下 stop 後才回來的麥克風會被丟棄', async () => {
     const fake = fakeTunerDeps()
     let resolveMic: (m: unknown) => void = () => undefined
     fake.deps.openMic.mockImplementationOnce(() => new Promise((r) => (resolveMic = r as never)))
@@ -65,7 +65,7 @@ describe('useTuner', () => {
     expect(result.current.status).toBe('idle')
   })
 
-  it('does not open the microphone when stopped before the audio context is ready', async () => {
+  it('AudioContext 就緒前就停止則不開啟麥克風', async () => {
     const { result, fake } = setup()
     let pending: Promise<void> = Promise.resolve()
     act(() => {
@@ -76,7 +76,7 @@ describe('useTuner', () => {
     expect(fake.deps.openMic).not.toHaveBeenCalled()
   })
 
-  it('ignores errors from a superseded start', async () => {
+  it('忽略已被取代的 start 所產生的錯誤', async () => {
     const fake = fakeTunerDeps()
     let rejectMic: (e: unknown) => void = () => undefined
     fake.deps.openMic.mockImplementationOnce(() => new Promise((_, r) => (rejectMic = r)))

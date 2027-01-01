@@ -5,7 +5,7 @@ import { fakeAudioContext, fakeMediaDevices, fakeStream, fakeTrack, manualSchedu
 const domError = (name: string) => Object.assign(new Error(name), { name })
 
 describe('openMic', () => {
-  it('requests audio with echo cancellation, noise suppression and AGC disabled', async () => {
+  it('要求音訊時關閉 echo cancellation、noise suppression 與 AGC', async () => {
     const getUserMedia = vi.fn(async () => fakeStream())
     const { ctx, analyser, source } = fakeAudioContext()
     const mic = await openMic(ctx, 2048, fakeMediaDevices(getUserMedia))
@@ -18,13 +18,13 @@ describe('openMic', () => {
     expect(mic.sampleRate).toBe(48000)
   })
 
-  it('never routes the microphone to the speakers', async () => {
+  it('不會把麥克風接到喇叭', async () => {
     const { ctx, analyser } = fakeAudioContext()
     await openMic(ctx, 2048, fakeMediaDevices(async () => fakeStream()))
     expect(analyser.connect).not.toHaveBeenCalled()
   })
 
-  it('resizes the frame and releases the device on stop', async () => {
+  it('可調整 frame 大小，stop 時釋放裝置', async () => {
     const track = fakeTrack()
     const { ctx, analyser, source } = fakeAudioContext()
     const mic = await openMic(ctx, 2048, fakeMediaDevices(async () => fakeStream([track])))
@@ -42,7 +42,7 @@ describe('openMic', () => {
     ['NotReadableError', 'noDevice'],
     ['OverconstrainedError', 'noDevice'],
     ['AbortError', 'unknown'],
-  ])('maps %s to %s', async (name, kind) => {
+  ])('%s 對應到 %s', async (name, kind) => {
     const { ctx } = fakeAudioContext()
     const devices = fakeMediaDevices(async () => {
       throw domError(name)
@@ -50,7 +50,7 @@ describe('openMic', () => {
     await expect(openMic(ctx, 2048, devices)).rejects.toMatchObject({ kind })
   })
 
-  it('reports noDevice when the stream has no audio track', async () => {
+  it('stream 沒有音訊軌時回報 noDevice', async () => {
     const video = { stop: vi.fn(), kind: 'video' } as unknown as MediaStreamTrack
     const { ctx } = fakeAudioContext()
     await expect(openMic(ctx, 2048, fakeMediaDevices(async () => fakeStream([video])))).rejects.toMatchObject({
@@ -59,14 +59,14 @@ describe('openMic', () => {
     expect(video.stop).toHaveBeenCalled()
   })
 
-  it('reports unsupported without mediaDevices', async () => {
+  it('沒有 mediaDevices 時回報 unsupported', async () => {
     const { ctx } = fakeAudioContext()
     await expect(openMic(ctx, 2048, undefined)).rejects.toMatchObject({ kind: 'unsupported' })
   })
 })
 
 describe('toMicError', () => {
-  it('passes MicError through and handles non-errors', () => {
+  it('原樣傳遞 MicError 並處理非 Error 值', () => {
     const e = new MicError('noDevice')
     expect(toMicError(e)).toBe(e)
     expect(toMicError('boom').kind).toBe('unknown')
@@ -80,7 +80,7 @@ describe('getAudioContext', () => {
     vi.unstubAllGlobals()
   })
 
-  it('creates one shared context and resumes it when suspended', async () => {
+  it('只建立一個共用 context，suspended 時 resume', async () => {
     const resume = vi.fn(async () => undefined)
     const Ctor = vi.fn(function (this: Record<string, unknown>) {
       this.state = 'suspended'
@@ -94,7 +94,7 @@ describe('getAudioContext', () => {
     expect(resume).toHaveBeenCalled()
   })
 
-  it('falls back to webkitAudioContext and fails without Web Audio', async () => {
+  it('退回 webkitAudioContext，沒有 Web Audio 時失敗', async () => {
     vi.stubGlobal('AudioContext', undefined)
     vi.stubGlobal('webkitAudioContext', function (this: Record<string, unknown>) {
       this.state = 'running'
@@ -107,7 +107,7 @@ describe('getAudioContext', () => {
 })
 
 describe('startFrameLoop', () => {
-  it('delivers one frame per animation frame with its timestamp', () => {
+  it('每個 animation frame 送出一個 frame 與其 timestamp', () => {
     const { analyser } = fakeAudioContext()
     analyser.fill = 0.25
     const scheduler = manualScheduler()
@@ -123,7 +123,7 @@ describe('startFrameLoop', () => {
     expect((frame as Float32Array).length).toBe(2048)
   })
 
-  it('follows analyser frame size changes', () => {
+  it('跟隨 analyser frame 大小變化', () => {
     const { analyser } = fakeAudioContext()
     const scheduler = manualScheduler()
     const onFrame = vi.fn()
@@ -133,7 +133,7 @@ describe('startFrameLoop', () => {
     expect((onFrame.mock.calls[0]![0] as Float32Array).length).toBe(4096)
   })
 
-  it('suspends, resumes and stops', () => {
+  it('可暫停、恢復與停止', () => {
     const { analyser } = fakeAudioContext()
     const scheduler = manualScheduler()
     const onFrame = vi.fn()
@@ -156,7 +156,7 @@ describe('startFrameLoop', () => {
     expect(scheduler.pendingCount).toBe(0)
   })
 
-  it('uses requestAnimationFrame by default', () => {
+  it('預設使用 requestAnimationFrame', () => {
     const raf = vi.fn(() => 7)
     const caf = vi.fn()
     vi.stubGlobal('requestAnimationFrame', raf)

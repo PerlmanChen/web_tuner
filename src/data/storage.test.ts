@@ -42,7 +42,7 @@ const stored = (overrides: Record<string, unknown> = {}) =>
   JSON.stringify({ version: SCHEMA_VERSION, ...defaultSettings(), ...overrides })
 
 describe('defaultSettings', () => {
-  it('defaults to Guitar Standard, A4 = 440 Hz and no language choice', () => {
+  it('預設為 Guitar Standard、A4 = 440 Hz 且未選語言', () => {
     expect(defaultSettings()).toEqual({
       customTunings: [],
       selection: { instrumentId: 'guitar', tuningId: 'guitar.standard' },
@@ -53,7 +53,7 @@ describe('defaultSettings', () => {
 })
 
 describe('createSettingsStore', () => {
-  it('restores the selected instrument and tuning after reload', () => {
+  it('重新載入後還原選取的樂器與調弦', () => {
     const storage = memoryStorage()
     const settings: Settings = {
       ...defaultSettings(),
@@ -66,7 +66,7 @@ describe('createSettingsStore', () => {
     expect(reloaded.status).toBe('ok')
   })
 
-  it('round-trips custom tunings, reference pitch and language', () => {
+  it('自訂調弦、參考音高與語言可來回存取', () => {
     const storage = memoryStorage()
     const settings: Settings = {
       customTunings: [custom],
@@ -79,16 +79,16 @@ describe('createSettingsStore', () => {
     expect(JSON.parse(storage.getItem(STORAGE_KEY)!).version).toBe(SCHEMA_VERSION)
   })
 
-  it('returns defaults with status "empty" when nothing is stored', () => {
+  it('沒有資料時回傳預設值且狀態為 empty', () => {
     const store = createSettingsStore(memoryStorage())
     expect(store.load()).toEqual(defaultSettings())
     expect(store.status).toBe('empty')
   })
 
   it.each([
-    ['unparseable JSON', '{not json'],
-    ['unknown schema version', stored({ version: 99 })],
-  ])('falls back to defaults for %s and does not overwrite it on load', (_, raw) => {
+    ['無法解析的 JSON', '{not json'],
+    ['未知的 schema 版本', stored({ version: 99 })],
+  ])('%s 時退回預設值且載入時不覆寫', (_, raw) => {
     const storage = memoryStorage({ [STORAGE_KEY]: raw })
     const store = createSettingsStore(storage)
     expect(store.load()).toEqual(defaultSettings())
@@ -99,7 +99,7 @@ describe('createSettingsStore', () => {
     expect(storage.getItem(STORAGE_KEY)).not.toBe(raw)
   })
 
-  it('works in memory when localStorage throws', () => {
+  it('localStorage 丟例外時改用記憶體', () => {
     const store = createSettingsStore(throwingStorage())
     expect(store.load()).toEqual(defaultSettings())
     expect(store.status).toBe('unavailable')
@@ -108,14 +108,14 @@ describe('createSettingsStore', () => {
     expect(store.load()).toEqual(settings)
   })
 
-  it('works in memory when no storage is available', () => {
+  it('沒有可用 storage 時改用記憶體', () => {
     const store = createSettingsStore(null)
     expect(store.status).toBe('unavailable')
     store.save({ ...defaultSettings(), refA4: 441 })
     expect(store.load().refA4).toBe(441)
   })
 
-  it('switches to memory when a write fails', () => {
+  it('寫入失敗時改用記憶體', () => {
     const storage = memoryStorage()
     storage.setItem = () => {
       throw new Error('QuotaExceededError')
@@ -126,7 +126,7 @@ describe('createSettingsStore', () => {
     expect(store.load().refA4).toBe(443)
   })
 
-  it('uses the real localStorage by default', () => {
+  it('預設使用真正的 localStorage', () => {
     localStorage.clear()
     createSettingsStore().save({ ...defaultSettings(), refA4: 444 })
     expect(createSettingsStore().load().refA4).toBe(444)
@@ -136,43 +136,43 @@ describe('createSettingsStore', () => {
 
 describe('parseStored', () => {
   it.each([
-    ['non-object', '42'],
-    ['missing custom tunings', stored({ customTunings: 'x' })],
-    ['reference pitch out of range', stored({ refA4: 400 })],
-    ['non-integer reference pitch', stored({ refA4: 440.5 })],
-    ['unknown language', stored({ lang: 'fr' })],
-    ['invalid selection', stored({ selection: null })],
-    ['custom tuning for unknown instrument', stored({ customTunings: [{ ...custom, instrumentId: 'bass' }] })],
-    ['custom tuning with wrong string count', stored({ customTunings: [{ ...custom, strings: [40, 45] }] })],
-    ['custom tuning with empty name', stored({ customTunings: [{ ...custom, name: ' ' }] })],
-    ['custom tuning flagged built-in', stored({ customTunings: [{ ...custom, builtIn: true }] })],
-    ['custom tuning out of pitch range', stored({ customTunings: [{ ...custom, strings: [0, 45, 50, 55, 59, 64] }] })],
-    ['non-object custom tuning', stored({ customTunings: [null] })],
-    ['duplicate custom ids', stored({ customTunings: [custom, custom] })],
-  ])('rejects %s', (_, raw) => {
+    ['非物件', '42'],
+    ['自訂調弦欄位錯誤', stored({ customTunings: 'x' })],
+    ['參考音高超出範圍', stored({ refA4: 400 })],
+    ['參考音高非整數', stored({ refA4: 440.5 })],
+    ['未知語言', stored({ lang: 'fr' })],
+    ['selection 無效', stored({ selection: null })],
+    ['自訂調弦指向未知樂器', stored({ customTunings: [{ ...custom, instrumentId: 'bass' }] })],
+    ['自訂調弦弦數錯誤', stored({ customTunings: [{ ...custom, strings: [40, 45] }] })],
+    ['自訂調弦名稱為空', stored({ customTunings: [{ ...custom, name: ' ' }] })],
+    ['自訂調弦被標記為內建', stored({ customTunings: [{ ...custom, builtIn: true }] })],
+    ['自訂調弦音高超出範圍', stored({ customTunings: [{ ...custom, strings: [0, 45, 50, 55, 59, 64] }] })],
+    ['自訂調弦非物件', stored({ customTunings: [null] })],
+    ['自訂調弦 id 重複', stored({ customTunings: [custom, custom] })],
+  ])('拒絕 %s', (_, raw) => {
     expect(parseStored(raw)).toBeNull()
   })
 })
 
 describe('resolveSelection', () => {
-  it('falls back to the standard tuning when the tuning no longer exists', () => {
+  it('調弦不存在時退回標準調弦', () => {
     const settings = { ...defaultSettings(), selection: { instrumentId: 'violin', tuningId: 'gone' } }
     expect(resolveSelection(settings)).toEqual({ instrumentId: 'violin', tuningId: 'violin.standard' })
   })
 
-  it('falls back to the default instrument when the instrument is unknown', () => {
+  it('樂器未知時退回預設樂器', () => {
     const settings = { ...defaultSettings(), selection: { instrumentId: 'bass', tuningId: 'x' } }
     expect(resolveSelection(settings)).toEqual(defaultSettings().selection)
   })
 
-  it('does not select a custom tuning that belongs to another instrument', () => {
+  it('不會選到屬於其他樂器的自訂調弦', () => {
     const settings = { ...defaultSettings(), customTunings: [custom], selection: { instrumentId: 'cello', tuningId: custom.id } }
     expect(resolveSelection(settings).tuningId).toBe('cello.standard')
   })
 })
 
 describe('isPitchInRange', () => {
-  it('accepts 16 Hz to 4200 Hz and rejects values outside', () => {
+  it('接受 16 Hz 到 4200 Hz，超出則拒絕', () => {
     expect(isPitchInRange(36, 440)).toBe(true) // C2
     expect(isPitchInRange(12, 440)).toBe(true) // C0, about 16.35 Hz
     expect(isPitchInRange(11, 440)).toBe(false) // B-1, about 15.4 Hz

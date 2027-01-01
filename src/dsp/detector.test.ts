@@ -32,7 +32,7 @@ function whiteNoise(size: number, amp: number): Float32Array {
 
 describe('detect', () => {
   it.each([65.41, 82.41, 110, 196, 330, 440, 880, 1318.5, 2000])(
-    'finds a %f Hz sine within 1 cent',
+    '偵測 %f Hz sine 誤差在 1 cent 內',
     (freq) => {
       const result = detect(scale(synth(freq, [1], 4096), 0.5), SR, RANGE)
       expect(result).not.toBeNull()
@@ -40,19 +40,19 @@ describe('detect', () => {
     },
   )
 
-  it('finds C2 (65.41 Hz) in a default 2048-sample frame', () => {
+  it('在預設 2048 樣本 frame 中偵測 C2（65.41 Hz）', () => {
     const result = detect(scale(synth(65.41, [1]), 0.5), SR, { minHz: 55, maxHz: 2500 })
     expect(result).not.toBeNull()
     expect(Math.abs(centsBetween(result!.hz, 65.41))).toBeLessThan(1)
   })
 
-  it('finds a sawtooth-like tone within 1 cent', () => {
+  it('偵測類 sawtooth 音色誤差在 1 cent 內', () => {
     const saw = Array.from({ length: 12 }, (_, k) => 1 / (k + 1))
     const result = detect(scale(synth(196, saw), 0.3), SR, RANGE)
     expect(Math.abs(centsBetween(result!.hz, 196))).toBeLessThan(1)
   })
 
-  it('does not report an octave error when the fundamental is weaker than the 2nd harmonic', () => {
+  it('基頻弱於第二泛音時不回報八度錯誤', () => {
     const weak = [0.3, 1, 0.8, 0.6, 0.45, 0.3, 0.2]
     const result = detect(scale(synth(196, weak), 0.3), SR, RANGE)
     expect(result).not.toBeNull()
@@ -60,32 +60,32 @@ describe('detect', () => {
     expect(result!.hz).toBeLessThan(300)
   })
 
-  it('returns null for silence and very quiet input', () => {
+  it('靜音與極小音量回傳 null', () => {
     expect(detect(new Float32Array(2048), SR, RANGE)).toBeNull()
     expect(detect(scale(synth(440, [1]), 0.001), SR, RANGE)).toBeNull()
   })
 
-  it('returns null for broadband noise', () => {
+  it('寬頻雜訊回傳 null', () => {
     expect(detect(whiteNoise(2048, 0.5), SR, RANGE)).toBeNull()
   })
 
-  it('ignores pitches outside the allowed range', () => {
+  it('忽略超出允許範圍的音高', () => {
     expect(detect(scale(synth(440, [1]), 0.5), SR, { minHz: 250, maxHz: 300 })).toBeNull()
     expect(detect(scale(synth(100, [1]), 0.5), SR, { minHz: 200, maxHz: 2500 })).toBeNull()
   })
 
-  it('reports clarity above the threshold for clean tones', () => {
+  it('乾淨音色的 clarity 高於門檻', () => {
     const result = detect(scale(synth(440, [1]), 0.5), SR, RANGE)
     expect(result!.clarity).toBeGreaterThanOrEqual(CLARITY_THRESHOLD)
   })
 
-  it('returns null when the frame is too short for the range', () => {
+  it('frame 長度不足以涵蓋該範圍時回傳 null', () => {
     expect(detect(new Float32Array(16).fill(0.5), SR, RANGE)).toBeNull()
   })
 })
 
 describe('requiredFrameSize', () => {
-  it('uses 2048 samples down to about C2 and grows for lower tunings', () => {
+  it('到 C2 附近用 2048 樣本，更低的調弦則加大', () => {
     expect(requiredFrameSize(55, SR)).toBe(2048)
     expect(requiredFrameSize(30, SR)).toBe(4096)
     expect(requiredFrameSize(16, SR)).toBe(8192)

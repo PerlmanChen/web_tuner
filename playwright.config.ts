@@ -21,6 +21,7 @@ export default defineConfig({
   webServer: {
     command: `pnpm exec vite --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}`,
-    reuseExistingServer: !process.env.CI,
+    // 本機沿用既有的 dev server；GitHub Actions 上一定是全新環境。
+    reuseExistingServer: !process.env.GITHUB_ACTIONS,
   },
 })

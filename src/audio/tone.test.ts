@@ -3,7 +3,7 @@ import { startFrameLoop } from './mic'
 import { createToneGenerator, RAMP_SECONDS, TONE_GAIN } from './tone'
 
 describe('createToneGenerator', () => {
-  it('plays a sine at the given frequency with a gain ramp up', () => {
+  it('以指定頻率播放 sine 並淡入', () => {
     const { ctx, oscillators, gains } = fakeAudioContext()
     const tone = createToneGenerator(ctx)
     tone.play(432)
@@ -20,7 +20,7 @@ describe('createToneGenerator', () => {
     expect(tone.playing).toBe(true)
   })
 
-  it('ramps the gain down before stopping', () => {
+  it('停止前先淡出', () => {
     const { ctx, oscillators, gains } = fakeAudioContext()
     const tone = createToneGenerator(ctx)
     tone.play(440)
@@ -34,7 +34,7 @@ describe('createToneGenerator', () => {
     expect(oscillators[0]!.stop).toHaveBeenCalledTimes(1)
   })
 
-  it('changes frequency while playing and ignores it when idle', () => {
+  it('播放中可改頻率，閒置時忽略', () => {
     const { ctx, oscillators } = fakeAudioContext()
     const tone = createToneGenerator(ctx)
     tone.setFrequency(500)
@@ -43,7 +43,7 @@ describe('createToneGenerator', () => {
     expect(oscillators[0]!.frequency.events.at(-1)).toEqual(['set', 277.18, 1])
   })
 
-  it('suspends detection while the tone plays and resumes after the fade-out', () => {
+  it('播放時暫停偵測，淡出後恢復', () => {
     const { ctx, analyser, oscillators } = fakeAudioContext()
     const scheduler = manualScheduler()
     const onFrame = vi.fn()
@@ -63,7 +63,7 @@ describe('createToneGenerator', () => {
     expect(onFrame).toHaveBeenCalledTimes(1)
   })
 
-  it('switching notes keeps detection suspended', () => {
+  it('切換音時偵測維持暫停', () => {
     const { ctx, oscillators } = fakeAudioContext()
     const onStart = vi.fn()
     const onEnd = vi.fn()

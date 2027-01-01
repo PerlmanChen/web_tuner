@@ -9,28 +9,28 @@ function feed(tracker: InTuneTracker, cents: number | null, fromMs: number, toMs
 }
 
 describe('createInTuneTracker', () => {
-  it('reports in tune after the offset stays within ±5 cents for 500 ms', () => {
+  it('偏差在 ±5 cents 內維持 500 ms 後回報準確', () => {
     const t = createInTuneTracker()
     expect(t.push(3, 0)).toBe(false)
     expect(t.push(-4, 499)).toBe(false)
     expect(t.push(5, IN_TUNE_HOLD_MS)).toBe(true)
   })
 
-  it('does not report in tune for a brief pass-through', () => {
+  it('短暫經過不回報準確', () => {
     const t = createInTuneTracker()
     expect(feed(t, 2, 0, 400)).toBe(false)
     expect(t.push(20, 420)).toBe(false)
     expect(feed(t, 2, 440, 900)).toBe(false)
   })
 
-  it('clears as soon as the offset exceeds ±5 cents', () => {
+  it('偏差一超過 ±5 cents 立即清除', () => {
     const t = createInTuneTracker()
     expect(feed(t, 1, 0, 600)).toBe(true)
     expect(t.push(5.1, 620)).toBe(false)
     expect(t.push(1, 640)).toBe(false)
   })
 
-  it('clears on no pitch and on reset', () => {
+  it('無音高與 reset 都會清除', () => {
     const t = createInTuneTracker()
     feed(t, 0, 0, 600)
     expect(t.push(null, 620)).toBe(false)

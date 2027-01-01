@@ -4,12 +4,12 @@ import { createSmoother } from './smoothing'
 const at = (base: number, cents: number) => base * 2 ** (cents / 1200)
 
 describe('createSmoother', () => {
-  it('passes the first estimate through unchanged', () => {
+  it('第一個估計值原樣輸出', () => {
     const s = createSmoother()
     expect(s.push(220)).toBeCloseTo(220, 8)
   })
 
-  it('keeps the displayed offset within 2 cents for ±3 cent fluctuations', () => {
+  it('±3 cents 抖動下顯示偏差變動不超過 2 cents', () => {
     const s = createSmoother()
     let seed = 7
     const out: number[] = []
@@ -22,7 +22,7 @@ describe('createSmoother', () => {
     expect(Math.max(...out) - Math.min(...out)).toBeLessThanOrEqual(2)
   })
 
-  it('also stays steady for an alternating ±3 cent pattern', () => {
+  it('±3 cents 交替變化時同樣維持穩定', () => {
     const s = createSmoother()
     const out: number[] = []
     for (let i = 0; i < 100; i++) {
@@ -32,14 +32,14 @@ describe('createSmoother', () => {
     expect(Math.max(...out) - Math.min(...out)).toBeLessThanOrEqual(2)
   })
 
-  it('rejects a single outlier via the median', () => {
+  it('以中位數濾掉單一離群值', () => {
     const s = createSmoother()
     for (let i = 0; i < 6; i++) s.push(330)
     const v = s.push(660)
     expect(Math.abs(centsBetween(v!, 330))).toBeLessThan(1)
   })
 
-  it('settles on a 10 cent step within about half a second at 60 fps', () => {
+  it('60 fps 下 10 cents 階躍約半秒內收斂', () => {
     const s = createSmoother()
     for (let i = 0; i < 20; i++) s.push(440)
     let frames = 0
@@ -47,14 +47,14 @@ describe('createSmoother', () => {
     expect(frames).toBeLessThan(30)
   })
 
-  it('follows a slow drift', () => {
+  it('跟隨緩慢漂移', () => {
     const s = createSmoother()
     let last = 0
     for (let c = 0; c <= 40; c++) last = s.push(at(440, c))!
     expect(centsBetween(last, 440)).toBeGreaterThan(30)
   })
 
-  it('restarts immediately on a large jump to a new note', () => {
+  it('大幅跳到新音時立即重置', () => {
     const s = createSmoother()
     for (let i = 0; i < 10; i++) s.push(220)
     s.push(330)
@@ -63,7 +63,7 @@ describe('createSmoother', () => {
     expect(v).toBeCloseTo(330, 6)
   })
 
-  it('resets on null and on reset()', () => {
+  it('null 與 reset() 都會重置', () => {
     const s = createSmoother()
     s.push(440)
     expect(s.push(null)).toBeNull()
@@ -72,7 +72,7 @@ describe('createSmoother', () => {
     expect(s.push(500)).toBeCloseTo(500, 8)
   })
 
-  it('averages the two middle values for an even window', () => {
+  it('偶數視窗取中間兩個值的平均', () => {
     const s = createSmoother(2, 1, 1)
     s.push(440)
     const v = s.push(at(440, 10))

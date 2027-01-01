@@ -1,7 +1,7 @@
 import { expect, shot, test } from './fixtures'
 
-test.describe('app shell and microphone start', () => {
-  test('does not request the microphone on load', async ({ page, fakeMic }, testInfo) => {
+test.describe('App 外框與麥克風啟動', () => {
+  test('載入時不要求麥克風', async ({ page, fakeMic }, testInfo) => {
     await fakeMic()
     await page.goto('/')
     await expect(page.getByRole('button', { name: 'Start' })).toBeVisible()
@@ -10,7 +10,7 @@ test.describe('app shell and microphone start', () => {
     await shot(page, testInfo, 'idle')
   })
 
-  test('Start begins listening with raw audio constraints, Stop ends it', async ({ page, fakeMic }, testInfo) => {
+  test('Start 以原始音訊 constraints 開始聆聽，Stop 結束', async ({ page, fakeMic }, testInfo) => {
     await fakeMic({ hz: 440 })
     await page.goto('/')
     await page.getByRole('button', { name: 'Start' }).click()
@@ -25,7 +25,7 @@ test.describe('app shell and microphone start', () => {
     await expect(page.getByRole('button', { name: 'Start' })).toBeVisible()
   })
 
-  test('permission denied shows an error with retry', async ({ page, fakeMic }, testInfo) => {
+  test('權限被拒顯示錯誤與重試', async ({ page, fakeMic }, testInfo) => {
     await fakeMic({ deny: 'NotAllowedError' })
     await page.goto('/')
     await page.getByRole('button', { name: 'Start' }).click()
@@ -37,7 +37,7 @@ test.describe('app shell and microphone start', () => {
     await expect(page.getByRole('button', { name: 'Stop' })).toBeVisible()
   })
 
-  test('no microphone shows an error and stays idle', async ({ page, fakeMic }, testInfo) => {
+  test('沒有麥克風時顯示錯誤並維持閒置', async ({ page, fakeMic }, testInfo) => {
     await fakeMic({ deny: 'NotFoundError' })
     await page.goto('/')
     await page.getByRole('button', { name: 'Start' }).click()

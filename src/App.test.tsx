@@ -12,21 +12,21 @@ function renderApp(fake = fakeTunerDeps(), languages: readonly string[] = ['en']
   return { ...utils, user, fake }
 }
 
-describe('App shell', () => {
-  it('renders the title and an idle Start control', () => {
+describe('App 外框與啟動流程', () => {
+  it('顯示標題與閒置的 Start 控制項', () => {
     renderApp()
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Tuner')
     expect(screen.getByRole('button', { name: 'Start' })).toBeEnabled()
     expect(screen.getByText('Press Start, then play a note')).toBeInTheDocument()
   })
 
-  it('does not request the microphone until the user acts', () => {
+  it('使用者操作前不要求麥克風', () => {
     const { fake } = renderApp()
     expect(fake.deps.getAudioContext).not.toHaveBeenCalled()
     expect(fake.deps.openMic).not.toHaveBeenCalled()
   })
 
-  it('starts listening after Start and permission grant, then stops', async () => {
+  it('按下 Start 並取得權限後開始聆聽，之後可停止', async () => {
     const { user, fake } = renderApp()
     await user.click(screen.getByRole('button', { name: 'Start' }))
 
@@ -44,7 +44,7 @@ describe('App shell', () => {
     expect(screen.getByRole('button', { name: 'Start' })).toBeInTheDocument()
   })
 
-  it('shows a localized permission error with retry', async () => {
+  it('顯示在地化的權限錯誤與重試', async () => {
     const fake = fakeTunerDeps({ openMicError: domError('NotAllowedError') })
     const { user } = renderApp(fake)
     await user.click(screen.getByRole('button', { name: 'Start' }))
@@ -58,14 +58,14 @@ describe('App shell', () => {
     expect(screen.getByRole('button', { name: 'Stop' })).toBeInTheDocument()
   })
 
-  it('shows the permission error in Traditional Chinese', async () => {
+  it('以繁體中文顯示權限錯誤', async () => {
     const fake = fakeTunerDeps({ openMicError: domError('NotAllowedError') })
     const { user } = renderApp(fake, ['zh-TW'])
     await user.click(screen.getByRole('button', { name: '開始' }))
     expect(screen.getByRole('alert')).toHaveTextContent('需要麥克風權限')
   })
 
-  it('does not enter the listening state without a microphone', async () => {
+  it('沒有麥克風時不進入聆聽狀態', async () => {
     const fake = fakeTunerDeps({ openMicError: domError('NotFoundError') })
     const { user } = renderApp(fake)
     await user.click(screen.getByRole('button', { name: 'Start' }))
@@ -74,14 +74,14 @@ describe('App shell', () => {
     expect(fake.deps.startFrameLoop).not.toHaveBeenCalled()
   })
 
-  it('reports unsupported browsers when Web Audio is missing', async () => {
+  it('沒有 Web Audio 時回報瀏覽器不支援', async () => {
     const fake = fakeTunerDeps({ contextError: new Error('Web Audio is not supported') })
     const { user } = renderApp(fake)
     await user.click(screen.getByRole('button', { name: 'Start' }))
     expect(screen.getByRole('alert')).toHaveTextContent('does not support microphone input')
   })
 
-  it('warns when saved settings are corrupt or storage is unavailable', () => {
+  it('設定損毀或 storage 無法使用時顯示提醒', () => {
     localStorage.setItem(STORAGE_KEY, '{broken')
     const { unmount } = render(<App languages={['en']} tunerDeps={fakeTunerDeps().deps} />)
     expect(screen.getByText(/Saved settings could not be read/)).toBeInTheDocument()
@@ -92,7 +92,7 @@ describe('App shell', () => {
     expect(screen.getByText(/Settings cannot be saved on this device/)).toBeInTheDocument()
   })
 
-  it('releases the microphone on unmount', async () => {
+  it('unmount 時釋放麥克風', async () => {
     const { user, fake, unmount } = renderApp()
     await user.click(screen.getByRole('button', { name: 'Start' }))
     unmount()

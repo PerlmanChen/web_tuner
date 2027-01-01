@@ -7,28 +7,28 @@ const D3 = 2
 const midpoint = (a: number, b: number) => Math.sqrt(a * b)
 
 describe('nearestStringIndex', () => {
-  it('picks A2 for 112 Hz on Guitar Standard', () => {
+  it('Guitar Standard 下 112 Hz 選到 A2', () => {
     expect(nearestStringIndex(112, GUITAR)).toBe(A2)
   })
 
-  it('picks D3 near 146.8 Hz and handles re-entrant order', () => {
+  it('146.8 Hz 附近選到 D3，並處理 re-entrant 順序', () => {
     expect(nearestStringIndex(147, GUITAR)).toBe(D3)
     const ukulele = [67, 60, 64, 69].map((m) => noteToHz(m)) // G4 C4 E4 A4
     expect(nearestStringIndex(392, ukulele)).toBe(0)
     expect(nearestStringIndex(262, ukulele)).toBe(1)
   })
 
-  it('returns -1 for an empty tuning', () => {
+  it('空調弦回傳 -1', () => {
     expect(nearestStringIndex(440, [])).toBe(-1)
   })
 })
 
 describe('createStringTracker', () => {
-  it('takes the nearest string on the first estimate', () => {
+  it('第一個估計值直接取最近的弦', () => {
     expect(createStringTracker(GUITAR).push(112)).toBe(A2)
   })
 
-  it('does not switch while the pitch oscillates around a midpoint', () => {
+  it('音高在中點附近擺動時不切換', () => {
     const t = createStringTracker(GUITAR)
     const mid = midpoint(GUITAR[A2]!, GUITAR[D3]!)
     t.push(GUITAR[A2]!)
@@ -37,7 +37,7 @@ describe('createStringTracker', () => {
     }
   })
 
-  it('does not switch for fewer than SWITCH_FRAMES frames', () => {
+  it('少於 SWITCH_FRAMES 個 frame 不切換', () => {
     const t = createStringTracker(GUITAR)
     t.push(GUITAR[A2]!)
     for (let i = 0; i < SWITCH_FRAMES - 1; i++) expect(t.push(GUITAR[D3]!)).toBe(A2)
@@ -45,14 +45,14 @@ describe('createStringTracker', () => {
     for (let i = 0; i < SWITCH_FRAMES - 1; i++) expect(t.push(GUITAR[D3]!)).toBe(A2)
   })
 
-  it('switches after SWITCH_FRAMES consecutive frames on a clearly nearer string', () => {
+  it('明顯更近的弦連續 SWITCH_FRAMES 個 frame 後切換', () => {
     const t = createStringTracker(GUITAR)
     t.push(GUITAR[A2]!)
     for (let i = 0; i < SWITCH_FRAMES - 1; i++) t.push(GUITAR[D3]!)
     expect(t.push(GUITAR[D3]!)).toBe(D3)
   })
 
-  it('keeps the target on null input and clears it on reset', () => {
+  it('null 輸入維持目標，reset 後清除', () => {
     const t = createStringTracker(GUITAR)
     t.push(112)
     expect(t.push(null)).toBe(A2)
@@ -60,7 +60,7 @@ describe('createStringTracker', () => {
     expect(t.push(GUITAR[D3]!)).toBe(D3)
   })
 
-  it('returns null for an empty tuning', () => {
+  it('空調弦回傳 null', () => {
     expect(createStringTracker([]).push(440)).toBeNull()
   })
 })

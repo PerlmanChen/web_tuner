@@ -26,7 +26,7 @@ function createLowC(settings: Settings = defaultSettings()) {
 }
 
 describe('saveCustomTuning', () => {
-  it('creates a guitar tuning with string 6 set to C2, lists it and selects it', () => {
+  it('建立第 6 弦為 C2 的吉他調弦，列出並選取', () => {
     const { settings, tuning } = createLowC()
     expect(tuning).toMatchObject({ id: 'c1', name: 'Low C', instrumentId: 'guitar', builtIn: false })
     expect(stringLabels(tuning!)).toEqual(['C2', 'A2', 'D3', 'G3', 'B3', 'E4'])
@@ -35,7 +35,7 @@ describe('saveCustomTuning', () => {
     expect(findTuning(settings, 'guitar', 'c1')).toEqual(tuning)
   })
 
-  it('accepts strings in non-ascending order and keeps the entered order', () => {
+  it('接受非遞增順序並維持輸入順序', () => {
     const result = saveCustomTuning(
       defaultSettings(),
       { instrumentId: 'guitar', name: 'Odd', strings: [64, 40, 59, 45, 55, 50] },
@@ -44,17 +44,17 @@ describe('saveCustomTuning', () => {
     expect(result.ok && result.tuning!.strings).toEqual([64, 40, 59, 45, 55, 50])
   })
 
-  it('rejects a pitch outside 16-4200 Hz and names the string', () => {
+  it('拒絕超出 16-4200 Hz 的音高並指出是哪條弦', () => {
     const result = saveCustomTuning(defaultSettings(), { instrumentId: 'guitar', name: 'X', strings: [40, 45, 50, 55, 59, 120] })
     expect(result).toEqual({ ok: false, error: { kind: 'pitchOutOfRange', stringIndex: 5 } })
   })
 
-  it('keeps the instrument string count', () => {
+  it('維持樂器的弦數', () => {
     const result = saveCustomTuning(defaultSettings(), { instrumentId: 'guitar', name: 'X', strings: [40, 45, 50, 55] })
     expect(result).toEqual({ ok: false, error: { kind: 'stringCount', expected: 6 } })
   })
 
-  it('requires a non-empty name of limited length and trims it', () => {
+  it('名稱不可為空、有長度上限且會去除前後空白', () => {
     const base = { instrumentId: 'guitar', strings: [...standardTuning(guitar).strings] }
     expect(saveCustomTuning(defaultSettings(), { ...base, name: '  ' })).toEqual({ ok: false, error: { kind: 'nameRequired' } })
     expect(saveCustomTuning(defaultSettings(), { ...base, name: 'x'.repeat(MAX_NAME_LENGTH + 1) })).toEqual({
@@ -65,12 +65,12 @@ describe('saveCustomTuning', () => {
     expect(ok.ok && ok.tuning!.name).toBe('Mine')
   })
 
-  it('rejects an unknown instrument', () => {
+  it('拒絕未知樂器', () => {
     const result = saveCustomTuning(defaultSettings(), { instrumentId: 'bass', name: 'X', strings: [28] })
     expect(result).toEqual({ ok: false, error: { kind: 'unknownInstrument' } })
   })
 
-  it('updates an existing custom tuning in place', () => {
+  it('就地更新既有的自訂調弦', () => {
     const { settings } = createLowC()
     const result = saveCustomTuning(settings, { id: 'c1', instrumentId: 'guitar', name: 'Lower', strings: [35, 45, 50, 55, 59, 64] })
     expect(result.ok).toBe(true)
@@ -79,7 +79,7 @@ describe('saveCustomTuning', () => {
     expect(result.settings.customTunings[0]).toMatchObject({ id: 'c1', name: 'Lower', strings: [35, 45, 50, 55, 59, 64] })
   })
 
-  it('cannot update a built-in or a tuning of another instrument', () => {
+  it('不能更新內建調弦或其他樂器的調弦', () => {
     const { settings } = createLowC()
     const strings = [...standardTuning(guitar).strings]
     expect(saveCustomTuning(settings, { id: 'guitar.standard', instrumentId: 'guitar', name: 'X', strings }).ok).toBe(false)
@@ -89,18 +89,18 @@ describe('saveCustomTuning', () => {
     ).toEqual({ ok: false, error: { kind: 'notFound' } })
   })
 
-  it('generates an id by default', () => {
+  it('預設自動產生 id', () => {
     const result = saveCustomTuning(defaultSettings(), draftFrom(standardTuning(guitar), 'guitar', 'Copy'))
     expect(result.ok && result.tuning!.id).toMatch(/.+/)
   })
 
-  it('validates pitch against the current reference pitch', () => {
+  it('以目前參考音高驗證音高', () => {
     expect(validateStrings('violin', [55, 62, 69, 76], 440)).toBeNull()
   })
 })
 
-describe('draftFrom (copy as custom)', () => {
-  it('copies the strings of a built-in without sharing the array', () => {
+describe('draftFrom（複製為自訂調弦）', () => {
+  it('複製內建調弦的弦且不共用陣列', () => {
     const builtIn = standardTuning(guitar)
     const draft = draftFrom(builtIn, 'guitar', 'Copy')
     draft.strings[0] = 30
@@ -109,13 +109,13 @@ describe('draftFrom (copy as custom)', () => {
 })
 
 describe('renameCustomTuning', () => {
-  it('renames a custom tuning', () => {
+  it('重新命名自訂調弦', () => {
     const { settings } = createLowC()
     const result = renameCustomTuning(settings, 'c1', 'Baritone-ish')
     expect(result.ok && result.settings.customTunings[0]!.name).toBe('Baritone-ish')
   })
 
-  it('does not rename built-ins or accept empty names', () => {
+  it('不重新命名內建調弦，也不接受空名稱', () => {
     const { settings } = createLowC()
     expect(renameCustomTuning(settings, 'guitar.standard', 'X')).toEqual({ ok: false, error: { kind: 'notFound' } })
     expect(renameCustomTuning(settings, 'c1', '')).toEqual({ ok: false, error: { kind: 'nameRequired' } })
@@ -123,7 +123,7 @@ describe('renameCustomTuning', () => {
 })
 
 describe('deleteCustomTuning', () => {
-  it('removes the selected custom tuning and selects the Standard tuning', () => {
+  it('刪除選取中的自訂調弦並改選 Standard', () => {
     const { settings } = createLowC()
     const result = deleteCustomTuning(settings, 'c1')
     expect(result.ok).toBe(true)
@@ -132,20 +132,20 @@ describe('deleteCustomTuning', () => {
     expect(result.settings.selection).toEqual({ instrumentId: 'guitar', tuningId: 'guitar.standard' })
   })
 
-  it('keeps the selection when another tuning is selected', () => {
+  it('選取其他調弦時維持原選取', () => {
     const { settings } = createLowC()
     const other = { ...settings, selection: { instrumentId: 'guitar', tuningId: 'guitar.dropD' } }
     const result = deleteCustomTuning(other, 'c1')
     expect(result.ok && result.settings.selection.tuningId).toBe('guitar.dropD')
   })
 
-  it('refuses to delete built-in tunings', () => {
+  it('拒絕刪除內建調弦', () => {
     expect(deleteCustomTuning(defaultSettings(), 'guitar.standard')).toEqual({ ok: false, error: { kind: 'notFound' } })
   })
 })
 
 describe('tuningsFor', () => {
-  it('lists built-ins first, then custom tunings of that instrument only', () => {
+  it('先列內建，再列該樂器的自訂調弦', () => {
     const { settings } = createLowC()
     expect(tuningsFor(settings, 'guitar').map((t) => t.id)).toEqual([
       'guitar.standard',

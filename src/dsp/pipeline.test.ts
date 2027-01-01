@@ -17,7 +17,7 @@ function run(p: Pipeline, freq: number, frames: number, startMs = 0) {
 }
 
 describe('createPipeline', () => {
-  it('reports the nearest note and its offset in chromatic mode', () => {
+  it('Chromatic 模式回報最近的音與偏差', () => {
     const p = createPipeline({ refA4: 440, tuning: null, manualString: null })
     const reading = run(p, 330, 5)!
     expect(reading.noteName).toBe('E4')
@@ -26,7 +26,7 @@ describe('createPipeline', () => {
     expect(reading.targetName).toBeNull()
   })
 
-  it('highlights the nearest string and measures against it in instrument mode', () => {
+  it('Instrument 模式標示最近的弦並以它為基準', () => {
     const p = createPipeline({ refA4: 440, tuning: guitar, manualString: null })
     const reading = run(p, noteToHz(50) * 2 ** (10 / 1200), 5)! // D3 + 10 cents
     expect(reading.targetName).toBe('D3')
@@ -34,7 +34,7 @@ describe('createPipeline', () => {
     expect(reading.cents).toBeCloseTo(10, 0)
   })
 
-  it('measures against a manually selected string regardless of the nearest one', () => {
+  it('手動選弦時不論哪條最近都以該弦為基準', () => {
     const p = createPipeline({ refA4: 440, tuning: guitar, manualString: 0 })
     const reading = run(p, noteToHz(45), 5)! // A2 played, E2 selected
     expect(reading.targetName).toBe('E2')
@@ -45,18 +45,18 @@ describe('createPipeline', () => {
     expect(run(p, noteToHz(45), 5, 200)!.targetName).toBe('A2')
   })
 
-  it('ignores an out-of-range manual string', () => {
+  it('忽略超出範圍的手動選弦', () => {
     const p = createPipeline({ refA4: 440, tuning: guitar, manualString: 9 })
     expect(run(p, noteToHz(45), 3)!.targetName).toBe('A2')
   })
 
-  it('reports in tune only after 500 ms within ±5 cents', () => {
+  it('±5 cents 內滿 500 ms 才回報準確', () => {
     const p = createPipeline({ refA4: 440, tuning: guitar, manualString: null })
     expect(run(p, noteToHz(45), 20)!.inTune).toBe(false) // about 317 ms
     expect(run(p, noteToHz(45), 15, 20 * FRAME_MS)!.inTune).toBe(true)
   })
 
-  it('applies the reference pitch', () => {
+  it('套用參考音高', () => {
     const p = createPipeline({ refA4: 440, tuning: null, manualString: null })
     p.configure({ refA4: 432 })
     const reading = run(p, 432, 5)!
@@ -64,7 +64,7 @@ describe('createPipeline', () => {
     expect(Math.abs(reading.cents)).toBeLessThan(0.5)
   })
 
-  it('holds the last reading through a short dropout, then goes idle', () => {
+  it('短暫斷訊保留上次讀數，之後轉為閒置', () => {
     const p = createPipeline({ refA4: 440, tuning: null, manualString: null })
     const reading = run(p, 440, 3)!
     const silence = new Float32Array(2048)
@@ -74,19 +74,19 @@ describe('createPipeline', () => {
     expect(p.process(silence, SR, t + 1000)).toBeNull()
   })
 
-  it('returns null for silence from the start', () => {
+  it('一開始就靜音時回傳 null', () => {
     const p = createPipeline({ refA4: 440, tuning: null, manualString: null })
     expect(p.process(new Float32Array(2048), SR, 0)).toBeNull()
   })
 
-  it('exposes detection settings that follow the tuning', () => {
+  it('偵測設定隨調弦變動', () => {
     const p = createPipeline({ refA4: 440, tuning: null, manualString: null })
     expect(p.detection(SR).range.minHz).toBe(55)
     p.configure({ tuning: guitar })
     expect(p.detection(SR).range.minHz).toBeLessThan(noteToHz(40))
   })
 
-  it('resets in-tune state when the target changes', () => {
+  it('目標改變時重置準確狀態', () => {
     const p = createPipeline({ refA4: 440, tuning: guitar, manualString: null })
     expect(run(p, noteToHz(45), 40)!.inTune).toBe(true)
     p.configure({ manualString: 1 })
