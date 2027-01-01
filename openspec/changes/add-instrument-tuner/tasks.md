@@ -41,7 +41,7 @@
 
 ## 8. 部署
 - [ ] 8.1 新增 GitHub Actions workflow：install、lint、typecheck、含 coverage 的 test、SBOM 檢查、build、部署到 Pages
-- [ ] 8.2 新增含黑名單與 Vite 生態系允許清單的 SBOM 檢查腳本，並附測試
+- [x] 8.2 新增含黑名單與 Vite 生態系允許清單的 SBOM 檢查腳本，並附測試
 - [ ] 8.3 以類 Pages 的 base 驗證子路徑 build（資產、manifest scope、service worker）
 
 ## 9. 驗證

@@ -22,3 +22,6 @@ test-reports/
 # Playwright
 test-results/
 playwright-report/
+
+# SBOM
+sbom.cdx.json

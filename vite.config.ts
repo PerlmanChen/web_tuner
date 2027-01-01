@@ -47,14 +47,14 @@ export default defineConfig({
     }),
   ],
   test: {
-    include: ['src/**/*.test.{ts,tsx}'],
+    include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts'],
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
     coverage: {
       provider: 'v8',
-      include: ['src/**/*.{ts,tsx}'],
-      exclude: ['src/test/**', 'src/main.tsx', 'src/**/*.test.{ts,tsx}'],
+      include: ['src/**/*.{ts,tsx}', 'scripts/**/*.ts'],
+      exclude: ['src/test/**', 'src/main.tsx', 'src/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts', 'scripts/sbom/cli.ts'],
       reporter: ['text', 'text-summary', 'lcov'],
     },
   },
