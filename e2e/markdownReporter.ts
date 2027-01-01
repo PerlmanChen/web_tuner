@@ -18,18 +18,13 @@ const pad = (n: number) => String(n).padStart(2, '0')
 /** 去掉路徑不安全的字元，保留中文與英數。 */
 const safeName = (s: string) => s.replace(/[^\p{L}\p{N}._-]+/gu, '_')
 
-/** 表格寬度有限，截圖縮到這個寬度才看得清楚又不撐破版面。 */
-const SHOT_WIDTH = 320
-
 /**
- * 截圖直接嵌在案例同一列。用 HTML img 而非 `![]()`，因為 markdown 圖片語法
- * 無法限制寬度，1280px 的截圖會把表格撐爆。
+ * 截圖直接嵌在案例同一列。用 markdown 圖片語法而非 HTML img，因為會過濾
+ * HTML 的檢視器會讓截圖整個消失。
  */
 function cell(shots: Shot[]): string {
   if (shots.length === 0) return '-'
-  return shots
-    .map((s) => `<img src="${s.path}" alt="${s.label}" width="${SHOT_WIDTH}" title="${s.label}">`)
-    .join(' ')
+  return shots.map((s) => `![${s.label}](${s.path})`).join(' ')
 }
 
 function stamp(d: Date): string {
