@@ -166,15 +166,35 @@
       .page-head h2 { margin: 0; font-size: 1.05rem; }
       .page-body { overflow-y: auto; padding: 0 0.9rem 1.5rem; width: min(100%, 560px); margin-inline: auto; display: grid; gap: 1rem; }
 
-      /* 寬螢幕常駐側欄（原型開關） */
+      /* 寬螢幕：常駐側欄 + 樹狀選單（項目展開後內容直接顯示在下方） */
+      .tree-caret { display: none; color: var(--muted); transition: transform 150ms ease; }
       @media (min-width: 900px) {
-        body.persistent .app { grid-template-columns: var(--drawer) 1fr; grid-template-rows: auto 1fr; }
-        body.persistent .drawer {
-          position: sticky; top: 0; height: 100dvh; transform: none; visibility: visible; grid-row: 1 / span 2;
+        .app { grid-template-columns: var(--drawer) 1fr; grid-template-rows: auto 1fr; }
+        .app-header { grid-column: 2; }
+        .main { grid-column: 2; }
+        .drawer {
+          position: sticky; top: 0; height: 100dvh; transform: none; visibility: visible;
+          grid-column: 1; grid-row: 1 / span 2; background: var(--surface);
         }
-        body.persistent.menu-right .app { grid-template-columns: 1fr var(--drawer); }
-        body.persistent.menu-right .drawer { grid-column: 2; }
-        body.persistent .scrim, body.persistent .menu-button, body.persistent .drawer-close { display: none; }
+        body.menu-right .app { grid-template-columns: 1fr var(--drawer); }
+        body.menu-right .app-header, body.menu-right .main { grid-column: 1; }
+        body.menu-right .drawer { grid-column: 2; }
+        .scrim, .menu-button, .drawer-close, .back-button { display: none !important; }
+
+        /* 讓選單項目與面板成為同一層，依序排列成樹狀 */
+        .drawer-body { display: flex; flex-direction: column; gap: 0.25rem; }
+        .menu-list { display: contents; }
+        .menu-item[data-go='tuning'] { order: 1; }
+        #panel-tuning { order: 2; }
+        .menu-item[data-go='settings'] { order: 3; }
+        #panel-settings { order: 4; }
+        .menu-item { background: transparent; border-color: transparent; min-height: 48px; }
+        .menu-item:hover { background: var(--surface-2); }
+        .menu-item .chev { display: none; }
+        .menu-item .tree-caret { display: inline-block; width: 1rem; text-align: center; font-size: 1.1rem; }
+        .menu-item[aria-expanded='true'] .tree-caret { transform: rotate(90deg); }
+        .panel { padding: 0.25rem 0.4rem 0.9rem 2.6rem; border-left: 2px solid var(--surface-2); margin-left: 1.3rem; }
+        .panel .section { border-top: 0; padding-top: 0.25rem; }
       }
 
       /* 原型控制（不屬於設計） */
@@ -218,12 +238,14 @@
         </div>
         <div class="drawer-body" id="drawer-body">
           <nav class="menu-list" id="menu-list" aria-label="選單" data-i18n-label="menu.title">
-            <button type="button" class="menu-item" data-go="tuning">
+            <button type="button" class="menu-item" data-go="tuning" aria-controls="panel-tuning">
+              <span class="tree-caret" aria-hidden="true">›</span>
               <span class="menu-icon" aria-hidden="true">🎻</span>
               <span class="menu-text"><span data-i18n="item.tuning">調音</span><small id="menu-sub-tuning"></small></span>
               <span class="chev" aria-hidden="true">›</span>
             </button>
-            <button type="button" class="menu-item" data-go="settings">
+            <button type="button" class="menu-item" data-go="settings" aria-controls="panel-settings">
+              <span class="tree-caret" aria-hidden="true">›</span>
               <span class="menu-icon" aria-hidden="true">⚙</span>
               <span class="menu-text"><span data-i18n="item.settings">設定</span><small data-i18n="item.settings.sub">參考音・參考音高・語言</small></span>
               <span class="chev" aria-hidden="true">›</span>
@@ -334,14 +356,14 @@
         <button type="button" id="proto-toggle" aria-expanded="true">收合</button>
       </div>
       <label><input type="checkbox" id="opt-right" /> ☰ 放右上、抽屜從右邊滑出</label>
-      <label><input type="checkbox" id="opt-persistent" /> 寬螢幕（≥900px）常駐側欄</label>
       <label>
-        選單項目開啟方式：
+        窄螢幕選單項目開啟方式：
         <select id="opt-open">
           <option value="drawer">在抽屜內切換</option>
           <option value="page">開啟全頁畫面</option>
         </select>
       </label>
+      <p style="margin: 0; color: #d9c4ff">寬螢幕（≥900px）固定為側欄樹狀選單，可拉寬瀏覽器比較。</p>
       <div>
         模擬正在拉的弦：
         <div class="chips" id="sim-strings"></div>
@@ -455,11 +477,35 @@
       // view：抽屜目前顯示的層級（menu / tuning / settings）；page：全頁模式正在顯示的項目
       const nav = { view: 'menu', page: null, openMode: 'drawer', returnFocus: null }
       const PANEL_TITLE = { tuning: 'item.tuning', settings: 'item.settings' }
-      const isPersistent = () => document.body.classList.contains('persistent') && matchMedia('(min-width: 900px)').matches
+      const WIDE = matchMedia('(min-width: 900px)')
+      const isPersistent = () => WIDE.matches
+      // 寬螢幕樹狀選單：記錄哪些項目展開（可同時展開多個），預設展開「調音」
+      const expanded = new Set(['tuning'])
       const isOpen = () => document.body.classList.contains('drawer-open')
       const setBackground = (inert) => { $('main').inert = inert; $('header').inert = inert }
 
+      // 窄螢幕抽屜是對話框；寬螢幕側欄是一般的導覽區塊，不可標成 modal
+      function applyDrawerRole() {
+        const d = $('drawer')
+        if (isPersistent()) { d.removeAttribute('role'); d.removeAttribute('aria-modal') }
+        else { d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true') }
+      }
+
+      function showTree() {
+        $('menu-list').hidden = false
+        $('drawer-title').textContent = t('menu.title')
+        for (const b of document.querySelectorAll('.menu-item')) {
+          const open = expanded.has(b.dataset.go)
+          b.setAttribute('aria-expanded', String(open))
+          $(`panel-${b.dataset.go}`).hidden = !open
+          b.removeAttribute('aria-current')
+        }
+      }
+
       function showDrawerView(view, focus = true) {
+        applyDrawerRole()
+        if (isPersistent()) { showTree(); return }
+        document.querySelectorAll('.menu-item').forEach((b) => b.removeAttribute('aria-expanded'))
         nav.view = view
         $('menu-list').hidden = view !== 'menu'
         $('panel-tuning').hidden = view !== 'tuning'
@@ -472,7 +518,7 @@
       }
 
       function openDrawer(view = 'menu') {
-        if (isPersistent()) { showDrawerView(view === 'menu' ? 'tuning' : view); return }
+        if (isPersistent()) return
         document.body.classList.add('drawer-open')
         $('menu-button').setAttribute('aria-expanded', 'true')
         setBackground(true)
@@ -517,7 +563,17 @@
       }
 
       function go(view, origin) {
-        if (nav.openMode === 'page' && !isPersistent()) openPage(view, origin)
+        if (isPersistent()) {
+          // 選單項目本身點擊：切換展開；從摘要進來：一律展開並把焦點移到第一個欄位
+          const fromSummary = origin === $('summary')
+          if (fromSummary) expanded.add(view)
+          else if (expanded.has(view)) expanded.delete(view)
+          else expanded.add(view)
+          showTree()
+          if (fromSummary) setTimeout(() => $(`panel-${view}`).querySelector('input:checked, select, input, button')?.focus(), 30)
+          return
+        }
+        if (nav.openMode === 'page') openPage(view, origin)
         else {
           if (!isOpen() && !isPersistent()) openDrawer(view)
           else { nav.returnFocus = origin; showDrawerView(view) }
@@ -580,11 +636,11 @@
       $('start').onclick = () => { state.listening = !state.listening; render() }
 
       $('opt-right').onchange = (e) => document.body.classList.toggle('menu-right', e.target.checked)
-      $('opt-persistent').onchange = (e) => {
-        document.body.classList.toggle('persistent', e.target.checked)
+      WIDE.addEventListener('change', () => {
         closeDrawer(); closePage()
-        showDrawerView(e.target.checked ? 'tuning' : 'menu', false)
-      }
+        setBackground(false)
+        showDrawerView('menu', false)
+      })
       $('opt-open').onchange = (e) => { nav.openMode = e.target.value; closeDrawer(); closePage() }
       $('sim-cents').oninput = (e) => { state.simCents = Number(e.target.value); render() }
       $('proto-toggle').onclick = (e) => {
@@ -618,7 +674,7 @@
 
         // 選單副標題與面板標題
         $('menu-sub-tuning').textContent = instrumentMode ? `${t(state.instrument)} · ${t(tuning.key)}` : t('chromatic')
-        $('drawer-title').textContent = t(nav.view === 'menu' ? 'menu.title' : PANEL_TITLE[nav.view])
+        $('drawer-title').textContent = t(isPersistent() || nav.view === 'menu' ? 'menu.title' : PANEL_TITLE[nav.view])
         if (nav.page) $('page-title').textContent = t(PANEL_TITLE[nav.page])
 
         // 主畫面：摘要與弦清單
@@ -670,6 +726,7 @@
         $('status').textContent = !state.listening ? t('idle') : state.tonePlaying ? '' : simIndex === null ? t('noPitch') : t('listening')
       }
       render()
+      showDrawerView('menu', false)
     </script>
   </body>
 </html>
