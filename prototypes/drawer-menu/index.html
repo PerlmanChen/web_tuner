@@ -146,7 +146,7 @@
         #menu-screen .menu-item { background: transparent; border-color: transparent; min-height: 52px; }
         #menu-screen .menu-item:hover { background: var(--surface-2); }
         #menu-screen .menu-item[aria-current='page'] { background: var(--surface-2); border-color: transparent; box-shadow: inset 3px 0 0 var(--accent); }
-        #menu-screen .menu-item .chev, #menu-close, .menu-open { display: none !important; }
+        #menu-close, .menu-open { display: none !important; }
         .screen .bar h2 { font-size: 1.2rem; }
       }
 
@@ -246,17 +246,14 @@
           <button type="button" class="menu-item" id="item-scales" aria-haspopup="dialog" aria-controls="scales-screen">
             <span class="menu-icon" aria-hidden="true">🎼</span>
             <span class="menu-text"><span data-i18n="item.scales">音階</span><small data-i18n="item.pending">內容待定</small></span>
-            <span class="chev" aria-hidden="true">›</span>
           </button>
           <button type="button" class="menu-item" id="item-chords" aria-haspopup="dialog" aria-controls="chords-screen">
             <span class="menu-icon" aria-hidden="true">🎶</span>
             <span class="menu-text"><span data-i18n="item.chords">和弦</span><small data-i18n="item.pending">內容待定</small></span>
-            <span class="chev" aria-hidden="true">›</span>
           </button>
           <button type="button" class="menu-item" id="item-settings" aria-haspopup="dialog" aria-controls="settings-screen">
             <span class="menu-icon" aria-hidden="true">⚙</span>
             <span class="menu-text"><span data-i18n="item.settings">設定</span><small data-i18n="item.settings.sub"></small></span>
-            <span class="chev" aria-hidden="true">›</span>
           </button>
         </nav>
       </div>
