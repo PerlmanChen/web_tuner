@@ -146,6 +146,7 @@
         background: var(--surface); border: 1px solid var(--surface-2); border-radius: var(--radius); text-align: left; cursor: pointer;
       }
       .menu-item[aria-current='page'] { border-color: var(--accent); }
+      .menu-item[aria-current='page'] .menu-text > span { color: var(--accent); }
       .menu-icon { font-size: 1.2rem; width: 1.6rem; text-align: center; }
       .menu-text { flex: 1; display: grid; }
       .menu-text small { color: var(--muted); font-size: 0.8rem; }
@@ -184,10 +185,9 @@
         /* 讓選單項目與面板成為同一層，依序排列成樹狀 */
         .drawer-body { display: flex; flex-direction: column; gap: 0.25rem; }
         .menu-list { display: contents; }
-        .menu-item[data-go='tuning'] { order: 1; }
-        #panel-tuning { order: 2; }
-        .menu-item[data-go='settings'] { order: 3; }
-        #panel-settings { order: 4; }
+        .menu-item[data-go='home'] { order: 1; }
+        .menu-item[data-go='settings'] { order: 2; }
+        #panel-settings { order: 3; }
         .menu-item { background: transparent; border-color: transparent; min-height: 48px; }
         .menu-item:hover { background: var(--surface-2); }
         .menu-item .chev { display: none; }
@@ -238,22 +238,22 @@
         </div>
         <div class="drawer-body" id="drawer-body">
           <nav class="menu-list" id="menu-list" aria-label="選單" data-i18n-label="menu.title">
-            <button type="button" class="menu-item" data-go="tuning" aria-controls="panel-tuning">
-              <span class="tree-caret" aria-hidden="true">›</span>
+            <button type="button" class="menu-item" data-go="home" aria-current="page">
+              <span class="tree-caret tree-leaf" aria-hidden="true"></span>
               <span class="menu-icon" aria-hidden="true">🎻</span>
               <span class="menu-text"><span data-i18n="item.tuning">調音</span><small id="menu-sub-tuning"></small></span>
-              <span class="chev" aria-hidden="true">›</span>
             </button>
             <button type="button" class="menu-item" data-go="settings" aria-controls="panel-settings">
               <span class="tree-caret" aria-hidden="true">›</span>
               <span class="menu-icon" aria-hidden="true">⚙</span>
-              <span class="menu-text"><span data-i18n="item.settings">設定</span><small data-i18n="item.settings.sub">參考音・參考音高・語言</small></span>
+              <span class="menu-text"><span data-i18n="item.settings">設定</span><small data-i18n="item.settings.sub">模式・樂器・調弦・參考音・語言</small></span>
               <span class="chev" aria-hidden="true">›</span>
             </button>
           </nav>
 
-          <div class="panel" id="panel-tuning" data-panel="tuning" hidden>
-            <section class="section">
+          <div class="panel" id="panel-settings" data-panel="settings" hidden>
+            <section class="section" aria-labelledby="s-tuning">
+              <h3 id="s-tuning" data-i18n="section.tuning">調音</h3>
               <div class="segmented" role="radiogroup" aria-label="模式" data-i18n-label="mode.label">
                 <label><input type="radio" name="mode" value="chromatic" /><span data-i18n="mode.chromatic">半音階</span></label>
                 <label><input type="radio" name="mode" value="instrument" checked /><span data-i18n="mode.instrument">樂器</span></label>
@@ -267,9 +267,6 @@
                 <select id="tuning"></select>
               </div>
             </section>
-          </div>
-
-          <div class="panel" id="panel-settings" data-panel="settings" hidden>
             <section class="section" aria-labelledby="s-tone">
               <h3 id="s-tone" data-i18n="section.tone">參考音</h3>
               <div class="row">
@@ -406,7 +403,7 @@
       const I18N = {
         'zh-Hant': {
           'app.title': '調音器', 'menu.open': '開啟選單', 'menu.close': '關閉選單', 'menu.title': '選單', 'menu.back': '選單', 'page.back': '返回',
-          'item.tuning': '調音', 'item.settings': '設定', 'item.settings.sub': '參考音・參考音高・語言',
+          'item.tuning': '調音', 'item.settings': '設定', 'item.settings.sub': '模式・樂器・調弦・參考音・語言',
           'section.tuning': '調音', 'section.tone': '參考音', 'section.ref': '參考音高', 'section.lang': '語言',
           'mode.label': '模式', 'mode.chromatic': '半音階', 'mode.instrument': '樂器',
           'instrument.label': '樂器', 'tuning.label': '調弦',
@@ -420,7 +417,7 @@
         },
         en: {
           'app.title': 'Tuner', 'menu.open': 'Open menu', 'menu.close': 'Close menu', 'menu.title': 'Menu', 'menu.back': 'Menu', 'page.back': 'Back',
-          'item.tuning': 'Tuning', 'item.settings': 'Settings', 'item.settings.sub': 'Reference tone · pitch · language',
+          'item.tuning': 'Tuning', 'item.settings': 'Settings', 'item.settings.sub': 'Mode · instrument · tuning · tone · language',
           'section.tuning': 'Tuning', 'section.tone': 'Reference tone', 'section.ref': 'Reference pitch', 'section.lang': 'Language',
           'mode.label': 'Mode', 'mode.chromatic': 'Chromatic', 'mode.instrument': 'Instrument',
           'instrument.label': 'Instrument', 'tuning.label': 'Tuning',
@@ -476,11 +473,11 @@
       // ---------- 選單導覽 ----------
       // view：抽屜目前顯示的層級（menu / tuning / settings）；page：全頁模式正在顯示的項目
       const nav = { view: 'menu', page: null, openMode: 'drawer', returnFocus: null }
-      const PANEL_TITLE = { tuning: 'item.tuning', settings: 'item.settings' }
+      const PANEL_TITLE = { settings: 'item.settings' }
       const WIDE = matchMedia('(min-width: 900px)')
       const isPersistent = () => WIDE.matches
       // 寬螢幕樹狀選單：記錄哪些項目展開（可同時展開多個），預設展開「調音」
-      const expanded = new Set(['tuning'])
+      const expanded = new Set(['settings'])
       const isOpen = () => document.body.classList.contains('drawer-open')
       const setBackground = (inert) => { $('main').inert = inert; $('header').inert = inert }
 
@@ -494,12 +491,10 @@
       function showTree() {
         $('menu-list').hidden = false
         $('drawer-title').textContent = t('menu.title')
-        for (const b of document.querySelectorAll('.menu-item')) {
-          const open = expanded.has(b.dataset.go)
-          b.setAttribute('aria-expanded', String(open))
-          $(`panel-${b.dataset.go}`).hidden = !open
-          b.removeAttribute('aria-current')
-        }
+        const b = document.querySelector('.menu-item[data-go="settings"]')
+        const open = expanded.has('settings')
+        b.setAttribute('aria-expanded', String(open))
+        $('panel-settings').hidden = !open
       }
 
       function showDrawerView(view, focus = true) {
@@ -508,11 +503,9 @@
         document.querySelectorAll('.menu-item').forEach((b) => b.removeAttribute('aria-expanded'))
         nav.view = view
         $('menu-list').hidden = view !== 'menu'
-        $('panel-tuning').hidden = view !== 'tuning'
         $('panel-settings').hidden = view !== 'settings'
         $('drawer-back').hidden = view === 'menu'
         $('drawer-title').textContent = t(view === 'menu' ? 'menu.title' : PANEL_TITLE[view])
-        document.querySelectorAll('.menu-item').forEach((b) => b.removeAttribute('aria-current'))
         if (!focus) return
         setTimeout(() => (view === 'menu' ? (nav.returnFocus ?? $('drawer-close')) : $('drawer-back')).focus(), 30)
       }
@@ -563,6 +556,8 @@
       }
 
       function go(view, origin) {
+        // 「調音」是回到調音畫面的項目：關閉抽屜或全頁即可
+        if (view === 'home') { closePage(); closeDrawer(); return }
         if (isPersistent()) {
           // 選單項目本身點擊：切換展開；從摘要進來：一律展開並把焦點移到第一個欄位
           const fromSummary = origin === $('summary')
@@ -570,7 +565,7 @@
           else if (expanded.has(view)) expanded.delete(view)
           else expanded.add(view)
           showTree()
-          if (fromSummary) setTimeout(() => $(`panel-${view}`).querySelector('input:checked, select, input, button')?.focus(), 30)
+          if (fromSummary) setTimeout(() => $('panel-settings').querySelector('input:checked')?.focus(), 30)
           return
         }
         if (nav.openMode === 'page') openPage(view, origin)
@@ -582,7 +577,7 @@
 
       $('menu-button').onclick = () => openDrawer('menu')
       // 摘要直接跳到「調音」項目
-      $('summary').onclick = () => go('tuning', $('summary'))
+      $('summary').onclick = () => go('settings', $('summary'))
       document.querySelectorAll('.menu-item').forEach((b) => (b.onclick = () => go(b.dataset.go, b)))
       $('drawer-back').onclick = () => showDrawerView('menu')
       $('drawer-close').onclick = closeDrawer
