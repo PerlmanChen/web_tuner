@@ -1,2 +1,9 @@
 # Hidden folders
 .*/
+
+# Secrets
+.env*
+!.env.example
+
+# OS
+.DS_Store
