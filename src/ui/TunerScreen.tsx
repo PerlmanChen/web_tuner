@@ -5,6 +5,8 @@ import type { MessageKey } from '../data/i18n/catalogs'
 import { useI18n } from '../data/i18n/context'
 import { findInstrument, standardTuning } from '../data/instruments'
 import type { PipelineConfig } from '../dsp/pipeline'
+import type { UpdateApi } from '../pwa/updates'
+import { useServiceWorkerUpdate } from '../pwa/updates'
 import { LanguageSwitch } from './LanguageSwitch'
 import { type Mode, ModeSwitch } from './ModeSwitch'
 import { Readout } from './Readout'
@@ -14,6 +16,7 @@ import { StringList } from './StringList'
 import { TuningManager } from './TuningManager'
 import { TuningPicker } from './TuningPicker'
 import type { SettingsApi } from './useSettings'
+import { UpdateNotice } from './UpdateNotice'
 import { type ToneDeps, useTone } from './useTone'
 import { type TunerDeps, useTuner } from './useTuner'
 import { useWakeLock } from './useWakeLock'
@@ -29,9 +32,10 @@ type Props = {
   settingsApi: SettingsApi
   tunerDeps?: TunerDeps
   toneDeps?: ToneDeps
+  updateApi?: UpdateApi
 }
 
-export function TunerScreen({ settingsApi, tunerDeps, toneDeps }: Props) {
+export function TunerScreen({ settingsApi, tunerDeps, toneDeps, updateApi }: Props) {
   const { t } = useI18n()
   const { settings, storageStatus, update } = settingsApi
   // Chromatic 為預設：任何樂器都能用，不會預設以吉他弦為基準。
@@ -51,6 +55,7 @@ export function TunerScreen({ settingsApi, tunerDeps, toneDeps }: Props) {
   )
   const tuner = useTuner(config, tunerDeps)
   const tone = useTone({ onStart: tuner.pauseDetection, onEnd: tuner.resumeDetection }, toneDeps)
+  const updateState = useServiceWorkerUpdate(updateApi)
   const listening = tuner.status === 'listening'
   useWakeLock(listening)
   const starting = tuner.status === 'starting'
@@ -84,6 +89,7 @@ export function TunerScreen({ settingsApi, tunerDeps, toneDeps }: Props) {
       </header>
 
       <main className="app-main">
+        <UpdateNotice state={updateState} />
         {storageStatus === 'corrupt' && <p className="notice">{t('storage.corrupt')}</p>}
         {storageStatus === 'unavailable' && <p className="notice">{t('storage.unavailable')}</p>}
 

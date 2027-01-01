@@ -528,3 +528,36 @@ input {
   border: 1px solid var(--surface-2);
   border-radius: var(--radius);
 }
+
+/* Update notice */
+.update-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--surface);
+  border-left: 4px solid var(--ok);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.8rem;
+}
+
+.update-notice p {
+  margin: 0;
+  flex: 1 1 12rem;
+}
+
+.update-notice button {
+  min-height: var(--tap);
+  padding: 0 1rem;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--surface-2);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.update-notice .update-apply {
+  background: var(--ok);
+  color: #06210f;
+  font-weight: 600;
+}
