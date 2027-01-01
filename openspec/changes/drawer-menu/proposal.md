@@ -48,7 +48,7 @@
 - **UI framework**：整個 UI 改用 shadcn/ui + Tailwind CSS v4，既有 `styles.css` 改寫成 Tailwind。shadcn 元件原始碼（MIT）直接從 shadcn registry 取得後放進 `src/components/ui/`，不執行 shadcn CLI。
 - **相依套件**（使用者已核准）：
   - `tailwindcss`、`@tailwindcss/vite`（dev）
-  - `@radix-ui/react-dialog`、`@radix-ui/react-tooltip`、`@radix-ui/react-select`、`@radix-ui/react-slot`，以及元件實際需要的其他個別 `@radix-ui/react-*`；不使用 `radix-ui` 整合套件
+  - `@radix-ui/react-dialog`、`@radix-ui/react-tooltip`、`@radix-ui/react-slot`，以及元件實際需要的其他個別 `@radix-ui/react-*`；不使用 `radix-ui` 整合套件
   - `class-variance-authority`、`clsx`、`tailwind-merge`、`lucide-react`
   - 不使用 `tw-animate-css`（維護者所在地無法確認）
   - 每次相依變更都跑 `pnpm run sbom:verify` 並回報 transitive 檢查結果

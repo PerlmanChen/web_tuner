@@ -13,12 +13,12 @@
 ## 3. UI framework
 
 - [x] 3.1 安裝 `tailwindcss`、`@tailwindcss/vite`、`clsx`、`tailwind-merge`；Vite 加入 Tailwind plugin，`tsconfig` 與 Vite 設定 `@/` alias，新增 `src/lib/utils.ts` 的 `cn()`（附單元測試），在 CSS 以 `@theme` 把現有配色對應到 shadcn token 與 `--in-tune`／`--off-tune`；既有 e2e 全數通過並截圖比對外觀；`pnpm run sbom:verify` 並回報 SBOM China-origin check
-- [ ] 3.2 從 shadcn registry（new-york-v4）取得 `button`、`select`、`toggle-group`、`input`、`tooltip`、`dialog`、`sidebar` 原始碼放進 `src/components/ui/`：檔頭註明來源 URL 與日期、import 改為個別 `@radix-ui/react-*`、移除 `tw-animate-css` 類別與 cookie／快捷鍵邏輯、裁掉未使用的 export 與 variant、`*-variants.ts` 拆檔；安裝對應的 `@radix-ui/react-*`、`class-variance-authority`、`lucide-react`；附單元測試；`pnpm run sbom:verify` 並回報 SBOM China-origin check
-- [ ] 3.3 既有 UI 改用 Tailwind 與 shadcn：`Readout`、`Gauge`（顏色與粗細改用 token）、`StringList`（`ToggleGroup`）、`RefPitchControl`（`Input`、`Button`）、`LanguageSwitch`、`UpdateNotice`、開始鍵；刪除 `styles.css` 中對應的規則；準確回饋的綠色／紅色與加粗指針維持不變；Playwright 截圖，並量測 360 × 640 下讀數、弦清單與開始鍵仍在第一屏、觸控目標至少 44 px
+- [ ] 3.2 從 shadcn registry（new-york-v4）取得 `button`、`input`、`tooltip`、`dialog`、`sidebar` 原始碼放進 `src/components/ui/`：檔頭註明來源 URL 與日期、import 改為個別 `@radix-ui/react-*`、移除 `tw-animate-css` 類別與 cookie／快捷鍵邏輯、裁掉未使用的 export 與 variant、`*-variants.ts` 拆檔；安裝對應的 `@radix-ui/react-*`、`class-variance-authority`、`lucide-react`；附單元測試；`pnpm run sbom:verify` 並回報 SBOM China-origin check
+- [ ] 3.3 既有 UI 改用 Tailwind 與 shadcn：`Readout`、`Gauge`（顏色與粗細改用 token）、`StringList`（維持 `role="group"` 內的 button，保留 `aria-pressed` 與 `aria-current`）、`RefPitchControl`（`Input`、`Button`）、`LanguageSwitch`（維持原生 `<select>`）、`UpdateNotice`、開始鍵；刪除 `styles.css` 中對應的規則；準確回饋的綠色／紅色與加粗指針維持不變；Playwright 截圖，並量測 360 × 640 下讀數、弦清單與開始鍵仍在第一屏、觸控目標至少 44 px
 
 ## 4. 導覽
 
-- [ ] 4.1 頁面拆分與小螢幕全頁選單：新增 `AppShell`（route、menuOpen、`useMediaQuery('(min-width: 900px)')`）、`NavItems`（lucide 圖示、無 ›、`aria-current` 加外框）、`MenuDialog`（Radix `Dialog` 全螢幕、關閉按鈕、`onOpenAutoFocus` 聚焦目前功能、`onCloseAutoFocus` 於換頁時改聚焦標題）、`TunerPage`、`SettingsPage`（樂器 `Select`、參考音高、語言）、`ComingSoonPage`，刪除 `TunerScreen`；Esc、Tab 循環、焦點還給 ☰、離開調音頁面停止聆聽；語系 key 兩份都加；單元測試與 Playwright（360 × 640）案例含截圖
+- [ ] 4.1 頁面拆分與小螢幕全頁選單：新增 `AppShell`（route、menuOpen、`useMediaQuery('(min-width: 900px)')`）、`NavItems`（lucide 圖示、無 ›、`aria-current` 加外框）、`MenuDialog`（Radix `Dialog` 全螢幕、關閉按鈕、`onOpenAutoFocus` 聚焦目前功能、`onCloseAutoFocus` 於換頁時改聚焦標題）、`TunerPage`、`SettingsPage`（樂器原生 `<select>`、參考音高、語言）、`ComingSoonPage`，刪除 `TunerScreen`；Esc、Tab 循環、焦點還給 ☰、離開調音頁面停止聆聽；語系 key 兩份都加；單元測試與 Playwright（360 × 640）案例含截圖
 - [ ] 4.2 桌機 side menu：≥ 900 px 以 shadcn `Sidebar` 顯示 260 px side menu，不顯示 ☰、不設 `role="dialog"`，跨越斷點時關閉全頁選單；`isActive` 加左側 3 px 指示條；Playwright（1280 × 800、1024 × 768、斷點變化）案例含截圖
 - [ ] 4.3 Side menu 收合：`collapsible="icon"`、72 px、受控 `open` 與收合按鈕的 `aria-expanded`、文字 `sr-only`、收合時啟用 `Tooltip`，`navCollapsed` 存入 `tuner:v1`；storage 單元測試與 Playwright（收合、展開、hover 出現 `role="tooltip"`、重新載入）案例含截圖
 - [ ] 4.4 響應式與無障礙：「手機直向第一屏」（360 × 640）、「平板橫向」含 side menu、「鍵盤」涵蓋 side menu 與設定頁面控制項的 Playwright 案例含截圖；更新既有 `responsive*.spec.ts`、`shell.spec.ts`、`instrumentMode.spec.ts`、`language.spec.ts`、`wakeLock.spec.ts` 的頁面操作

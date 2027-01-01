@@ -94,7 +94,11 @@ App ─ AppShell（route、menuOpen、斷點、SidebarProvider）
 **13. 採用 shadcn/ui + Tailwind CSS v4，整個 UI 一起改。**
 - Tailwind 以 `@tailwindcss/vite` 接進 Vite（peer 支援 `vite ^8`），設定寫在 CSS（`@import "tailwindcss"`、`@theme`），不建立 `tailwind.config`。
 - 配色：沿用現有配色，把現有 CSS 變數對應到 shadcn 的 token（`--background`、`--foreground`、`--primary`、`--muted`、`--border`、`--ring`、`--sidebar-*`）；準確狀態的綠色與非準確的紅色另設 `--in-tune`、`--off-tune`，不採用 shadcn 預設的中性色主題。
-- 既有元件（`Readout`、`Gauge`、`StringList`、`RefPitchControl`、`LanguageSwitch`、`UpdateNotice`、開始鍵）全部改用 Tailwind class 與 shadcn 元件（`Button`、`Select`、`ToggleGroup`、`Input`），`styles.css` 最後只留 Tailwind 入口與 theme token。`Gauge` 的 SVG 繪圖保留，只把顏色與粗細改成 token。
+- 既有元件（`Readout`、`Gauge`、`StringList`、`RefPitchControl`、`LanguageSwitch`、`UpdateNotice`、開始鍵）全部改用 Tailwind class，按鈕與輸入框用 shadcn `Button`、`Input`，`styles.css` 最後只留 Tailwind 入口與 theme token。`Gauge` 的 SVG 繪圖保留，只把顏色與粗細改成 token。
+- 樂器與語言選單保留原生 `<select>`、弦清單保留 `role="group"` 內的 button，只套 Tailwind class，不改用 shadcn `Select`、`ToggleGroup`：
+  - `ToggleGroup` 會把弦清單變成 `radiogroup`，只剩一個選取狀態；目前的弦清單用 `aria-pressed`（手動指定的弦）與 `aria-current`（正在量測的弦）表達兩件不同的事，而且鍵盤操作會從 Tab 逐一走訪變成方向鍵。
+  - shadcn `Select` 是 Radix listbox，手機上會失去系統原生的選單 UI，jsdom 也要補 `hasPointerCapture`、`scrollIntoView` 才能測試。調音器主要在手機上使用，原生 picker 比較好按。
+  - 取捨：這兩種控制項的外觀由 Tailwind class 自行維持與 shadcn 一致，不跟著 shadcn 上游更新。
 - 替代方案：只有新的導覽用 shadcn，既有元件保留 `styles.css`。兩套樣式系統並存，preflight 仍會影響既有元件，使用者選擇整個 UI 一起改。
 - 替代方案：繼續手寫 CSS、不加相依（原本的決策）。使用者決定改用 shadcn + Tailwind。
 - 對 DSP 與實測回歸沒有影響：只動 `src/ui`、`src/components`、`src/lib` 與 CSS。
