@@ -1,59 +1,50 @@
-## 1. Project setup
+## 1. 專案設定
+- [ ] 1.1 以 pnpm 建立 Vite + React + TypeScript（strict）骨架；加入 eslint、Vitest、React Testing Library、coverage
+- [ ] 1.2 新增 `.gitignore`、由 `BASE_PATH` 驅動的 Vite `base`，以及 `pnpm lint` / `typecheck` / `test` scripts
+- [ ] 1.3 產生 SBOM、執行中國來源檢查並記錄結果（SBOM China-origin check: PASS / FAIL）
 
-- [ ] 1.1 Scaffold Vite + React + TypeScript (strict) with pnpm; add eslint, Vitest, React Testing Library, coverage
-- [ ] 1.2 Add `.gitignore`, `BASE_PATH`-driven Vite `base`, and `pnpm lint` / `typecheck` / `test` scripts
-- [ ] 1.3 Generate SBOM, run China-origin check, record result (SBOM China-origin check: PASS / FAIL)
+## 2. DSP 核心（`src/dsp`）
+- [ ] 2.1 實作 `hzToNote` / `noteToHz`，含參考音高與 cents 計算，並附測試
+- [ ] 2.2 實作 MPM 音高偵測器，含範圍限制、靜音與 clarity 門檻，並以合成訊號測試（sine、sawtooth、弱基頻、noise、C2）
+- [ ] 2.3 實作平滑處理（median + EMA），並附測試
+- [ ] 2.4 實作含 hysteresis 的最近弦選擇，並附測試
+- [ ] 2.5 實作以 frame timestamp 驅動的準確追蹤器（±5 cents、500 ms），並附測試
 
-## 2. DSP core (`src/dsp`)
+## 3. 資料與儲存（`src/data`）
+- [ ] 3.1 定義樂器與內建調弦（小提琴、中提琴、大提琴、吉他、烏克麗麗），並以測試驗證推導出的標籤與頻率
+- [ ] 3.2 實作有版本的 localStorage store，含驗證、資料損毀時的 fallback 與記憶體 fallback，並附測試
+- [ ] 3.3 實作自訂調弦的建立／重新命名／刪除／從內建複製邏輯與音高範圍驗證，並附測試
 
-- [ ] 2.1 Implement `hzToNote` / `noteToHz` with reference pitch and cents calculation, with tests
-- [ ] 2.2 Implement MPM pitch detector with range limits, silence and clarity thresholds, with synthetic-signal tests (sine, sawtooth, weak fundamental, noise, C2)
-- [ ] 2.3 Implement smoothing (median + EMA) with tests
-- [ ] 2.4 Implement nearest-string selection with hysteresis, with tests
-- [ ] 2.5 Implement in-tune tracker (±5 cents, 500 ms) driven by frame timestamps, with tests
+## 4. 音訊 adapter（`src/audio`）
+- [ ] 4.1 實作麥克風擷取（以手勢啟動 AudioContext、關閉音訊處理 constraints、權限與裝置錯誤處理）與 analyser frame 迴圈
+- [ ] 4.2 實作由目前調弦推導的偵測範圍
+- [ ] 4.3 實作含 gain ramp 的參考音產生器與偵測暫停
 
-## 3. Data and storage (`src/data`)
-
-- [ ] 3.1 Define instruments and built-in tunings (Violin, Viola, Cello, Guitar, Ukulele) with tests on derived labels and frequencies
-- [ ] 3.2 Implement versioned localStorage store with validation, corrupt-data fallback and in-memory fallback, with tests
-- [ ] 3.3 Implement custom tuning create / rename / delete / copy-from-built-in logic and pitch range validation, with tests
-
-## 4. Audio adapters (`src/audio`)
-
-- [ ] 4.1 Implement mic capture (gesture-started AudioContext, constraints off, permission and device errors) and analyser frame loop
-- [ ] 4.2 Implement detection range derived from the current tuning
-- [ ] 4.3 Implement reference tone generator with gain ramps and detection suspension
-
-## 5. i18n (`src/data/i18n`)
-
-- [ ] 5.1 Implement `t()`, provider, English fallback, language detection (zh-TW/HK/Hant to zh-Hant), persistence and `<html lang>` sync
-- [ ] 5.2 Add `en` and `zh-Hant` catalogs and a key-parity test
+## 5. i18n（`src/data/i18n`）
+- [ ] 5.1 實作 `t()`、provider、英文 fallback、語言偵測（zh-TW/HK/Hant 對應 zh-Hant）、持久化與 `<html lang>` 同步
+- [ ] 5.2 新增 `en` 與 `zh-Hant` 語系檔與 key 對等測試
 
 ## 6. UI
-
-- [ ] 6.1 App shell, Start/Stop flow, permission and error states
-- [ ] 6.2 Gauge, note readout, Hz readout, direction cues, in-tune state and live text region
-- [ ] 6.3 Mode switch (Chromatic / Instrument), instrument and tuning selectors, string list with auto/manual target
-- [ ] 6.4 Custom tuning editor UI
-- [ ] 6.5 Reference tone panel and reference pitch setting
-- [ ] 6.6 Language switch
-- [ ] 6.7 Responsive layout (phone, tablet, desktop; portrait and landscape), touch targets, keyboard support
-- [ ] 6.8 Wake lock while listening, with unsupported fallback
+- [ ] 6.1 App shell、Start/Stop 流程、權限與錯誤狀態
+- [ ] 6.2 儀表、音名顯示、Hz 顯示、方向提示、準確狀態與 live 文字區
+- [ ] 6.3 模式切換（Chromatic / Instrument）、樂器與調弦選單、含自動／手動目標的弦清單
+- [ ] 6.4 自訂調弦編輯器 UI
+- [ ] 6.5 參考音面板與參考音高設定
+- [ ] 6.6 語言切換
+- [ ] 6.7 響應式版面（手機、平板、桌機；直向與橫向）、觸控目標、鍵盤操作支援
+- [ ] 6.8 聆聽期間的 wake lock，不支援時有 fallback
 
 ## 7. PWA
+- [ ] 7.1 設定 `vite-plugin-pwa`（prompt 更新）、manifest、圖示（192、512、maskable）
+- [ ] 7.2 實作「有可用更新」提示
+- [ ] 7.3 在 build 後的 preview 驗證離線重新載入與可安裝性
 
-- [ ] 7.1 Configure `vite-plugin-pwa` (prompt update), manifest, icons (192, 512, maskable)
-- [ ] 7.2 Implement update-available notice
-- [ ] 7.3 Verify offline reload and installability on a built preview
+## 8. 部署
+- [ ] 8.1 新增 GitHub Actions workflow：install、lint、typecheck、含 coverage 的 test、SBOM 檢查、build、部署到 Pages
+- [ ] 8.2 新增含黑名單與 Vite 生態系允許清單的 SBOM 檢查腳本，並附測試
+- [ ] 8.3 以類 Pages 的 base 驗證子路徑 build（資產、manifest scope、service worker）
 
-## 8. Deployment
-
-- [ ] 8.1 Add GitHub Actions workflow: install, lint, typecheck, test with coverage, SBOM check, build, deploy to Pages
-- [ ] 8.2 Add SBOM check script with blocklist and Vite-ecosystem allowlist, with tests
-- [ ] 8.3 Verify sub-path build (assets, manifest scope, service worker) against a Pages-like base
-
-## 9. Verification
-
-- [ ] 9.1 Map every spec Scenario to a test and write `test-reports/YYYY-MM-DD_HHMM_add-instrument-tuner.md`
-- [ ] 9.2 Manual test on real devices: iOS Safari, iOS installed PWA, Android Chrome, desktop Chrome and Firefox, with real instruments for smoothing and hysteresis constants
-- [ ] 9.3 Run `openspec validate add-instrument-tuner` and full lint / typecheck / test, confirm coverage (overall at least 80%, diff at least 85%)
+## 9. 驗證
+- [ ] 9.1 將每個 spec Scenario 對應到測試，並撰寫 `test-reports/YYYY-MM-DD_HHMM_add-instrument-tuner.md`
+- [ ] 9.2 實機手動測試：iOS Safari、iOS 已安裝 PWA、Android Chrome、桌機 Chrome 與 Firefox；以真實樂器調整平滑與 hysteresis 常數
+- [ ] 9.3 執行 `openspec validate add-instrument-tuner` 與完整 lint / typecheck / test，確認 coverage（整體至少 80%、diff 至少 85%）

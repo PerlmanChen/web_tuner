@@ -1,84 +1,78 @@
 ## Context
-
-Greenfield repo, no existing code or specs. Client-only app, static hosting on GitHub Pages (HTTPS, sub-path, no rewrites). See proposal.md for motivation and the approved Vite-ecosystem supply-chain exception. Assumes Node 22+, pnpm, TypeScript strict.
+Greenfield repo，沒有既有程式碼或 spec。純 client 應用程式，靜態託管於 GitHub Pages（HTTPS、子路徑、無 rewrite）。動機與已核准的 Vite 生態系供應鏈例外見 proposal.md。假設 Node 22+、pnpm、TypeScript strict。
 
 ## Goals / Non-Goals
-
 **Goals:**
-- Keep audio/DSP logic pure and testable without a microphone, so unit tests carry coverage.
-- Minimal dependencies (supply-chain rule, small-team maintenance).
-- Work on iOS Safari, Android Chrome, desktop Chrome/Firefox/Safari.
+- 音訊／DSP 邏輯維持純函式，不需麥克風即可測試，讓單元測試撐起 coverage。
+- 相依套件最少化（供應鏈規則、小團隊好維護）。
+- 支援 iOS Safari、Android Chrome、桌機 Chrome／Firefox／Safari。
 
 **Non-Goals:**
-- Polyphonic detection, chord tuning, strobe tuner.
-- Accounts, sync, sharing tunings by URL.
-- Bass and mandolin presets, string-count editing for custom tunings.
-- Server-side anything.
+- 複音偵測、和弦調音、strobe 調音器。
+- 帳號、同步、以 URL 分享調弦。
+- 貝斯與曼陀林預設、自訂調弦的弦數編輯。
+- 任何伺服器端功能。
 
 ## Decisions
-
-**Layering.** Three layers so DSP and state are testable without a browser audio stack:
+**分層。** 分成三層加資料層，讓 DSP 與狀態不依賴瀏覽器音訊堆疊即可測試：
 ```
-src/dsp/      pure functions: pitch detector, hzToNote, centsBetween, smoothing, nearestString
-src/audio/    Web Audio adapters: mic capture, analyser loop, tone generator
-src/ui/       React components + hooks; state in React (useReducer/context)
-src/data/     instruments, tunings, storage (versioned), i18n catalogs
+src/dsp/      純函式：音高偵測器、hzToNote、centsBetween、平滑、nearestString
+src/audio/    Web Audio adapter：麥克風擷取、analyser 迴圈、音調產生器
+src/ui/       React 元件與 hooks；狀態放 React（useReducer/context）
+src/data/     樂器、調弦、storage（有版本）、i18n 語系檔
 ```
 
-**Pitch algorithm: self-implemented McLeod Pitch Method (MPM)** over a 2048-sample Float32 frame.
-- Alternatives: YIN (similar accuracy, needs a threshold tuned per signal), plain autocorrelation (octave errors on violin-family harmonics), FFT peak (too coarse), npm `pitchy` (MPM, but adds a dependency needing a provenance check).
-- Rationale: about 100 lines, zero dependencies, deterministic tests with synthetic signals. Lowest target is Cello C2 (65.4 Hz, period about 674 samples at 44.1 kHz), so 2048 samples cover about 3 periods. Custom tunings below C2 enlarge the frame to 4096 dynamically.
-- Fallback if MPM fails the weak-fundamental test case: switch to YIN behind the same `detect(frame, sampleRate, range)` interface.
+**音高演算法：自行實作 McLeod Pitch Method（MPM）**，處理 2048 個樣本的 Float32 frame。
+- 替代方案：YIN（準確度相近，但門檻需依訊號調整）、純自相關（提琴類泛音會造成八度錯誤）、FFT 峰值（解析度太粗）、npm `pitchy`（MPM，但要新增相依並做來源檢查）。
+- 理由：約 100 行、零相依、可用合成訊號做確定性測試。最低目標音是大提琴 C2（65.4 Hz，44.1 kHz 下週期約 674 樣本），2048 樣本約涵蓋 3 個週期。低於 C2 的自訂調弦會動態把 frame 加大到 4096。
+- 備案：若 MPM 通不過弱基頻測試案例，在同一個 `detect(frame, sampleRate, range)` 介面後改用 YIN。
 
-**Capture loop: `AnalyserNode.getFloatTimeDomainData` polled in `requestAnimationFrame`.**
-- Alternative: AudioWorklet (off main thread, steadier). Deferred because it adds worklet bundling and GitHub Pages path handling; the detector interface is frame-based, so moving to a worklet later does not change DSP or UI.
-- getUserMedia constraints set `echoCancellation`, `noiseSuppression`, `autoGainControl` to false.
-- AudioContext is created and resumed inside the Start click handler.
+**擷取迴圈：在 `requestAnimationFrame` 中輪詢 `AnalyserNode.getFloatTimeDomainData`。**
+- 替代方案：AudioWorklet（不佔主執行緒、較穩定）。暫不採用，因為會增加 worklet 打包與 GitHub Pages 路徑處理；偵測器介面以 frame 為單位，之後改用 worklet 不影響 DSP 或 UI。
+- getUserMedia 的 `echoCancellation`、`noiseSuppression`、`autoGainControl` 皆設為 false。
+- AudioContext 在 Start 按鈕的 click handler 內建立並 resume。
 
-**Smoothing.** Median of the last 5 frequency estimates, then EMA on cents. Silence threshold by RMS; MPM clarity below 0.9 is treated as no pitch. Values are starting points to be tuned on real instruments.
+**平滑。** 先取最近 5 個頻率估計值的中位數，再對 cents 做 EMA。以 RMS 判定靜音門檻；MPM clarity 低於 0.9 視為無音高。這些數值是起始值，之後要用真實樂器調整。
 
-**Nearest string and hysteresis.** Distance is `|1200*log2(f/fString)|`. A new target replaces the current one only after it has been nearest for 3 consecutive frames and the current target is at least 15 cents farther. Constants are named and unit-tested.
+**最近弦與 hysteresis。** 距離為 `|1200*log2(f/fString)|`。新目標必須連續 3 個 frame 都是最近的，且比目前目標近至少 15 cents，才會取代目前目標。常數皆具名並有單元測試。
 
-**In-tune.** Constants `IN_TUNE_CENTS = 5`, `IN_TUNE_HOLD_MS = 500`, in one module. Time comes from the frame timestamp, not `Date.now`, for deterministic tests.
+**準確判定。** 常數 `IN_TUNE_CENTS = 5`、`IN_TUNE_HOLD_MS = 500` 放在同一個模組。時間取自 frame timestamp 而非 `Date.now`，讓測試具確定性。
 
-**Tuning data model.**
+**調弦資料模型。**
 ```ts
 type Tuning = { id: string; nameKey?: string; name?: string; strings: number[] /* MIDI note numbers, playing order */; builtIn: boolean }
 type Instrument = { id: string; nameKey: string; tunings: Tuning[] }
 ```
-String labels are derived from MIDI numbers. Frequencies: `f = refA4 * 2^((midi-69)/12)`.
+弦的標籤由 MIDI 編號推導。頻率：`f = refA4 * 2^((midi-69)/12)`。
 
-**Persistence.** One localStorage key `tuner:v1` holding `{ version, customTunings, selection, refA4, lang }`. Parse with manual validation; invalid data falls back to defaults and is not overwritten until the user saves. An in-memory store is used when localStorage throws.
+**持久化。** 單一 localStorage key `tuner:v1`，內容為 `{ version, customTunings, selection, refA4, lang }`。以手寫驗證解析；資料無效時退回預設值，且在使用者存檔前不覆寫原資料。localStorage 拋出例外時改用記憶體 store。
 
-**Reference tone.** OscillatorNode (sine) into a GainNode with 20 ms linear ramps. Detection is suspended while playing, to avoid feedback from the speaker. A shared AudioContext is reused.
+**參考音。** OscillatorNode（sine）接 GainNode，以 20 ms 線性 ramp 淡入淡出。播放期間暫停偵測，避免喇叭回授。重複使用同一個共用 AudioContext。
 
-**i18n: self-written, about 40 lines** (catalog objects, `t(key, params)`, React context, English fallback, key-parity test).
-- Alternative: react-i18next / i18next. Rejected for MVP: two languages and few strings do not justify a dependency, and it avoids a new provenance check. Revisit if languages grow. Note names are not in catalogs.
+**i18n：自行實作，約 40 行**（語系檔物件、`t(key, params)`、React context、英文 fallback、key 對等測試）。
+- 替代方案：react-i18next / i18next。MVP 不採用：兩種語言、字串不多，不值得多一個相依，也省掉一次來源檢查。語言增加時再重新評估。音名不放在語系檔。
 
-**PWA: `vite-plugin-pwa`** (approved exception) with `registerType: 'prompt'`, so updates are applied only on user accept. `base`, manifest `scope` and `start_url` come from one `BASE_PATH` value set by CI (`/<repo>/`). Alternative: hand-written service worker; rejected since precache manifest generation is the plugin's strength.
+**PWA：`vite-plugin-pwa`**（已核准的例外），`registerType: 'prompt'`，使用者同意才套用更新。`base`、manifest 的 `scope` 與 `start_url` 都來自 CI 設定的單一 `BASE_PATH`（`/<repo>/`）。替代方案：手寫 service worker；不採用，因為 precache manifest 的產生正是該 plugin 的強項。
 
-**Deployment.** GitHub Actions: `pnpm install --frozen-lockfile`, lint, typecheck, test with coverage, SBOM check, build, `actions/upload-pages-artifact`, `actions/deploy-pages`. SBOM by `syft`/`cdxgen`; the check script reads a blocklist file in the repo and an explicit allowlist for `vite`, `vite-plugin-pwa`, `vitest`. No client router, so no 404 fallback needed.
+**部署。** GitHub Actions：`pnpm install --frozen-lockfile`、lint、typecheck、含 coverage 的測試、SBOM 檢查、build、`actions/upload-pages-artifact`、`actions/deploy-pages`。SBOM 以 `syft`／`cdxgen` 產生；檢查腳本讀取 repo 內的黑名單檔，以及 `vite`、`vite-plugin-pwa`、`vitest` 的明確允許清單。沒有 client router，所以不需要 404 fallback。
 
-**UI.** SVG needle gauge scaled by viewBox; CSS grid layout that reflows between phone and tablet/desktop. Direction is shown by text and arrow in addition to color. Wake Lock API used when present.
+**UI。** 以 SVG 指針儀表，靠 viewBox 縮放；CSS grid 版面在手機與平板／桌機間重排。方向除了顏色，也以文字與箭頭表示。有 Wake Lock API 時使用。
 
-**Testing.** Vitest with synthetic signals (sine, sawtooth, weak-fundamental harmonic mix, noise) for DSP; React Testing Library for UI; Web Audio is mocked in adapters. Each spec Scenario maps to at least one test. Coverage target per repo rule: overall at least 80%, diff at least 85%.
+**測試。** Vitest 搭配合成訊號（sine、sawtooth、弱基頻泛音混合、noise）測 DSP；React Testing Library 測 UI；adapter 中的 Web Audio 以 mock 取代。每個 spec Scenario 至少對應一個測試。Coverage 目標依 repo 規則：整體至少 80%，diff 至少 85%。
 
 ## Risks / Trade-offs
-
-- [MPM misreads weak-fundamental bowed tones] → weak-fundamental test case; YIN fallback behind same interface; restrict range per tuning.
-- [iOS standalone PWA microphone quirks] → real-device test task before release; document known issues.
-- [rAF polling on main thread can stutter under load] → light per-frame work; AudioWorklet upgrade path kept open.
-- [Service worker scope mistakes on GitHub Pages] → single `BASE_PATH` source, CI check that the built manifest matches, test on a real project Pages URL.
-- [Users stuck on old version] → prompt-style update notice; notice visible across sessions.
-- [Hysteresis and smoothing constants are guesses] → centralised constants, tune with real instruments before release.
-- [Vite-ecosystem exception] → recorded in proposal; CI allowlist lists only the three approved packages, so any new package is still checked.
-- [Repo has no commits] → create a baseline commit on `master` before merge steps.
+- [MPM 誤判弓弦樂弱基頻音] → 弱基頻測試案例；同介面下可改用 YIN；依調弦限制偵測範圍。
+- [iOS standalone PWA 麥克風行為怪異] → 發佈前安排實機測試任務；記錄已知問題。
+- [主執行緒 rAF 輪詢在高負載下可能卡頓] → 每個 frame 的運算量要輕；保留升級到 AudioWorklet 的路徑。
+- [GitHub Pages 上 service worker scope 設錯] → 單一 `BASE_PATH` 來源、CI 檢查 build 出的 manifest 是否一致、在真實的 project Pages URL 上測試。
+- [使用者卡在舊版本] → 採 prompt 式更新提示；提示跨 session 都看得到。
+- [Hysteresis 與平滑常數是猜的] → 常數集中管理，發佈前用真實樂器調整。
+- [Vite 生態系例外] → 記錄於 proposal；CI 允許清單只列三個已核准套件，其他新套件仍會被檢查。
+- [Repo 沒有 commit] → 執行 merge 步驟前，先在 `master` 建立 baseline commit。
 
 ## Migration Plan
-
-New project, nothing to migrate. Deploy by enabling Pages with "GitHub Actions" source. Rollback: redeploy the previous commit; users get the older build via the update prompt. Storage key is versioned for later migrations.
+新專案，無需遷移。部署時把 Pages 來源設為「GitHub Actions」。回滾：重新部署前一個 commit；使用者會透過更新提示取得較舊的 build。Storage key 帶版本號，供日後遷移使用。
 
 ## Open Questions
-
-- Exact icon and visual design (can be decided during UI tasks).
-- Repository name, which sets the Pages sub-path; supplied via CI variable.
+- 確切的圖示與視覺設計（可在 UI 任務中決定）。
+- Repository 名稱（決定 Pages 子路徑）；由 CI 變數提供。

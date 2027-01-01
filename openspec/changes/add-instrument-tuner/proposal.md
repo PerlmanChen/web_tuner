@@ -1,37 +1,34 @@
 ## Why
-
-Musicians need a free tuner that runs in any browser on desktop, tablet and phone, works offline, and supports common instruments and alternate tunings. No such project exists in this repo yet (greenfield).
+樂手需要一款免費、可在桌機、平板與手機的任何瀏覽器執行、可離線使用，並支援常見樂器與替代調弦的調音器。本 repo 目前沒有這類專案（greenfield）。
 
 ## What Changes
-
-- New client-rendered React + TypeScript single-page app (no backend, no SSR), built with Vite, installable as a PWA.
-- Microphone pitch detection (YIN or MPM, self-implemented) showing note name and cents offset.
-- Built-in instruments: Violin, Viola, Cello, Guitar, Ukulele, each with a standard tuning. Guitar adds Drop D, DADGAD, Open G, Half-step down. Ukulele adds Baritone.
-- Chromatic mode plus instrument mode with automatic nearest-string detection and manual string selection.
-- User-defined custom tunings (per-string pitch), persisted in localStorage.
-- Tuning-fork style reference tone: any note, independent of the selected instrument, adjustable reference pitch (A4 415-466 Hz).
-- "In tune" feedback at within ±5 cents held for 500 ms.
-- i18n: English (default) and Traditional Chinese.
-- Deployment to GitHub Pages via GitHub Actions.
+- 新增純 client 端渲染的 React + TypeScript 單頁應用程式（無後端、無 SSR），以 Vite 建置，可安裝為 PWA。
+- 麥克風音高偵測（自行實作 YIN 或 MPM），顯示音名與 cents 偏差。
+- 內建樂器：小提琴、中提琴、大提琴、吉他、烏克麗麗，各自附標準調弦。吉他另有 Drop D、DADGAD、Open G、降半音；烏克麗麗另有 Baritone。
+- 提供半音階（Chromatic）模式與樂器模式；樂器模式可自動偵測最近的弦，也可手動選弦。
+- 使用者自訂調弦（逐弦指定音高），存於 localStorage。
+- 音叉式參考音：可播放任意音，與所選樂器無關；參考音高可調（A4 415-466 Hz）。
+- 「準確」回饋：偏差在 ±5 cents 內並維持 500 ms。
+- i18n：英文（預設）與繁體中文。
+- 透過 GitHub Actions 部署到 GitHub Pages。
 
 ## Capabilities
 
 ### New Capabilities
-- `pitch-detection`: Microphone capture, pitch detection, frequency to note/cents conversion, smoothing.
-- `instrument-tunings`: Built-in instruments and tunings, custom tunings, persistence.
-- `tuner-ui`: Tuner display, chromatic/instrument modes, string selection, in-tune feedback, responsive layout.
-- `reference-tone`: Tuning-fork style tone generator and adjustable reference pitch.
-- `pwa`: Web app manifest, service worker, offline use, update prompt.
-- `i18n`: English and Traditional Chinese localization, language detection and switching.
-- `deployment`: GitHub Pages build and deploy pipeline with correct base path.
+- `pitch-detection`：麥克風擷取、音高偵測、頻率轉音名／cents、平滑處理。
+- `instrument-tunings`：內建樂器與調弦、自訂調弦、持久化。
+- `tuner-ui`：調音畫面、半音階／樂器模式、選弦、準確回饋、響應式版面。
+- `reference-tone`：音叉式音調產生器與可調參考音高。
+- `pwa`：Web app manifest、service worker、離線使用、更新提示。
+- `i18n`：英文與繁體中文在地化、語言偵測與切換。
+- `deployment`：GitHub Pages 建置與部署流程，含正確的 base path。
 
 ### Modified Capabilities
-<!-- None: no existing specs -->
+<!-- 無：目前沒有既有 spec -->
 
 ## Impact
-
-- New code: whole app under `src/`, Vite/TypeScript/Vitest configuration, `public/` PWA assets, `.github/workflows/`.
-- Dependencies: react, react-dom, vite, vite-plugin-pwa, vitest, i18n approach decided in design.
-- **Supply-chain exception (approved by user):** the Vite ecosystem (vite, vite-plugin-pwa, vitest) is accepted although maintainer origin could not be confirmed. Any other dependency must still pass the China-origin check, and each dependency change must report "SBOM China-origin check: PASS / FAIL".
-- Runtime constraints: requires HTTPS and a user gesture to start the microphone (iOS Safari). Real-device testing on iOS standalone PWA is a known delivery risk.
-- Repo note: the repo currently has no commits; a baseline commit on `master` is needed before the branch can be rebased or merged.
+- 新增程式碼：`src/` 下整個應用程式、Vite／TypeScript／Vitest 設定、`public/` PWA 資產、`.github/workflows/`。
+- 相依套件：react、react-dom、vite、vite-plugin-pwa、vitest；i18n 做法於 design 決定。
+- **供應鏈例外（使用者已核准）：** Vite 生態系（vite、vite-plugin-pwa、vitest）雖無法確認維護者來源，仍予接受。其他任何相依套件仍須通過中國來源檢查，且每次相依變更都要回報「SBOM China-origin check: PASS / FAIL」。
+- 執行環境限制：需要 HTTPS 與使用者手勢才能啟動麥克風（iOS Safari）。iOS standalone PWA 的實機測試是已知的交付風險。
+- Repo 備註：repo 目前沒有 commit；branch 能 rebase 或 merge 之前，需先在 `master` 建立 baseline commit。

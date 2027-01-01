@@ -1,41 +1,40 @@
 ## Purpose
-
-Defines installability and offline behavior so the tuner can be used like a native app on desktop, tablet and phone.
+定義可安裝性與離線行為，讓調音器能像原生 App 一樣在桌機、平板與手機上使用。
 
 ## ADDED Requirements
 
-### Requirement: Installable
-The system SHALL provide a web app manifest with name, short name, icons (including 192 px, 512 px and a maskable icon), standalone display, theme color and a start URL and scope that match the deployment base path.
+### Requirement: 可安裝
+系統 SHALL 提供 web app manifest，包含名稱、簡短名稱、圖示（含 192 px、512 px 與 maskable 圖示）、standalone 顯示模式、主題色，以及與部署 base path 相符的 start URL 與 scope。
 
-#### Scenario: Install prompt eligibility
-- **WHEN** the deployed site is audited in Chrome
-- **THEN** it meets the installability criteria
+#### Scenario: 符合安裝提示條件
+- **WHEN** 以 Chrome 稽核已部署的網站
+- **THEN** 符合可安裝性條件
 
-#### Scenario: Correct scope on GitHub Pages
-- **WHEN** the app is installed from `https://<user>.github.io/<repo>/`
-- **THEN** it launches at that path in standalone mode
+#### Scenario: GitHub Pages 上的正確 scope
+- **WHEN** 從 `https://<user>.github.io/<repo>/` 安裝應用程式
+- **THEN** 它以 standalone 模式在該路徑啟動
 
-### Requirement: Offline use
-The system SHALL cache all static assets needed to run after the first successful load, and pitch detection and tone generation SHALL work with no network.
+### Requirement: 離線使用
+系統 SHALL 快取首次成功載入後執行所需的所有靜態資產，且音高偵測與音調產生 SHALL 在沒有網路時也能運作。
 
-#### Scenario: Offline reload
-- **WHEN** the user has loaded the app once and then reloads with no network
-- **THEN** the app loads and the tuner works
+#### Scenario: 離線重新載入
+- **WHEN** 使用者已載入過應用程式，之後在沒有網路時重新載入
+- **THEN** 應用程式可載入且調音器可運作
 
-### Requirement: Update handling
-The system SHALL detect a new version and tell the user that an update is available, applying it only when the user accepts, and SHALL NOT interrupt an active listening session.
+### Requirement: 更新處理
+系統 SHALL 偵測新版本並告知使用者有可用更新，僅在使用者同意後才套用，且 SHALL NOT 中斷進行中的聆聽 session。
 
-#### Scenario: New version available
-- **WHEN** a new service worker is installed while the app is open
-- **THEN** an update notice is shown and the running session continues
+#### Scenario: 有新版本
+- **WHEN** 應用程式開啟期間安裝了新的 service worker
+- **THEN** 顯示更新提示，且目前的 session 持續進行
 
-#### Scenario: Accept update
-- **WHEN** the user accepts the update
-- **THEN** the app reloads on the new version
+#### Scenario: 接受更新
+- **WHEN** 使用者接受更新
+- **THEN** 應用程式重新載入並使用新版本
 
-### Requirement: No data leaves the device
-The system SHALL process audio locally and SHALL NOT send audio or usage data to any server.
+### Requirement: 資料不離開裝置
+系統 SHALL 在本機處理音訊，且 SHALL NOT 將音訊或使用資料傳送到任何伺服器。
 
-#### Scenario: Network inspection
-- **WHEN** the app runs while listening
-- **THEN** no network requests carrying audio or user data are made
+#### Scenario: 檢視網路請求
+- **WHEN** 應用程式在聆聽時執行
+- **THEN** 不會發出攜帶音訊或使用者資料的網路請求

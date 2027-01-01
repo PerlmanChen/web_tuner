@@ -1,86 +1,85 @@
 ## Purpose
-
-Defines how the app captures microphone audio and turns it into a stable note name and cents offset that the tuner can display.
+定義應用程式如何擷取麥克風音訊，並轉成調音器可顯示的穩定音名與 cents 偏差。
 
 ## ADDED Requirements
 
-### Requirement: Microphone capture on user gesture
-The system SHALL start microphone capture only after an explicit user action (a Start control) and SHALL request audio without echo cancellation, noise suppression or automatic gain control.
+### Requirement: 由使用者手勢啟動麥克風擷取
+系統 SHALL 僅在使用者明確操作（Start 控制項）之後才啟動麥克風擷取，且 SHALL 以關閉回音消除、雜訊抑制與自動增益控制的方式要求音訊。
 
-#### Scenario: Start requested
-- **WHEN** the user activates the Start control and grants microphone permission
-- **THEN** the system begins pitch detection and shows a listening state
+#### Scenario: 要求啟動
+- **WHEN** 使用者操作 Start 控制項並允許麥克風權限
+- **THEN** 系統開始音高偵測並顯示聆聽狀態
 
-#### Scenario: Permission denied
-- **WHEN** the user denies microphone permission
-- **THEN** the system shows a localized error explaining that microphone access is required and offers a retry
+#### Scenario: 權限被拒
+- **WHEN** 使用者拒絕麥克風權限
+- **THEN** 系統顯示在地化的錯誤訊息，說明需要麥克風存取權，並提供重試
 
-#### Scenario: No microphone available
-- **WHEN** no audio input device is available
-- **THEN** the system shows a localized error and does not enter the listening state
+#### Scenario: 沒有可用麥克風
+- **WHEN** 沒有可用的音訊輸入裝置
+- **THEN** 系統顯示在地化的錯誤訊息，且不進入聆聽狀態
 
-#### Scenario: No autostart
-- **WHEN** the app loads
-- **THEN** the system does not request microphone access until the user acts
+#### Scenario: 不自動啟動
+- **WHEN** 應用程式載入
+- **THEN** 在使用者操作之前，系統不會要求麥克風存取
 
-### Requirement: Pitch estimation accuracy
-The system SHALL estimate the fundamental frequency of a monophonic signal within ±1 cent for stable tones between the lowest supported frequency and 2000 Hz, and SHALL NOT report an octave error for signals whose fundamental is weaker than the second harmonic.
+### Requirement: 音高估計準確度
+系統 SHALL 在最低支援頻率到 2000 Hz 之間，對穩定的單音訊號估計基頻，誤差在 ±1 cent 內；對於基頻弱於第二泛音的訊號，系統 SHALL NOT 回報八度錯誤。
 
-#### Scenario: Pure tone
-- **WHEN** the input is a stable sine wave at 440 Hz
-- **THEN** the detected frequency is within ±1 cent of 440 Hz
+#### Scenario: 純音
+- **WHEN** 輸入為穩定的 440 Hz sine 波
+- **THEN** 偵測頻率與 440 Hz 相差在 ±1 cent 內
 
-#### Scenario: Harmonic-rich tone with weak fundamental
-- **WHEN** the input is a sawtooth-like signal at 196 Hz whose fundamental amplitude is lower than its second harmonic
-- **THEN** the detected frequency is within ±5 cents of 196 Hz and not 392 Hz
+#### Scenario: 基頻偏弱的豐富泛音音色
+- **WHEN** 輸入為 196 Hz 的類 sawtooth 訊號，且基頻振幅低於第二泛音
+- **THEN** 偵測頻率與 196 Hz 相差在 ±5 cents 內，且不是 392 Hz
 
-#### Scenario: Low string range
-- **WHEN** the input is a stable 65.41 Hz tone (C2)
-- **THEN** the detected frequency is within ±1 cent of 65.41 Hz
+#### Scenario: 低音弦範圍
+- **WHEN** 輸入為穩定的 65.41 Hz 音（C2）
+- **THEN** 偵測頻率與 65.41 Hz 相差在 ±1 cent 內
 
-### Requirement: Silence and noise handling
-The system SHALL report no pitch when the signal level is below a noise threshold or the detection confidence is low.
+### Requirement: 靜音與雜訊處理
+當訊號音量低於雜訊門檻或偵測信心偏低時，系統 SHALL 回報沒有音高。
 
-#### Scenario: Silence
-- **WHEN** the input level is below the threshold
-- **THEN** no note or cents value is reported and the display shows an idle state
+#### Scenario: 靜音
+- **WHEN** 輸入音量低於門檻
+- **THEN** 不回報音名或 cents 值，顯示為閒置狀態
 
-#### Scenario: Unpitched noise
-- **WHEN** the input is broadband noise
-- **THEN** no note or cents value is reported
+#### Scenario: 無音高的雜訊
+- **WHEN** 輸入為寬頻雜訊
+- **THEN** 不回報音名或 cents 值
 
-### Requirement: Frequency to note conversion
-The system SHALL convert a detected frequency to the nearest equal-tempered note name with octave and a signed cents offset, relative to the current reference pitch (default A4 = 440 Hz).
+### Requirement: 頻率轉音名
+系統 SHALL 依目前的參考音高（預設 A4 = 440 Hz），把偵測頻率轉成最接近的十二平均律音名（含八度）與帶正負號的 cents 偏差。
 
-#### Scenario: On pitch
-- **WHEN** the detected frequency is 440 Hz with reference A4 = 440 Hz
-- **THEN** the system reports A4 with 0 cents
+#### Scenario: 音準正確
+- **WHEN** 偵測頻率為 440 Hz，參考音高 A4 = 440 Hz
+- **THEN** 系統回報 A4，偏差 0 cents
 
-#### Scenario: Sharp
-- **WHEN** the detected frequency is 5 cents above A4
-- **THEN** the system reports A4 with +5 cents
+#### Scenario: 偏高
+- **WHEN** 偵測頻率比 A4 高 5 cents
+- **THEN** 系統回報 A4，偏差 +5 cents
 
-#### Scenario: Custom reference pitch
-- **WHEN** the reference pitch is 415 Hz and the detected frequency is 415 Hz
-- **THEN** the system reports A4 with 0 cents
+#### Scenario: 自訂參考音高
+- **WHEN** 參考音高為 415 Hz，且偵測頻率為 415 Hz
+- **THEN** 系統回報 A4，偏差 0 cents
 
-### Requirement: Display smoothing
-The system SHALL smooth the reported cents offset so that steady input does not make the indicator jitter by more than 2 cents.
+### Requirement: 顯示平滑
+系統 SHALL 對回報的 cents 偏差做平滑處理，使穩定輸入不會讓指示器抖動超過 2 cents。
 
-#### Scenario: Steady tone with small fluctuations
-- **WHEN** successive estimates vary by less than ±3 cents around a stable pitch
-- **THEN** the displayed cents offset varies by no more than 2 cents
+#### Scenario: 穩定音帶有小幅波動
+- **WHEN** 連續的估計值在穩定音高附近的變動小於 ±3 cents
+- **THEN** 顯示的 cents 偏差變動不超過 2 cents
 
-### Requirement: Detection range follows tuning
-The system SHALL limit the detectable frequency range to the lowest string of the selected tuning minus a margin of a few semitones, and SHALL widen it for lower custom tunings.
+### Requirement: 偵測範圍隨調弦調整
+系統 SHALL 把可偵測頻率範圍限制在所選調弦最低弦再往下幾個半音的邊界內，並 SHALL 為較低的自訂調弦放寬範圍。
 
-#### Scenario: Custom low tuning
-- **WHEN** a custom tuning contains a string lower than C2
-- **THEN** the system still detects that string's pitch
+#### Scenario: 自訂低音調弦
+- **WHEN** 自訂調弦含有低於 C2 的弦
+- **THEN** 系統仍能偵測該弦的音高
 
-### Requirement: Pause during reference tone
-The system SHALL suspend pitch detection while the reference tone is playing.
+### Requirement: 參考音播放時暫停
+系統 SHALL 在參考音播放期間暫停音高偵測。
 
-#### Scenario: Tone playing
-- **WHEN** the reference tone is started while detection is active
-- **THEN** detection is suspended and resumes when the tone stops
+#### Scenario: 音調播放中
+- **WHEN** 偵測進行中啟動參考音
+- **THEN** 偵測暫停，並在音調停止後恢復

@@ -1,49 +1,48 @@
 ## Purpose
-
-Defines the tuning-fork style reference tone and the adjustable reference pitch used by the tuner and the tone generator.
+定義音叉式參考音，以及調音器與音調產生器共用的可調參考音高。
 
 ## ADDED Requirements
 
-### Requirement: Tuning-fork tone
-The system SHALL play a continuous sine tone for a note chosen by name and octave, independent of the selected instrument and tuning, with a default of A4.
+### Requirement: 音叉式音調
+系統 SHALL 針對以音名與八度選定的音播放連續的 sine 音調，與所選樂器及調弦無關，預設為 A4。
 
-#### Scenario: Default tone
-- **WHEN** the user presses Play without choosing a note
-- **THEN** a tone at the A4 frequency of the current reference pitch is played
+#### Scenario: 預設音調
+- **WHEN** 使用者未選擇音就按下 Play
+- **THEN** 播放目前參考音高下的 A4 頻率
 
-#### Scenario: Choose any note
-- **WHEN** the user selects C#3 and presses Play
-- **THEN** a tone at the C#3 frequency (relative to the reference pitch) is played
+#### Scenario: 選擇任意音
+- **WHEN** 使用者選擇 C#3 並按下 Play
+- **THEN** 播放 C#3 的頻率（相對於參考音高）
 
-#### Scenario: Stop
-- **WHEN** the user presses Stop
-- **THEN** the tone ends
+#### Scenario: 停止
+- **WHEN** 使用者按下 Stop
+- **THEN** 音調結束
 
-### Requirement: Click-free start and stop
-The system SHALL fade the tone in and out over roughly 20 ms to avoid audible clicks.
+### Requirement: 無爆音的開始與停止
+系統 SHALL 以約 20 ms 的時間淡入與淡出音調，避免聽到爆音。
 
-#### Scenario: Start and stop
-- **WHEN** the tone starts or stops
-- **THEN** the gain ramps rather than jumping
+#### Scenario: 開始與停止
+- **WHEN** 音調開始或停止
+- **THEN** gain 以 ramp 漸變，而不是瞬間跳變
 
-### Requirement: Reference pitch setting
-The system SHALL let the user set the reference pitch for A4 between 415 Hz and 466 Hz in 1 Hz steps, default 440 Hz, and SHALL apply it to both detection and the tone generator.
+### Requirement: 參考音高設定
+系統 SHALL 讓使用者在 415 Hz 到 466 Hz 之間以 1 Hz 為單位設定 A4 的參考音高，預設 440 Hz，並 SHALL 同時套用到偵測與音調產生器。
 
-#### Scenario: Change reference
-- **WHEN** the user sets A4 to 432 Hz
-- **THEN** the tone for A4 is 432 Hz and detected 432 Hz is reported as A4 with 0 cents
+#### Scenario: 變更參考音高
+- **WHEN** 使用者把 A4 設為 432 Hz
+- **THEN** A4 的音調為 432 Hz，且偵測到的 432 Hz 會回報為 A4、偏差 0 cents
 
-#### Scenario: Out of range
-- **WHEN** the user enters 400 Hz
-- **THEN** the value is rejected or clamped to 415 Hz and the user is informed
+#### Scenario: 超出範圍
+- **WHEN** 使用者輸入 400 Hz
+- **THEN** 該值被拒絕或限制為 415 Hz，並告知使用者
 
-#### Scenario: Reset
-- **WHEN** the user presses Reset
-- **THEN** the reference pitch returns to 440 Hz
+#### Scenario: 重設
+- **WHEN** 使用者按下 Reset
+- **THEN** 參考音高恢復為 440 Hz
 
-### Requirement: Tone playback on user gesture
-The system SHALL start audio output only from a user action, so that it works under mobile autoplay restrictions.
+### Requirement: 由使用者手勢播放音調
+系統 SHALL 僅由使用者操作來啟動音訊輸出，使其能在行動裝置的自動播放限制下運作。
 
 #### Scenario: iOS Safari
-- **WHEN** the user taps Play on iOS Safari
-- **THEN** the tone is audible
+- **WHEN** 使用者在 iOS Safari 上點按 Play
+- **THEN** 可聽到音調
