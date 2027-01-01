@@ -1,9 +1,14 @@
-import { useMemo } from 'react'
-import { useI18n } from '../data/i18n/context'
-import type { MessageKey } from '../data/i18n/catalogs'
+import { useCallback, useMemo, useState } from 'react'
 import type { MicErrorKind } from '../audio/mic'
+import { findTuning } from '../data/customTunings'
+import type { MessageKey } from '../data/i18n/catalogs'
+import { useI18n } from '../data/i18n/context'
+import { findInstrument, standardTuning } from '../data/instruments'
 import type { PipelineConfig } from '../dsp/pipeline'
+import { type Mode, ModeSwitch } from './ModeSwitch'
 import { Readout } from './Readout'
+import { StringList } from './StringList'
+import { TuningPicker } from './TuningPicker'
 import type { SettingsApi } from './useSettings'
 import { type TunerDeps, useTuner } from './useTuner'
 
@@ -21,15 +26,46 @@ type Props = {
 
 export function TunerScreen({ settingsApi, tunerDeps }: Props) {
   const { t } = useI18n()
-  const { settings, storageStatus } = settingsApi
+  const { settings, storageStatus, update } = settingsApi
+  // Chromatic 為預設：任何樂器都能用，不會預設以吉他弦為基準。
+  const [mode, setMode] = useState<Mode>('chromatic')
+  const [manualString, setManualString] = useState<number | null>(null)
+
+  const { instrumentId, tuningId } = settings.selection
+  const selectedTuning = findTuning(settings, instrumentId, tuningId) ?? null
 
   const config = useMemo<PipelineConfig>(
-    () => ({ refA4: settings.refA4, tuning: null, manualString: null }),
-    [settings.refA4],
+    () => ({
+      refA4: settings.refA4,
+      tuning: mode === 'instrument' ? selectedTuning : null,
+      manualString: mode === 'instrument' ? manualString : null,
+    }),
+    [settings.refA4, mode, selectedTuning, manualString],
   )
   const tuner = useTuner(config, tunerDeps)
   const listening = tuner.status === 'listening'
   const starting = tuner.status === 'starting'
+
+  const selectInstrument = useCallback(
+    (nextId: string) => {
+      const instrument = findInstrument(nextId)
+      if (!instrument) return
+      setManualString(null)
+      update((current) => ({
+        ...current,
+        selection: { instrumentId: nextId, tuningId: standardTuning(instrument).id },
+      }))
+    },
+    [update],
+  )
+
+  const selectTuning = useCallback(
+    (nextId: string) => {
+      setManualString(null)
+      update((current) => ({ ...current, selection: { ...current.selection, tuningId: nextId } }))
+    },
+    [update],
+  )
 
   return (
     <div className="app">
@@ -68,7 +104,28 @@ export function TunerScreen({ settingsApi, tunerDeps }: Props) {
           >
             {listening ? t('control.stop') : t('control.start')}
           </button>
+        </section>
 
+        <section className="controls">
+          <ModeSwitch mode={mode} onChange={setMode} />
+
+          {mode === 'instrument' && (
+            <>
+              <TuningPicker
+                settings={settings}
+                onInstrumentChange={selectInstrument}
+                onTuningChange={selectTuning}
+              />
+              {selectedTuning && (
+                <StringList
+                  tuning={selectedTuning}
+                  manualString={manualString}
+                  targetIndex={tuner.reading?.targetIndex ?? null}
+                  onSelect={setManualString}
+                />
+              )}
+            </>
+          )}
         </section>
       </main>
     </div>
