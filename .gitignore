@@ -15,3 +15,6 @@ dist/
 coverage/
 test-reports/
 *.log
+
+# Test reports (screenshots included)
+test-reports/
