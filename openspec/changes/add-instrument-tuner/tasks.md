@@ -8,7 +8,7 @@
 - [x] 2.2 實作 MPM 音高偵測器，含範圍限制、靜音與 clarity 門檻，並以合成訊號測試（sine、sawtooth、弱基頻、noise、C2）
 - [x] 2.3 實作平滑處理（median + EMA），並附測試
 - [x] 2.4 實作含 hysteresis 的最近弦選擇，並附測試
-- [ ] 2.5 實作以 frame timestamp 驅動的準確追蹤器（±5 cents、500 ms），並附測試
+- [x] 2.5 實作以 frame timestamp 驅動的準確追蹤器（±5 cents、500 ms），並附測試
 
 ## 3. 資料與儲存（`src/data`）
 - [ ] 3.1 定義樂器與內建調弦（小提琴、中提琴、大提琴、吉他、烏克麗麗），並以測試驗證推導出的標籤與頻率
