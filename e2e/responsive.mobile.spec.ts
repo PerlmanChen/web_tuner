@@ -30,11 +30,6 @@ test.describe('手機直向版面', () => {
 
   test('360 px 寬不需水平捲動就能操作所有控制項', async ({ page }, testInfo) => {
     expect(await hasHorizontalScroll(page)).toBe(false)
-    await shot(page, testInfo, '手機直向-Chromatic')
-
-    await page.getByRole('radio', { name: 'Instrument' }).check()
-    expect(await hasHorizontalScroll(page)).toBe(false)
-
 
     await page.getByRole('button', { name: 'Start' }).click()
     await expect(page.getByTestId('note')).toHaveText('A2')
@@ -43,13 +38,11 @@ test.describe('手機直向版面', () => {
   })
 
   test('觸控目標至少 44 px', async ({ page }) => {
-    await page.getByRole('radio', { name: 'Instrument' }).check()
     expect(await tooSmallControls(page)).toEqual([])
   })
 
   test('手機橫向仍可操作且無水平捲動', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 640, height: 360 })
-    await page.getByRole('radio', { name: 'Instrument' }).check()
     await expect(page.getByRole('group', { name: 'Strings' })).toBeVisible()
     expect(await hasHorizontalScroll(page)).toBe(false)
     await shot(page, testInfo, '手機橫向')

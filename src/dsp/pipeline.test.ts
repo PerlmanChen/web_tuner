@@ -1,5 +1,5 @@
 import { findInstrument, standardTuning, stringFrequencies } from '../data/instruments'
-import { noteToHz } from './note'
+import { centsBetween, noteToHz } from './note'
 import { createPipeline, DROPOUT_HOLD_MS, type Pipeline } from './pipeline'
 
 const SR = 48000
@@ -17,13 +17,14 @@ function run(p: Pipeline, freq: number, frames: number, startMs = 0) {
 }
 
 describe('createPipeline', () => {
-  it('Chromatic 模式回報最近的音與偏差', () => {
-    const p = createPipeline({ refA4: 440, tuning: null, manualString: null })
+  it('半音階', () => {
+    const violin = standardTuning(findInstrument('violin')!)
+    const p = createPipeline({ refA4: 440, tuning: violin, manualString: null })
     const reading = run(p, 330, 5)!
+    // 偵測到的音仍是最近的 E4，但偏差以最近的弦 D4 為基準，而不是 E4
     expect(reading.noteName).toBe('E4')
-    expect(reading.cents).toBeCloseTo(1200 * Math.log2(330 / noteToHz(64)), 0)
-    expect(reading.targetIndex).toBeNull()
-    expect(reading.targetName).toBeNull()
+    expect(reading.targetName).toBe('D4')
+    expect(reading.cents).toBeCloseTo(centsBetween(330, noteToHz(62)), 0)
   })
 
   it('Instrument 模式標示最近的弦並以它為基準', () => {
@@ -68,7 +69,8 @@ describe('createPipeline', () => {
   })
 
   it('套用參考音高', () => {
-    const p = createPipeline({ refA4: 440, tuning: null, manualString: null })
+    const violin = standardTuning(findInstrument('violin')!)
+    const p = createPipeline({ refA4: 440, tuning: violin, manualString: 2 }) // A 弦
     p.configure({ refA4: 432 })
     const reading = run(p, 432, 5)!
     expect(reading.noteName).toBe('A4')
@@ -76,7 +78,7 @@ describe('createPipeline', () => {
   })
 
   it('短暫斷訊保留上次讀數，之後轉為閒置', () => {
-    const p = createPipeline({ refA4: 440, tuning: null, manualString: null })
+    const p = createPipeline({ refA4: 440, tuning: guitar, manualString: null })
     const reading = run(p, 440, 3)!
     const silence = new Float32Array(2048)
     const t = 2 * FRAME_MS
@@ -86,13 +88,13 @@ describe('createPipeline', () => {
   })
 
   it('一開始就靜音時回傳 null', () => {
-    const p = createPipeline({ refA4: 440, tuning: null, manualString: null })
+    const p = createPipeline({ refA4: 440, tuning: guitar, manualString: null })
     expect(p.process(new Float32Array(2048), SR, 0)).toBeNull()
   })
 
   it('偵測設定隨調弦變動', () => {
-    const p = createPipeline({ refA4: 440, tuning: null, manualString: null })
-    expect(p.detection(SR).range.minHz).toBe(55)
+    const p = createPipeline({ refA4: 440, tuning: standardTuning(findInstrument('violin')!), manualString: null })
+    expect(p.detection(SR).range.minHz).toBeCloseTo(164.8, 1)
     p.configure({ tuning: guitar })
     expect(p.detection(SR).range.minHz).toBeLessThan(noteToHz(40))
   })

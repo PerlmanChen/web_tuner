@@ -2,12 +2,11 @@ import { useCallback, useMemo, useState } from 'react'
 import type { MicErrorKind } from '../audio/mic'
 import type { MessageKey } from '../data/i18n/catalogs'
 import { useI18n } from '../data/i18n/context'
-import { findInstrument } from '../data/instruments'
+import { DEFAULT_INSTRUMENT_ID, findInstrument } from '../data/instruments'
 import type { PipelineConfig } from '../dsp/pipeline'
 import type { UpdateApi } from '../pwa/updates'
 import { useServiceWorkerUpdate } from '../pwa/updates'
 import { LanguageSwitch } from './LanguageSwitch'
-import { type Mode, ModeSwitch } from './ModeSwitch'
 import { Readout } from './Readout'
 import { RefPitchControl } from './RefPitchControl'
 import { StringList } from './StringList'
@@ -33,19 +32,14 @@ type Props = {
 export function TunerScreen({ settingsApi, tunerDeps, updateApi }: Props) {
   const { t } = useI18n()
   const { settings, storageStatus, update } = settingsApi
-  // Chromatic 為預設：任何樂器都能用，不會預設以吉他弦為基準。
-  const [mode, setMode] = useState<Mode>('chromatic')
   const [manualString, setManualString] = useState<number | null>(null)
 
-  const selectedTuning = findInstrument(settings.instrumentId)?.tuning ?? null
+  const instrument = findInstrument(settings.instrumentId) ?? findInstrument(DEFAULT_INSTRUMENT_ID)!
+  const tuning = instrument.tuning
 
   const config = useMemo<PipelineConfig>(
-    () => ({
-      refA4: settings.refA4,
-      tuning: mode === 'instrument' ? selectedTuning : null,
-      manualString: mode === 'instrument' ? manualString : null,
-    }),
-    [settings.refA4, mode, selectedTuning, manualString],
+    () => ({ refA4: settings.refA4, tuning, manualString }),
+    [settings.refA4, tuning, manualString],
   )
   const tuner = useTuner(config, tunerDeps)
   const updateState = useServiceWorkerUpdate(updateApi)
@@ -61,7 +55,6 @@ export function TunerScreen({ settingsApi, tunerDeps, updateApi }: Props) {
     },
     [update],
   )
-
 
   return (
     <div className="app">
@@ -105,21 +98,13 @@ export function TunerScreen({ settingsApi, tunerDeps, updateApi }: Props) {
         </section>
 
         <section className="controls">
-          <ModeSwitch mode={mode} onChange={setMode} />
-
-          {mode === 'instrument' && (
-            <>
-              <InstrumentPicker instrumentId={settings.instrumentId} onChange={selectInstrument} />
-              {selectedTuning && (
-                <StringList
-                  tuning={selectedTuning}
-                  manualString={manualString}
-                  targetIndex={tuner.reading?.targetIndex ?? null}
-                  onSelect={setManualString}
-                />
-              )}
-            </>
-          )}
+          <InstrumentPicker instrumentId={instrument.id} onChange={selectInstrument} />
+          <StringList
+            tuning={tuning}
+            manualString={manualString}
+            targetIndex={tuner.reading?.targetIndex ?? null}
+            onSelect={setManualString}
+          />
         </section>
 
         <section className="settings">

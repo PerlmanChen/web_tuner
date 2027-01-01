@@ -31,9 +31,6 @@ export const en = {
   'gauge.flat': 'Flat',
   'gauge.sharp': 'Sharp',
 
-  'mode.label': 'Mode',
-  'mode.chromatic': 'Chromatic',
-  'mode.instrument': 'Instrument',
 
   'instrument.label': 'Instrument',
   'instrument.violin': 'Violin',
@@ -98,9 +95,6 @@ export const zhHant: Catalog = {
   'gauge.flat': '偏低',
   'gauge.sharp': '偏高',
 
-  'mode.label': '模式',
-  'mode.chromatic': '半音階',
-  'mode.instrument': '樂器',
 
   'instrument.label': '樂器',
   'instrument.violin': '小提琴',

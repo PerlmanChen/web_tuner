@@ -224,31 +224,6 @@ input {
   gap: 0.75rem;
 }
 
-.mode-switch {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  border: 1px solid var(--surface-2);
-  border-radius: var(--radius);
-  padding: 0.4rem 0.8rem;
-  margin: 0;
-}
-
-.mode-switch legend {
-  padding: 0 0.3rem;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-.mode-option {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  min-height: var(--tap);
-  cursor: pointer;
-}
-
 .instrument-picker {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));

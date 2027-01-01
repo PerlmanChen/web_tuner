@@ -4,6 +4,7 @@ test.describe('參考音高', () => {
   test('參考音高改成 432 Hz 後套用到偵測並在重新載入後保留', async ({ page, fakeMic }, testInfo) => {
     await fakeMic({ hz: 432 })
     await page.goto('/')
+    await page.getByRole('combobox', { name: 'Instrument' }).selectOption('violin')
     const field = page.getByRole('spinbutton', { name: 'Reference pitch A4 (Hz)' })
     await field.fill('432')
     await field.press('Enter')

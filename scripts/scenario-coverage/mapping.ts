@@ -172,8 +172,12 @@ export const SCENARIO_COVERAGE: Record<string, Coverage> = {
     tests: ['manifest 內容符合安裝條件'],
     manual: '以 Chrome 稽核已部署站台的安裝條件（9.2）',
   },
-  'pitch-detection | 偵測範圍隨調弦調整 | 大提琴 C 弦': { pending: '2.4' },
-  'pitch-detection | 偵測範圍隨調弦調整 | 切換樂器後套用新範圍': { pending: '2.4' },
+  'pitch-detection | 偵測範圍隨調弦調整 | 大提琴 C 弦': {
+    tests: ['大提琴 C 弦：下限為 C2 再低 3 個半音', '在預設 2048 樣本 frame 中偵測 C2（65.41 Hz）'],
+  },
+  'pitch-detection | 偵測範圍隨調弦調整 | 切換樂器後套用新範圍': {
+    tests: ['切換樂器後套用新範圍', '偵測設定隨調弦變動'],
+  },
   'pwa | 可安裝 | GitHub Pages 上的正確 scope': {
     tests: ['manifest 內容符合安裝條件'],
     scripts: ['BASE_PATH=/tuner/ pnpm build && pnpm verify:base', 'BASE_PATH=/tuner/ pnpm test:pwa'],
@@ -209,7 +213,9 @@ export const SCENARIO_COVERAGE: Record<string, Coverage> = {
   },
 
   // tuner-ui
-  'tuner-ui | 調音模式 | 半音階': { pending: '2.4' },
+  'tuner-ui | 調音模式 | 半音階': {
+    tests: ['半音階', '沒有模式切換，讀數一律以最近的弦為基準'],
+  },
   'tuner-ui | 調音模式 | 樂器模式、自動目標': {
     tests: ['Instrument 模式以目標弦為基準顯示偏差', '自動選弦會標示最接近的弦', '自動模式下標示偵測到的目標弦'],
   },

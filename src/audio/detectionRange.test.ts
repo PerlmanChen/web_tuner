@@ -1,7 +1,7 @@
 import { findInstrument, standardTuning, type Tuning } from '../data/instruments'
 import { detect } from '../dsp/detector'
 import { centsBetween, noteToHz } from '../dsp/note'
-import { CHROMATIC_RANGE, detectionSettings } from './detectionRange'
+import { detectionSettings } from './detectionRange'
 
 const SR = 48000
 const custom = (strings: number[]): Tuning => ({ id: 'c', strings })
@@ -11,8 +11,21 @@ function sine(freq: number, size: number): Float32Array {
 }
 
 describe('detectionSettings', () => {
-  it('沒有調弦時使用 Chromatic 範圍', () => {
-    expect(detectionSettings(null, 440, SR)).toEqual({ range: CHROMATIC_RANGE, frameSize: 4096 })
+  it('大提琴 C 弦：下限為 C2 再低 3 個半音', () => {
+    const cello = standardTuning(findInstrument('cello')!)
+    const { range, frameSize } = detectionSettings(cello, 440, SR)
+    expect(range.minHz).toBeCloseTo(55.0, 1) // C2 下方 3 個半音
+    const result = detect(sine(noteToHz(36), frameSize), SR, range) // C2 = 65.41 Hz
+    expect(result).not.toBeNull()
+    expect(Math.abs(centsBetween(result!.hz, noteToHz(36)))).toBeLessThan(1)
+  })
+
+  it('切換樂器後套用新範圍', () => {
+    const violin = detectionSettings(standardTuning(findInstrument('violin')!), 440, SR)
+    const cello = detectionSettings(standardTuning(findInstrument('cello')!), 440, SR)
+    expect(violin.range.minHz).toBeCloseTo(164.8, 1) // G3 下方 3 個半音
+    expect(cello.range.minHz).toBeCloseTo(55.0, 1)
+    expect(cello.frameSize).toBeGreaterThanOrEqual(violin.frameSize)
   })
 
   it('下限為最低弦再低 3 個半音', () => {
@@ -30,7 +43,7 @@ describe('detectionSettings', () => {
     expect(at415).toBeLessThan(at440)
   })
 
-  it('低於 C2 的自訂調弦會放寬範圍並加大 frame', () => {
+  it('更低的調弦會放寬範圍並加大 frame', () => {
     const low = custom([28, 45, 50, 55, 59, 64]) // E1 = 41.2 Hz
     const { range, frameSize } = detectionSettings(low, 440, SR)
     expect(range.minHz).toBeLessThan(noteToHz(28))
@@ -46,7 +59,4 @@ describe('detectionSettings', () => {
     expect(detectionSettings(high, 440, SR).range.maxHz).toBeGreaterThan(noteToHz(108))
   })
 
-  it('空調弦視同 Chromatic', () => {
-    expect(detectionSettings(custom([]), 440, SR).range).toEqual(CHROMATIC_RANGE)
-  })
 })

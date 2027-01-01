@@ -11,8 +11,7 @@ export const DROPOUT_HOLD_MS = 200
 
 export type PipelineConfig = {
   refA4: number
-  /** null selects chromatic mode. */
-  tuning: Tuning | null
+  tuning: Tuning
   /** Manually selected string index, or null for automatic selection. */
   manualString: number | null
 }
@@ -21,7 +20,7 @@ export type Reading = {
   hz: number
   /** Detected (nearest) note, e.g. "D3". */
   noteName: string
-  /** Offset in cents from the target: nearest note (chromatic) or target string (instrument). */
+  /** Offset in cents from the target string. */
   cents: number
   targetIndex: number | null
   targetName: string | null
@@ -46,7 +45,7 @@ export function createPipeline(initial: PipelineConfig): Pipeline {
   let lastSeenMs = -Infinity
 
   const rebuild = () => {
-    const strings = config.tuning?.strings ?? []
+    const strings = config.tuning.strings
     stringsHz = strings.map((m) => noteToHz(m, config.refA4))
     labels = strings.map((m) => midiToName(m))
     tracker = createStringTracker(stringsHz)
@@ -85,15 +84,10 @@ export function createPipeline(initial: PipelineConfig): Pipeline {
 
       const hz = smoother.push(detected.hz)!
       const nearest = hzToNote(hz, config.refA4)
-      let cents = nearest.cents
-      let targetIndex: number | null = null
-
-      if (config.tuning && stringsHz.length > 0) {
-        const auto = tracker.push(hz)
-        const manual = config.manualString
-        targetIndex = manual !== null && manual >= 0 && manual < stringsHz.length ? manual : auto
-        cents = centsBetween(hz, stringsHz[targetIndex!]!)
-      }
+      const manual = config.manualString
+      const auto = tracker.push(hz)
+      const targetIndex = manual !== null && manual >= 0 && manual < stringsHz.length ? manual : auto
+      const cents = targetIndex === null ? nearest.cents : centsBetween(hz, stringsHz[targetIndex]!)
 
       last = {
         hz,

@@ -30,7 +30,7 @@ describe('語言切換', () => {
     await user.selectOptions(langSelect(), 'zh-Hant')
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('調音器')
     expect(screen.getByRole('button', { name: '開始' })).toBeInTheDocument()
-    expect(screen.getByRole('radio', { name: '半音階' })).toBeInTheDocument()
+    expect(screen.getByRole('combobox', { name: '樂器' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: '重設' })).toBeInTheDocument()
   })
 
