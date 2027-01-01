@@ -172,6 +172,24 @@
         body, #menu-collapse svg { transition: none; }
       }
 
+      /* 節拍器 */
+      .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .metro { justify-items: center; text-align: center; }
+      .beats { display: flex; gap: 0.6rem; justify-content: center; min-height: 28px; margin-top: 1rem; }
+      .beat { width: 22px; height: 22px; border-radius: 50%; background: var(--surface-2); transition: transform 60ms ease, background 60ms ease; }
+      .beat.accent { width: 28px; height: 28px; }
+      .beat.on { background: var(--accent); transform: scale(1.15); }
+      .beat.accent.on { background: var(--ok); }
+      .bpm-display { display: flex; align-items: baseline; gap: 0.4rem; }
+      .bpm-display output { font-size: clamp(3rem, 14vw, 5rem); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+      .bpm-display span { color: var(--muted); }
+      .bpm-row { display: flex; align-items: center; gap: 0.6rem; width: 100%; }
+      .bpm-row input { flex: 1; accent-color: var(--accent); min-height: var(--tap); }
+      .step { width: var(--tap); height: var(--tap); border-radius: 50%; border: 1px solid var(--surface-2); background: var(--surface); font-size: 1.3rem; cursor: pointer; }
+      .metro .row { width: 100%; }
+      .check { display: inline-flex; align-items: center; gap: 0.5rem; min-height: var(--tap); cursor: pointer; }
+      .check input { width: 20px; height: 20px; accent-color: var(--accent); }
+
       /* 原型控制（不屬於設計） */
       .proto {
         position: fixed; right: 0.75rem; bottom: 0.75rem; z-index: 20; width: min(calc(100vw - 1.5rem), 280px);
@@ -243,6 +261,10 @@
             <span class="menu-icon" aria-hidden="true">🎻</span>
             <span class="menu-text"><span data-i18n="item.tuner">調音</span><small id="item-tuner-sub"></small></span>
           </button>
+          <button type="button" class="menu-item" id="item-metronome">
+            <span class="menu-icon" aria-hidden="true">⏱</span>
+            <span class="menu-text"><span data-i18n="item.metronome">節拍器</span><small id="item-metronome-sub"></small></span>
+          </button>
           <button type="button" class="menu-item" id="item-scales" aria-haspopup="dialog" aria-controls="scales-screen">
             <span class="menu-icon" aria-hidden="true">🎼</span>
             <span class="menu-text"><span data-i18n="item.scales">音階</span><small data-i18n="item.pending">內容待定</small></span>
@@ -256,6 +278,40 @@
             <span class="menu-text"><span data-i18n="item.settings">設定</span><small data-i18n="item.settings.sub"></small></span>
           </button>
         </nav>
+      </div>
+    </section>
+
+    <!-- 節拍器 -->
+    <section class="screen page" id="metronome-screen" aria-labelledby="metronome-title" hidden>
+      <header class="bar">
+        <button type="button" class="icon-button menu-open" aria-haspopup="dialog" aria-controls="menu-screen" aria-expanded="false" data-i18n-label="menu.open">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        </button>
+        <h2 id="metronome-title" tabindex="-1" data-i18n="item.metronome">節拍器</h2>
+      </header>
+      <div class="screen-body metro">
+        <div class="beats" id="beats" aria-hidden="true"></div>
+        <div class="bpm-display"><output id="bpm-value" for="bpm">120</output><span>BPM</span></div>
+        <div class="bpm-row">
+          <button type="button" class="step" id="bpm-down" data-i18n-label="metro.slower">−</button>
+          <input type="range" id="bpm" min="40" max="208" step="1" value="120" data-i18n-label="metro.tempo" />
+          <button type="button" class="step" id="bpm-up" data-i18n-label="metro.faster">+</button>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="meter" data-i18n="metro.meter">拍號</label>
+            <select id="meter">
+              <option value="2">2/4</option>
+              <option value="3">3/4</option>
+              <option value="4" selected>4/4</option>
+              <option value="6">6/8</option>
+            </select>
+          </div>
+          <button type="button" id="tap" data-i18n="metro.tap">點拍</button>
+        </div>
+        <label class="check"><input type="checkbox" id="accent" checked /> <span data-i18n="metro.accent">第一拍重音</span></label>
+        <button type="button" class="start" id="metro-start" aria-pressed="false"></button>
+        <p class="visually-hidden" aria-live="polite" id="metro-live"></p>
       </div>
     </section>
 
@@ -346,7 +402,7 @@
       const I18N = {
         'zh-Hant': {
           'app.title': '調音器', 'menu.collapse': '收合選單', 'menu.expand': '展開選單', 'menu.open': '開啟選單', 'menu.close': '關閉選單', 'menu.title': '選單',
-          'item.tuner': '調音', 'item.scales': '音階', 'item.chords': '和弦', 'item.pending': '即將推出', placeholder: '此功能即將推出。', 'item.settings': '設定', 'item.settings.sub': '樂器・參考音高・語言',
+          'item.tuner': '調音', 'item.metronome': '節拍器', 'metro.playing': '播放中・♩ = {bpm}', 'metro.stopped': '♩ = {bpm}', 'metro.tempo': '速度', 'metro.slower': '減慢', 'metro.faster': '加快', 'metro.meter': '拍號', 'metro.tap': '點拍', 'metro.accent': '第一拍重音', 'metro.start': '開始', 'metro.stop': '停止', 'metro.live': '節拍器 {state}，每分鐘 {bpm} 拍', 'metro.on': '已開始', 'metro.off': '已停止', 'item.scales': '音階', 'item.chords': '和弦', 'item.pending': '即將推出', placeholder: '此功能即將推出。', 'item.settings': '設定', 'item.settings.sub': '樂器・參考音高・語言',
           'section.instrument': '樂器', 'section.ref': '參考音高', 'section.lang': '語言',
           'ref.label': 'A4（Hz）', 'ref.reset': '重設', 'ref.clamped': '參考音高須介於 415 到 466 Hz，已設為 {v} Hz。',
           violin: '小提琴', viola: '中提琴', cello: '大提琴', guitar: '吉他', ukulele: '烏克麗麗',
@@ -355,7 +411,7 @@
         },
         en: {
           'app.title': 'Tuner', 'menu.collapse': 'Collapse menu', 'menu.expand': 'Expand menu', 'menu.open': 'Open menu', 'menu.close': 'Close menu', 'menu.title': 'Menu',
-          'item.tuner': 'Tuner', 'item.scales': 'Scales', 'item.chords': 'Chords', 'item.pending': 'Coming soon', placeholder: 'This feature is coming soon.', 'item.settings': 'Settings', 'item.settings.sub': 'Instrument · reference pitch · language',
+          'item.tuner': 'Tuner', 'item.metronome': 'Metronome', 'metro.playing': 'Playing · ♩ = {bpm}', 'metro.stopped': '♩ = {bpm}', 'metro.tempo': 'Tempo', 'metro.slower': 'Slower', 'metro.faster': 'Faster', 'metro.meter': 'Time signature', 'metro.tap': 'Tap', 'metro.accent': 'Accent first beat', 'metro.start': 'Start', 'metro.stop': 'Stop', 'metro.live': 'Metronome {state}, {bpm} beats per minute', 'metro.on': 'started', 'metro.off': 'stopped', 'item.scales': 'Scales', 'item.chords': 'Chords', 'item.pending': 'Coming soon', placeholder: 'This feature is coming soon.', 'item.settings': 'Settings', 'item.settings.sub': 'Instrument · reference pitch · language',
           'section.instrument': 'Instrument', 'section.ref': 'Reference pitch', 'section.lang': 'Language',
           'ref.label': 'A4 (Hz)', 'ref.reset': 'Reset', 'ref.clamped': 'The reference pitch must be 415–466 Hz. It was set to {v} Hz.',
           violin: 'Violin', viola: 'Viola', cello: 'Cello', guitar: 'Guitar', ukulele: 'Ukulele',
@@ -380,10 +436,10 @@
       // ---------- 導覽 ----------
       // route：目前使用的功能。小螢幕的選單是疊在上面的全頁；選了項目就關閉選單並切換頁面。
       const WIDE = matchMedia('(min-width: 900px)')
-      const ROUTES = ['tuner', 'scales', 'chords', 'settings']
-      const ITEM = { tuner: 'item-tuner', scales: 'item-scales', chords: 'item-chords', settings: 'item-settings' }
-      const PAGE = { tuner: 'app', scales: 'scales-screen', chords: 'chords-screen', settings: 'settings-screen' }
-      const HEADING = { tuner: 'app-title', scales: 'scales-title', chords: 'chords-title', settings: 'settings-title' }
+      const ROUTES = ['tuner', 'metronome', 'scales', 'chords', 'settings']
+      const ITEM = { tuner: 'item-tuner', metronome: 'item-metronome', scales: 'item-scales', chords: 'item-chords', settings: 'item-settings' }
+      const PAGE = { tuner: 'app', metronome: 'metronome-screen', scales: 'scales-screen', chords: 'chords-screen', settings: 'settings-screen' }
+      const HEADING = { tuner: 'app-title', metronome: 'metronome-title', scales: 'scales-title', chords: 'chords-title', settings: 'settings-title' }
       let route = 'tuner'
       let menuOpen = false
       let menuOpener = null
@@ -475,6 +531,93 @@
         }
       })
 
+      // ---------- 節拍器 ----------
+      // 以 Web Audio 時間預先排程（lookahead），不依賴 setTimeout 的精準度，畫面卡頓也不會掉拍
+      const metro = { bpm: 120, beats: 4, accent: true, running: false, next: 0, beat: 0, timer: null, taps: [] }
+      let metroCtx = null
+      const LOOKAHEAD = 0.1 // 秒
+      const clampBpm = (v) => Math.min(208, Math.max(40, Math.round(v)))
+
+      function click(time, strong) {
+        const osc = metroCtx.createOscillator()
+        const gain = metroCtx.createGain()
+        osc.frequency.value = strong ? 1500 : 1000
+        gain.gain.setValueAtTime(0.0001, time)
+        gain.gain.exponentialRampToValueAtTime(strong ? 0.6 : 0.35, time + 0.002)
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.04)
+        osc.connect(gain).connect(metroCtx.destination)
+        osc.start(time)
+        osc.stop(time + 0.05)
+        // 畫面拍點對齊發聲時間
+        const index = metro.beat
+        const delay = Math.max(0, (time - metroCtx.currentTime) * 1000)
+        setTimeout(() => showBeat(index), delay)
+      }
+
+      function schedule() {
+        while (metro.next < metroCtx.currentTime + LOOKAHEAD) {
+          click(metro.next, metro.accent && metro.beat === 0)
+          metro.next += 60 / metro.bpm
+          metro.beat = (metro.beat + 1) % metro.beats
+        }
+      }
+
+      async function startMetro() {
+        metroCtx ??= new AudioContext()
+        await metroCtx.resume()
+        metro.running = true
+        metro.beat = 0
+        metro.next = metroCtx.currentTime + 0.05
+        schedule()
+        metro.timer = setInterval(schedule, 25)
+        renderMetro(true)
+      }
+
+      function stopMetro() {
+        metro.running = false
+        clearInterval(metro.timer)
+        showBeat(-1)
+        renderMetro(true)
+      }
+
+      function showBeat(index) {
+        $('beats').querySelectorAll('.beat').forEach((el, i) => el.classList.toggle('on', i === index && metro.running))
+      }
+
+      function setBpm(v) {
+        metro.bpm = clampBpm(v)
+        renderMetro()
+      }
+
+      function renderMetro(announce = false) {
+        $('bpm').value = metro.bpm
+        $('bpm-value').textContent = metro.bpm
+        $('metro-start').textContent = t(metro.running ? 'metro.stop' : 'metro.start')
+        $('metro-start').setAttribute('aria-pressed', String(metro.running))
+        $('item-metronome-sub').textContent = t(metro.running ? 'metro.playing' : 'metro.stopped', { bpm: metro.bpm })
+        if ($('beats').children.length !== metro.beats) {
+          $('beats').innerHTML = Array.from({ length: metro.beats }, (_, i) => `<span class="beat${i === 0 ? ' accent' : ''}"></span>`).join('')
+        }
+        if (announce) $('metro-live').textContent = t('metro.live', { state: t(metro.running ? 'metro.on' : 'metro.off'), bpm: metro.bpm })
+      }
+
+      $('bpm').oninput = (e) => setBpm(Number(e.target.value))
+      $('bpm-down').onclick = () => setBpm(metro.bpm - 1)
+      $('bpm-up').onclick = () => setBpm(metro.bpm + 1)
+      $('meter').onchange = (e) => { metro.beats = Number(e.target.value); metro.beat = 0; renderMetro() }
+      $('accent').onchange = (e) => { metro.accent = e.target.checked }
+      $('metro-start').onclick = () => (metro.running ? stopMetro() : startMetro())
+      // 點拍：取最近幾次間隔的平均；停頓超過 2 秒就重新計算
+      $('tap').onclick = () => {
+        const now = performance.now()
+        metro.taps = metro.taps.filter((x) => now - x < 2000)
+        metro.taps.push(now)
+        if (metro.taps.length >= 2) {
+          const gaps = metro.taps.slice(1).map((x, i) => x - metro.taps[i]).slice(-4)
+          setBpm(60000 / (gaps.reduce((a, b) => a + b, 0) / gaps.length))
+        }
+      }
+
       // ---------- 設定 ----------
       $('instrument').onchange = (e) => { state.instrument = e.target.value; state.manual = null; state.simString = null; render() }
       const commitRef = () => {
@@ -488,7 +631,7 @@
       $('ref').onblur = commitRef
       $('ref').onkeydown = (e) => e.key === 'Enter' && commitRef()
       $('ref-reset').onclick = () => { $('ref').value = 440; $('ref-notice').hidden = true; commitRef() }
-      $('lang').onchange = (e) => { state.lang = e.target.value; document.documentElement.lang = state.lang; render(); sync() }
+      $('lang').onchange = (e) => { state.lang = e.target.value; document.documentElement.lang = state.lang; render(); renderMetro(); sync() }
       $('start').onclick = () => { state.listening = !state.listening; render() }
 
       $('sim-cents').oninput = (e) => { state.simCents = Number(e.target.value); render() }
@@ -538,6 +681,7 @@
         $('status').textContent = !state.listening ? t('idle') : state.simString === null ? t('noPitch') : t('listening')
       }
       render()
+      renderMetro()
       sync()
     </script>
   </body>
