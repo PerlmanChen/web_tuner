@@ -5,6 +5,7 @@ import type { MessageKey } from '../data/i18n/catalogs'
 import { useI18n } from '../data/i18n/context'
 import { findInstrument, standardTuning } from '../data/instruments'
 import type { PipelineConfig } from '../dsp/pipeline'
+import { LanguageSwitch } from './LanguageSwitch'
 import { type Mode, ModeSwitch } from './ModeSwitch'
 import { Readout } from './Readout'
 import { ReferenceTonePanel } from './ReferenceTonePanel'
@@ -77,6 +78,7 @@ export function TunerScreen({ settingsApi, tunerDeps, toneDeps }: Props) {
     <div className="app">
       <header className="app-header">
         <h1>{t('app.title')}</h1>
+        <LanguageSwitch />
       </header>
 
       <main className="app-main">
