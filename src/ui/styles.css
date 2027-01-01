@@ -1,0 +1,133 @@
+:root {
+  --bg: #101418;
+  --surface: #1a2027;
+  --surface-2: #232b34;
+  --text: #e8edf2;
+  --muted: #9aa7b4;
+  --accent: #4cc2ff;
+  --flat: #ffb454;
+  --sharp: #ff6f7d;
+  --ok: #3ddc84;
+  --danger: #ff6f7d;
+  --radius: 12px;
+  --tap: 44px;
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans TC', sans-serif;
+  line-height: 1.4;
+  background: var(--bg);
+  color: var(--text);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Gauge */
+.gauge svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gauge-zone {
+  fill: none;
+  stroke: var(--ok);
+  stroke-width: 8;
+  opacity: 0.35;
+}
+
+.gauge-tick {
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.gauge-needle {
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: transform 80ms linear;
+}
+
+.gauge--idle .gauge-needle {
+  stroke: var(--muted);
+  opacity: 0.4;
+}
+
+.gauge--in-tune .gauge-needle,
+.gauge--in-tune .gauge-hub {
+  stroke: var(--ok);
+  fill: var(--ok);
+}
+
+.gauge-hub {
+  fill: var(--accent);
+}
+
+.gauge-end {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+/* Readout */
+.readout {
+  text-align: center;
+}
+
+.readout-note {
+  font-size: clamp(3rem, 14vw, 6rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.readout-details {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cue {
+  min-height: 1.6em;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.cue--tuneUp {
+  color: var(--flat);
+}
+
+.cue--tuneDown {
+  color: var(--sharp);
+}
+
+.cue--inTune,
+.readout--in-tune .readout-note {
+  color: var(--ok);
+}

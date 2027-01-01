@@ -3,6 +3,7 @@ import { useI18n } from '../data/i18n/context'
 import type { MessageKey } from '../data/i18n/catalogs'
 import type { MicErrorKind } from '../audio/mic'
 import type { PipelineConfig } from '../dsp/pipeline'
+import { Readout } from './Readout'
 import type { SettingsApi } from './useSettings'
 import { type TunerDeps, useTuner } from './useTuner'
 
@@ -41,6 +42,8 @@ export function TunerScreen({ settingsApi, tunerDeps }: Props) {
         {storageStatus === 'unavailable' && <p className="notice">{t('storage.unavailable')}</p>}
 
         <section className="tuner" aria-labelledby="tuner-status">
+          <Readout reading={tuner.reading} />
+
           <p id="tuner-status" className="status">
             {starting && t('status.starting')}
             {listening && (tuner.reading ? t('status.listening') : t('status.noPitch'))}
@@ -66,7 +69,6 @@ export function TunerScreen({ settingsApi, tunerDeps }: Props) {
             {listening ? t('control.stop') : t('control.start')}
           </button>
 
-          {tuner.reading && <output className="note">{tuner.reading.noteName}</output>}
         </section>
       </main>
     </div>
