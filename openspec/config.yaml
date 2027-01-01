@@ -57,5 +57,6 @@ operations:
   archive:
     guidance:
       - archive 前確認 tasks.md 全部勾選、openspec validate --strict 通過，且 pnpm test:all 的 Scenario 報告沒有失敗或未執行項目
-      - archive 後 commit，merge 回 base branch 之前先詢問使用者
+      - archive 後、merge 回 base branch 之前，更新 README.md 與相關說明檔（CLAUDE.md、AGENTS.md 或 Agent.md，存在者才更新），讓功能說明、指令與規範反映 openspec/specs/ 的最新內容
+      - README.md 與說明檔的更新和 archive 放在同一個 commit，之後才詢問使用者是否 merge
       - 摘要列出併入 openspec/specs/ 的 capability 與 Requirement 數量
