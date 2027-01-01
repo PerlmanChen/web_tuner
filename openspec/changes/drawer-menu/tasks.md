@@ -1,6 +1,6 @@
 ## 1. Scenario 對照工具
 
-- [ ] 1.1 `readScenarios()` 合併主規格與進行中 change 的 delta（ADDED／MODIFIED／REMOVED／RENAMED，排除 `archive/`），以 markdown fixture 測四種操作；`Coverage` 新增 `pending`，`coverage.test.ts` 只允許 change delta 的 Scenario 使用，`report:scenarios` 把 `pending` 視為未驗證；capability 集合加入 `navigation`；`mapping.ts` 刪除 REMOVED 的 Scenario，新增與被修改的 Scenario 標成 `pending`
+- [x] 1.1 `readScenarios()` 合併主規格與進行中 change 的 delta（ADDED／MODIFIED／REMOVED／RENAMED，排除 `archive/`），以 markdown fixture 測四種操作；`Coverage` 新增 `pending`，`coverage.test.ts` 只允許 change delta 的 Scenario 使用，`report:scenarios` 把 `pending` 視為未驗證；capability 集合加入 `navigation`；`mapping.ts` 刪除 REMOVED 的 Scenario，新增與被修改的 Scenario 標成 `pending`
 
 ## 2. 移除功能
 
