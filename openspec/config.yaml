@@ -1,32 +1,62 @@
 schema: spec-driven
 
-# Project context (optional)
-# This is shown to AI when creating artifacts.
-# Add your tech stack, conventions, style guides, domain knowledge, etc.
-# Example:
-#   context: |
-#     Tech stack: TypeScript, React, Node.js
-#     We use conventional commits
-#     Domain: e-commerce platform
+context: |
+  專案：瀏覽器調音器 PWA，純 client、無後端，部署到 GitHub Pages 的 repository 子路徑。
+  技術：React 19、TypeScript strict、Vite 8、vite-plugin-pwa；Node 22+；套件管理只用 pnpm。
+  分層：src/dsp（純函式：偵測、換算、平滑、選弦、準確判定）、src/audio（Web Audio adapter）、
+  src/data（樂器、調弦、storage、i18n 語系檔）、src/ui（React 元件與 hooks）、src/pwa、scripts/（CI 與工具）。
+  DSP 與狀態邏輯必須能在沒有瀏覽器音訊的情況下測試；常數集中在對應模組並具名。
+  BASE_PATH 同時決定 Vite base、manifest 的 scope 與 start_url。
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always include a "Non-goals" section
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
+  語言：文件、commit message、測試案例名稱一律繁體中文（台灣用語）；程式碼、識別字、
+  技術名詞、指令、錯誤訊息維持英文。UI 支援 en（預設）與 zh-Hant，新增字串必須兩份語系檔都加，
+  音名（E2、C#3）不翻譯。
 
-# Per-operation guidance (optional)
-# Add advisory guidance for how apply and archive work should be conducted.
-# This is separate from artifact rules above.
-# Example:
-#   operations:
-#     apply:
-#       guidance:
-#         - Keep test summaries concise
-#     archive:
-#       guidance:
-#         - Summarize the archive outcome before finishing
+  測試：Vitest + React Testing Library 做單元測試；Playwright 做 e2e（dev server）與 PWA 測試
+  （build 後的 vite preview）。e2e 報告寫到 test-reports/YYYY-MM-DD_HHMM_<名稱>.md，截圖嵌入案例
+  同一列。src/test/fixtures/field/ 存放真實樂器的實測資料（含原始錄音）作為回歸測試。
+  每個 spec Scenario 必須登記在 scripts/scenario-coverage/mapping.ts，並由 pnpm test:all 產出對照報告。
+  Coverage：整體 line coverage 至少 80%，diff coverage 至少 85%；不得新增 coverage exclude。
+
+  供應鏈：SBOM（含 transitive）不得包含中國來源套件，無法確認來源視同違規。已核准的例外只有
+  vite、vite-plugin-pwa、vitest、@vitejs/plugin-react、@vitest/coverage-v8。任何相依變更都要跑
+  pnpm run sbom:verify，並回報「SBOM China-origin check: PASS / FAIL」。
+
+rules:
+  proposal:
+    - 以繁體中文（台灣用語）撰寫；程式碼、識別字、指令維持英文
+    - 新增或升級相依時，列出套件、理由、維護者與所屬組織的所在地，並註明是否需要供應鏈例外
+    - Impact 段落要點出交付風險（例如只能實機驗證的平台行為）
+  specs:
+    - 結構關鍵字維持英文，OpenSpec 才能解析：## ADDED / MODIFIED / REMOVED Requirements、### Requirement:、#### Scenario:、WHEN / THEN、SHALL / MUST
+    - Requirement 標題與 Scenario 名稱使用中文；修改既有 Requirement 時標題保持一致，archive 時以標題比對
+    - 門檻寫成具體數字與單位（cents、ms、Hz、px），不用「大約」「適當」
+    - 每個 Scenario 都要能自動化驗證；只能實機驗證時在 Scenario 或 design 註明原因
+    - 資訊不得只靠顏色傳達；若刻意只用顏色，需在 design 記錄取捨與輔助方式
+  design:
+    - 非 trivial 的決策列出替代方案與取捨，說明為何選擇目前做法
+    - 需要以真實樂器或實機校準的常數，列出名稱、初始值與所在模組
+    - 新增相依時說明替代方案（包含不加相依的做法）
+  tasks:
+    - 每個任務對應一個可獨立 review 與 revert 的 commit，測試與程式碼放在同一個任務
+    - 影響畫面或網頁行為的任務，要包含 Playwright 案例與截圖
+    - 變更相依的任務，要包含 SBOM 檢查
+    - 最後一組任務要包含：Scenario 對照報告、openspec validate --strict、完整 lint / typecheck / test、coverage 確認
+    - 只能實機完成的任務獨立列出，不與可自動化的任務合併
+
+operations:
+  apply:
+    guidance:
+      - 在 change/<change-id> branch 上實作；每完成一個任務就勾選 tasks.md，並與程式碼放在同一個 commit
+      - 'commit 訊息格式為 <type>(<change-id>): <任務編號> <簡述>，簡述用中文、祈使句、50 字元以內'
+      - commit 前執行 pnpm lint、pnpm typecheck 與受影響的測試；影響畫面時執行相關 Playwright 案例並產出測試報告
+      - 本機已有 dev server 佔用 5173 時，以 E2E_BASE_URL=http://localhost:5173 執行 e2e 與 commit
+      - 實作發現與規格不符時，先更新 proposal / specs / design / tasks 並取得確認，再改程式碼
+      - 只能實機驗證的任務不要自行勾選，回報給使用者
+      - 不 push、不開 PR，除非使用者要求
+  archive:
+    guidance:
+      - archive 前確認 tasks.md 全部勾選、openspec validate --strict 通過，且 pnpm test:all 的 Scenario 報告沒有失敗或未執行項目
+      - archive 後、merge 回 base branch 之前，更新 README.md 與相關說明檔（CLAUDE.md、AGENTS.md 或 Agent.md，存在者才更新），讓功能說明、指令與規範反映 openspec/specs/ 的最新內容
+      - README.md 與說明檔的更新和 archive 放在同一個 commit，之後才詢問使用者是否 merge
+      - 摘要列出併入 openspec/specs/ 的 capability 與 Requirement 數量
