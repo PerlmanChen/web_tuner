@@ -22,7 +22,7 @@
 
 ## 5. i18n（`src/data/i18n`）
 - [x] 5.1 實作 `t()`、provider、英文 fallback、語言偵測（zh-TW/HK/Hant 對應 zh-Hant）、持久化與 `<html lang>` 同步
-- [ ] 5.2 新增 `en` 與 `zh-Hant` 語系檔與 key 對等測試
+- [x] 5.2 新增 `en` 與 `zh-Hant` 語系檔與 key 對等測試
 
 ## 6. UI
 - [ ] 6.1 App shell、Start/Stop 流程、權限與錯誤狀態

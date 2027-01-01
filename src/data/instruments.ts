@@ -1,9 +1,10 @@
 import { midiToName, nameToMidi, noteToHz } from '../dsp/note'
+import type { MessageKey } from './i18n/catalogs'
 
 export type Tuning = {
   id: string
   /** i18n key for built-in tunings. */
-  nameKey?: string
+  nameKey?: MessageKey
   /** User-entered name for custom tunings (never translated). */
   name?: string
   /** MIDI note numbers in playing order. */
@@ -24,20 +25,24 @@ export function isPitchInRange(midi: number, refA4: number): boolean {
 
 export type Instrument = {
   id: string
-  nameKey: string
+  nameKey: MessageKey
   tunings: Tuning[]
 }
 
-function builtIn(instrumentId: string, tuningId: string, notes: string): Tuning {
+type TuningKeyId<K> = K extends `tuning.${infer Id}` ? Id : never
+type BuiltInTuningId = TuningKeyId<MessageKey>
+
+function builtIn(instrumentId: string, tuningId: BuiltInTuningId, notes: string): Tuning {
   const strings = notes.split(' ').map((n) => {
     const midi = nameToMidi(n)
     if (midi === null) throw new Error(`Invalid note ${n}`)
     return midi
   })
-  return { id: `${instrumentId}.${tuningId}`, nameKey: `tuning.${tuningId}`, strings, builtIn: true }
+  const nameKey = `tuning.${tuningId}` as const satisfies MessageKey
+  return { id: `${instrumentId}.${tuningId}`, nameKey, strings, builtIn: true }
 }
 
-export const STANDARD_TUNING = 'standard'
+export const STANDARD_TUNING = 'standard' satisfies BuiltInTuningId
 
 export const INSTRUMENTS: readonly Instrument[] = [
   { id: 'violin', nameKey: 'instrument.violin', tunings: [builtIn('violin', STANDARD_TUNING, 'G3 D4 A4 E5')] },
