@@ -46,6 +46,8 @@
     "sbom:check": "node scripts/sbom/cli.ts",
     "sbom:verify": "pnpm run sbom && pnpm run sbom:check sbom.cdx.json",
     "verify:base": "node scripts/verify-base-path.mjs",
-    "test:pwa:subpath": "BASE_PATH=/tuner/ playwright test --config playwright.pwa.config.ts"
+    "test:pwa:subpath": "BASE_PATH=/tuner/ playwright test --config playwright.pwa.config.ts",
+    "report:scenarios": "node scripts/scenario-coverage/report.ts .reports/vitest.json .reports/e2e.json .reports/pwa.json",
+    "test:all": "vitest run --reporter=json --outputFile=.reports/vitest.json && PLAYWRIGHT_JSON_OUTPUT_NAME=.reports/e2e.json playwright test --reporter=json,list && PLAYWRIGHT_JSON_OUTPUT_NAME=.reports/pwa.json playwright test --config playwright.pwa.config.ts --reporter=json,list && pnpm run report:scenarios"
   }
 }
