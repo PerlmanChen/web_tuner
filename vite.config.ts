@@ -13,6 +13,9 @@ export default defineConfig({
     VitePWA({
       // 更新要由使用者同意才套用，不打斷正在進行的調音。
       registerType: 'prompt',
+      // App 自己 import virtual:pwa-register 來註冊，不需要再注入 registerSW.js
+      //（會重複註冊，而且該檔不在 precache 內，離線時會抓不到）。
+      injectRegister: null,
       includeAssets: ['icon.svg', 'icons/apple-touch-icon.png'],
       manifest: {
         name: 'Tuner',
@@ -33,6 +36,9 @@ export default defineConfig({
         ],
       },
       workbox: {
+        // 安裝後立即接管目前頁面，否則「載入一次後馬上離線重載」會繞過
+        // service worker。skipWaiting 維持 false，更新仍由使用者同意才套用。
+        clientsClaim: true,
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         navigateFallback: `${base}index.html`,
         cleanupOutdatedCaches: true,

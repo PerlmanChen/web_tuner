@@ -37,7 +37,7 @@
 ## 7. PWA
 - [x] 7.1 設定 `vite-plugin-pwa`（prompt 更新）、manifest、圖示（192、512、maskable）
 - [x] 7.2 實作「有可用更新」提示
-- [ ] 7.3 在 build 後的 preview 驗證離線重新載入與可安裝性
+- [x] 7.3 在 build 後的 preview 驗證離線重新載入與可安裝性
 
 ## 8. 部署
 - [ ] 8.1 新增 GitHub Actions workflow：install、lint、typecheck、含 coverage 的 test、SBOM 檢查、build、部署到 Pages
