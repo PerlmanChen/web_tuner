@@ -1,5 +1,6 @@
 # Hidden folders
 .*/
+!.github/
 
 # Secrets
 .env*
@@ -12,4 +13,5 @@
 node_modules/
 dist/
 coverage/
+test-reports/
 *.log
