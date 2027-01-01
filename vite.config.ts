@@ -54,7 +54,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}', 'scripts/**/*.ts'],
-      exclude: ['src/test/**', 'src/main.tsx', 'src/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts', 'scripts/sbom/cli.ts'],
+      exclude: ['src/test/**', 'src/main.tsx', 'src/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts'],
       reporter: ['text', 'text-summary', 'lcov'],
     },
   },

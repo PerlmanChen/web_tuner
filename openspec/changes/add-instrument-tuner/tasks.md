@@ -47,4 +47,4 @@
 ## 9. 驗證
 - [x] 9.1 將每個 spec Scenario 對應到測試，並撰寫 `test-reports/YYYY-MM-DD_HHMM_add-instrument-tuner.md`
 - [ ] 9.2 實機手動測試：iOS Safari、iOS 已安裝 PWA、Android Chrome、桌機 Chrome 與 Firefox；以真實樂器調整平滑與 hysteresis 常數
-- [ ] 9.3 執行 `openspec validate add-instrument-tuner` 與完整 lint / typecheck / test，確認 coverage（整體至少 80%、diff 至少 85%）
+- [x] 9.3 執行 `openspec validate add-instrument-tuner` 與完整 lint / typecheck / test，確認 coverage（整體至少 80%、diff 至少 85%）
