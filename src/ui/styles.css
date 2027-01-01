@@ -1,3 +1,53 @@
+@import 'tailwindcss';
+
+/*
+ * 配色沿用原本的深色主題。:root 是唯一的色票來源，@theme inline 只是把它們
+ * 對應成 shadcn/ui 與 Tailwind utility 使用的 token 名稱。
+ */
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--text);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--text);
+  --color-primary: var(--accent);
+  --color-primary-foreground: #06212e;
+  --color-secondary: var(--surface-2);
+  --color-secondary-foreground: var(--text);
+  --color-muted: var(--surface-2);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--surface-2);
+  --color-accent-foreground: var(--text);
+  --color-destructive: var(--danger);
+  --color-border: var(--surface-2);
+  --color-input: var(--surface-2);
+  --color-ring: var(--accent);
+
+  /* 調音專用：準確為綠色、非準確為紅色，另有調高／調低的方向色 */
+  --color-in-tune: var(--ok);
+  --color-off-tune: var(--danger);
+  --color-flat: var(--flat);
+  --color-sharp: var(--sharp);
+
+  --color-sidebar: var(--surface);
+  --color-sidebar-foreground: var(--text);
+  --color-sidebar-primary: var(--accent);
+  --color-sidebar-primary-foreground: #06212e;
+  --color-sidebar-accent: var(--surface-2);
+  --color-sidebar-accent-foreground: var(--text);
+  --color-sidebar-border: var(--surface-2);
+  --color-sidebar-ring: var(--accent);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* 觸控目標的最小尺寸（min-h-tap） */
+  --spacing-tap: var(--tap);
+}
+
 :root {
   --bg: #101418;
   --surface: #1a2027;
