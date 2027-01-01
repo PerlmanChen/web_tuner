@@ -18,7 +18,7 @@
 ## 4. 音訊 adapter（`src/audio`）
 - [x] 4.1 實作麥克風擷取（以手勢啟動 AudioContext、關閉音訊處理 constraints、權限與裝置錯誤處理）與 analyser frame 迴圈
 - [x] 4.2 實作由目前調弦推導的偵測範圍
-- [ ] 4.3 實作含 gain ramp 的參考音產生器與偵測暫停
+- [x] 4.3 實作含 gain ramp 的參考音產生器與偵測暫停
 
 ## 5. i18n（`src/data/i18n`）
 - [ ] 5.1 實作 `t()`、provider、英文 fallback、語言偵測（zh-TW/HK/Hant 對應 zh-Hant）、持久化與 `<html lang>` 同步
