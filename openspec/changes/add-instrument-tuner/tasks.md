@@ -5,7 +5,7 @@
 
 ## 2. DSP 核心（`src/dsp`）
 - [x] 2.1 實作 `hzToNote` / `noteToHz`，含參考音高與 cents 計算，並附測試
-- [ ] 2.2 實作 MPM 音高偵測器，含範圍限制、靜音與 clarity 門檻，並以合成訊號測試（sine、sawtooth、弱基頻、noise、C2）
+- [x] 2.2 實作 MPM 音高偵測器，含範圍限制、靜音與 clarity 門檻，並以合成訊號測試（sine、sawtooth、弱基頻、noise、C2）
 - [ ] 2.3 實作平滑處理（median + EMA），並附測試
 - [ ] 2.4 實作含 hysteresis 的最近弦選擇，並附測試
 - [ ] 2.5 實作以 frame timestamp 驅動的準確追蹤器（±5 cents、500 ms），並附測試
