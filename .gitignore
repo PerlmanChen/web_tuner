@@ -18,3 +18,7 @@ test-reports/
 
 # Test reports (screenshots included)
 test-reports/
+
+# Playwright
+test-results/
+playwright-report/
