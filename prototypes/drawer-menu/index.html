@@ -246,7 +246,7 @@
             <button type="button" class="menu-item" data-go="settings" aria-controls="panel-settings">
               <span class="tree-caret" aria-hidden="true">›</span>
               <span class="menu-icon" aria-hidden="true">⚙</span>
-              <span class="menu-text"><span data-i18n="item.settings">設定</span><small data-i18n="item.settings.sub">模式・樂器・調弦・參考音・語言</small></span>
+              <span class="menu-text"><span data-i18n="item.settings">設定</span><small data-i18n="item.settings.sub">樂器・調弦・參考音・語言</small></span>
               <span class="chev" aria-hidden="true">›</span>
             </button>
           </nav>
@@ -254,10 +254,6 @@
           <div class="panel" id="panel-settings" data-panel="settings" hidden>
             <section class="section" aria-labelledby="s-tuning">
               <h3 id="s-tuning" data-i18n="section.tuning">調音</h3>
-              <div class="segmented" role="radiogroup" aria-label="模式" data-i18n-label="mode.label">
-                <label><input type="radio" name="mode" value="chromatic" /><span data-i18n="mode.chromatic">半音階</span></label>
-                <label><input type="radio" name="mode" value="instrument" checked /><span data-i18n="mode.instrument">樂器</span></label>
-              </div>
               <div class="field" id="instrument-field">
                 <label for="instrument" data-i18n="instrument.label">樂器</label>
                 <select id="instrument"></select>
@@ -403,7 +399,7 @@
       const I18N = {
         'zh-Hant': {
           'app.title': '調音器', 'menu.open': '開啟選單', 'menu.close': '關閉選單', 'menu.title': '選單', 'menu.back': '選單', 'page.back': '返回',
-          'item.tuning': '調音', 'item.settings': '設定', 'item.settings.sub': '模式・樂器・調弦・參考音・語言',
+          'item.tuning': '調音', 'item.settings': '設定', 'item.settings.sub': '樂器・調弦・參考音・語言',
           'section.tuning': '調音', 'section.tone': '參考音', 'section.ref': '參考音高', 'section.lang': '語言',
           'mode.label': '模式', 'mode.chromatic': '半音階', 'mode.instrument': '樂器',
           'instrument.label': '樂器', 'tuning.label': '調弦',
@@ -417,7 +413,7 @@
         },
         en: {
           'app.title': 'Tuner', 'menu.open': 'Open menu', 'menu.close': 'Close menu', 'menu.title': 'Menu', 'menu.back': 'Menu', 'page.back': 'Back',
-          'item.tuning': 'Tuning', 'item.settings': 'Settings', 'item.settings.sub': 'Mode · instrument · tuning · tone · language',
+          'item.tuning': 'Tuning', 'item.settings': 'Settings', 'item.settings.sub': 'Instrument · tuning · tone · language',
           'section.tuning': 'Tuning', 'section.tone': 'Reference tone', 'section.ref': 'Reference pitch', 'section.lang': 'Language',
           'mode.label': 'Mode', 'mode.chromatic': 'Chromatic', 'mode.instrument': 'Instrument',
           'instrument.label': 'Instrument', 'tuning.label': 'Tuning',
@@ -433,7 +429,7 @@
 
       // ---------- 狀態 ----------
       const state = {
-        lang: 'zh-Hant', mode: 'instrument', instrument: 'violin', tuning: 0, manual: null,
+        lang: 'zh-Hant', instrument: 'violin', tuning: 0, manual: null,
         listening: false, refA4: 440, toneNote: 'A', toneOctave: 4, tonePlaying: false,
         simString: null, simCents: 0,
       }
@@ -565,7 +561,7 @@
           else if (expanded.has(view)) expanded.delete(view)
           else expanded.add(view)
           showTree()
-          if (fromSummary) setTimeout(() => $('panel-settings').querySelector('input:checked')?.focus(), 30)
+          if (fromSummary) setTimeout(() => $('instrument').focus(), 30)
           return
         }
         if (nav.openMode === 'page') openPage(view, origin)
@@ -607,7 +603,6 @@
       })
 
       // ---------- 事件 ----------
-      document.querySelectorAll('input[name="mode"]').forEach((r) => (r.onchange = () => { state.mode = r.value; state.manual = null; render() }))
       $('instrument').onchange = (e) => { state.instrument = e.target.value; state.tuning = 0; state.manual = null; state.simString = null; render() }
       $('tuning').onchange = (e) => { state.tuning = Number(e.target.value); state.manual = null; state.simString = null; render() }
       $('tone-note').onchange = (e) => { state.toneNote = e.target.value; if (osc) osc.frequency.setValueAtTime(toneHz(), ctx.currentTime); render() }
@@ -658,7 +653,7 @@
         $('instrument').value = state.instrument
         $('tuning').innerHTML = INSTRUMENTS.find((i) => i.id === state.instrument).tunings.map((tu, k) => `<option value="${k}">${t(tu.key)}</option>`).join('')
         $('tuning').value = String(state.tuning)
-        const instrumentMode = state.mode === 'instrument'
+        const instrumentMode = true // 已取消半音階模式
         $('instrument-field').hidden = !instrumentMode; $('tuning-field').hidden = !instrumentMode
         if (!$('tone-note').options.length) {
           $('tone-note').innerHTML = NAMES.map((n) => `<option>${n}</option>`).join('')
