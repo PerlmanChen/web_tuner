@@ -1,7 +1,11 @@
 import { useId, useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { useI18n } from '../data/i18n/context'
 import { DEFAULT_REF_A4 } from '../dsp/note'
 import { MAX_REF_A4, MIN_REF_A4 } from '../data/storage'
+import { fieldClass, labelClass } from './field'
+import { noticeClass } from './notice'
 
 type Props = { refA4: number; onChange(refA4: number): void }
 
@@ -29,11 +33,14 @@ export function RefPitchControl({ refA4, onChange }: Props) {
   }
 
   return (
-    <div className="ref-pitch">
-      <div className="field">
-        <label htmlFor={id}>{t('refPitch.label')}</label>
-        <input
+    <div className="flex flex-wrap items-end gap-[0.6rem]">
+      <div className={`${fieldClass} flex-[1_1_200px]`}>
+        <label htmlFor={id} className={labelClass}>
+          {t('refPitch.label')}
+        </label>
+        <Input
           id={id}
+          className="rounded-lg border-border bg-secondary px-[0.6rem]"
           type="number"
           inputMode="numeric"
           min={MIN_REF_A4}
@@ -48,8 +55,8 @@ export function RefPitchControl({ refA4, onChange }: Props) {
         />
       </div>
 
-      <button
-        type="button"
+      <Button
+        variant="secondary"
         // 不讓按下時先 blur 輸入框：blur 會清掉提示並移動版面，使這次點擊落空
         onMouseDown={(e) => e.preventDefault()}
         onClick={() => {
@@ -59,10 +66,10 @@ export function RefPitchControl({ refA4, onChange }: Props) {
         }}
       >
         {t('refPitch.reset')}
-      </button>
+      </Button>
 
       {clamped !== null && (
-        <p className="notice" role="alert">
+        <p className={`${noticeClass} basis-full`} role="alert">
           {t('refPitch.clamped', { min: MIN_REF_A4, max: MAX_REF_A4, value: clamped })}
         </p>
       )}

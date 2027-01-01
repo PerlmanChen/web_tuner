@@ -39,6 +39,26 @@ test.describe('手機直向版面', () => {
     await shot(page, testInfo, '手機直向-樂器模式')
   })
 
+  test('360×640 時讀數、弦清單與開始鍵都在第一屏', async ({ page }, testInfo) => {
+    await page.setViewportSize({ width: 360, height: 640 })
+    const bottom = async (name: string, locator: import('@playwright/test').Locator) => {
+      const box = await locator.boundingBox()
+      expect(box, name).not.toBeNull()
+      return { name, top: Math.round(box!.y), bottom: Math.round(box!.y + box!.height) }
+    }
+    const items = [
+      await bottom('讀數', page.getByTestId('readout')),
+      await bottom('弦清單', page.getByRole('group', { name: 'Strings' })),
+      await bottom('開始鍵', page.getByRole('button', { name: 'Start' })),
+    ]
+    for (const item of items) {
+      expect(item.top, `${item.name} 的上緣`).toBeGreaterThanOrEqual(0)
+      expect(item.bottom, `${item.name} 的下緣`).toBeLessThanOrEqual(640)
+    }
+    testInfo.annotations.push({ type: '位置', description: items.map((i) => `${i.name} ${i.top}–${i.bottom}px`).join('、') })
+    await shot(page, testInfo, '手機直向第一屏')
+  })
+
   test('觸控目標至少 44 px', async ({ page }) => {
     expect(await tooSmallControls(page)).toEqual([])
   })

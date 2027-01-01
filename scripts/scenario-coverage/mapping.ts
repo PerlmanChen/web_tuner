@@ -258,7 +258,9 @@ export const SCENARIO_COVERAGE: Record<string, Coverage> = {
   'tuner-ui | 響應式版面 | 手機直向': {
     tests: ['360 px 寬不需水平捲動就能操作所有控制項', '觸控目標至少 44 px', '手機橫向仍可操作且無水平捲動'],
   },
-  'tuner-ui | 響應式版面 | 手機直向第一屏': { pending: '3.3' },
+  'tuner-ui | 響應式版面 | 手機直向第一屏': {
+    tests: ['360×640 時讀數、弦清單與開始鍵都在第一屏', '觸控目標至少 44 px'],
+  },
   'tuner-ui | 響應式版面 | 平板橫向': { pending: '4.4' },
   'tuner-ui | 無障礙基本要求 | 鍵盤': { pending: '4.4' },
   'tuner-ui | 聆聽時螢幕保持喚醒 | 支援': {

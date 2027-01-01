@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
+import { Button } from '@/components/ui/button'
 import type { MicErrorKind } from '../audio/mic'
 import type { MessageKey } from '../data/i18n/catalogs'
 import { useI18n } from '../data/i18n/context'
@@ -7,6 +8,7 @@ import type { PipelineConfig } from '../dsp/pipeline'
 import type { UpdateApi } from '../pwa/updates'
 import { useServiceWorkerUpdate } from '../pwa/updates'
 import { LanguageSwitch } from './LanguageSwitch'
+import { errorClass, noticeClass } from './notice'
 import { Readout } from './Readout'
 import { RefPitchControl } from './RefPitchControl'
 import { StringList } from './StringList'
@@ -57,47 +59,54 @@ export function TunerScreen({ settingsApi, tunerDeps, updateApi }: Props) {
   )
 
   return (
-    <div className="app">
-      <header className="app-header">
-        <h1>{t('app.title')}</h1>
+    <div className="mx-auto grid min-h-dvh max-w-[900px] grid-rows-[auto_1fr] gap-2 p-3 short:gap-1 short:p-[0.4rem]">
+      <header className="flex items-center justify-between gap-3">
+        <h1 className="m-0 text-[1.1rem] font-semibold text-muted-foreground">{t('app.title')}</h1>
         <LanguageSwitch />
       </header>
 
-      <main className="app-main">
-        <UpdateNotice state={updateState} />
-        {storageStatus === 'corrupt' && <p className="notice">{t('storage.corrupt')}</p>}
-        {storageStatus === 'unavailable' && <p className="notice">{t('storage.unavailable')}</p>}
+      <main className="grid content-start gap-4 short:gap-2 wide:grid-cols-[minmax(300px,1fr)_minmax(320px,1.1fr)] wide:items-start wide:gap-x-5">
+        <div className="wide:col-span-full empty:hidden">
+          <UpdateNotice state={updateState} />
+        </div>
+        {storageStatus === 'corrupt' && <p className={`${noticeClass} wide:col-span-full`}>{t('storage.corrupt')}</p>}
+        {storageStatus === 'unavailable' && (
+          <p className={`${noticeClass} wide:col-span-full`}>{t('storage.unavailable')}</p>
+        )}
 
-        <section className="tuner" aria-labelledby="tuner-status">
+        <section
+          className="grid justify-items-center gap-2 wide:sticky wide:top-2 wide:col-start-1 wide:row-span-2"
+          aria-labelledby="tuner-status"
+        >
           <Readout reading={tuner.reading} />
 
-          <p id="tuner-status" className="status">
+          <p id="tuner-status" className="my-1 min-h-[1.4em] text-muted-foreground">
             {starting && t('status.starting')}
             {listening && (tuner.reading ? t('status.listening') : t('status.noPitch'))}
             {(tuner.status === 'idle' || tuner.status === 'error') && t('status.idle')}
           </p>
 
           {tuner.error && (
-            <div role="alert" className="error">
-              <p>{t(ERROR_KEYS[tuner.error])}</p>
-              <button type="button" onClick={() => void tuner.start()}>
+            <div role="alert" className={errorClass}>
+              <p className="m-0">{t(ERROR_KEYS[tuner.error])}</p>
+              <Button variant="secondary" className="mt-2" onClick={() => void tuner.start()}>
                 {t('action.retry')}
-              </button>
+              </Button>
             </div>
           )}
 
-          <button
-            type="button"
-            className="start-stop"
+          <Button
+            variant={listening ? 'secondary' : 'default'}
+            className="min-w-36 rounded-full px-6 font-bold"
             aria-pressed={listening}
             disabled={starting}
             onClick={() => (listening ? tuner.stop() : void tuner.start())}
           >
             {listening ? t('control.stop') : t('control.start')}
-          </button>
+          </Button>
         </section>
 
-        <section className="controls">
+        <section className="grid gap-3 wide:col-start-2">
           <InstrumentPicker instrumentId={instrument.id} onChange={selectInstrument} />
           <StringList
             tuning={tuning}
@@ -107,7 +116,7 @@ export function TunerScreen({ settingsApi, tunerDeps, updateApi }: Props) {
           />
         </section>
 
-        <section className="settings">
+        <section className="grid gap-3 border-t border-border pt-3 wide:col-start-2">
           <RefPitchControl
             refA4={settings.refA4}
             onChange={(refA4) => update((current) => ({ ...current, refA4 }))}
