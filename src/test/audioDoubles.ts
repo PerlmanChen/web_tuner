@@ -1,4 +1,5 @@
 import { vi } from 'vitest'
+import type { MicInput } from '../audio/mic'
 
 /** Minimal Web Audio / media doubles for adapter tests (jsdom has no Web Audio). */
 
@@ -102,6 +103,45 @@ export function manualScheduler() {
       const cbs = [...pending.values()]
       pending.clear()
       cbs.forEach((cb) => cb(t))
+    },
+  }
+}
+
+/** Fake microphone pipeline for UI tests; push frames with `emit`. */
+export function fakeTunerDeps(options: { openMicError?: unknown; contextError?: unknown; sampleRate?: number } = {}) {
+  const sampleRate = options.sampleRate ?? 48000
+  const { ctx } = fakeAudioContext({ sampleRate })
+  let onFrame: ((frame: Float32Array, ts: number) => void) | null = null
+  const loop = { suspended: false, suspend: vi.fn(), resume: vi.fn(), stop: vi.fn() }
+  loop.suspend.mockImplementation(() => void (loop.suspended = true))
+  loop.resume.mockImplementation(() => void (loop.suspended = false))
+  const mic = { analyser: fakeAnalyser(), sampleRate, setFrameSize: vi.fn(), stop: vi.fn() }
+
+  const deps = {
+    getAudioContext: vi.fn(async () => {
+      if (options.contextError) throw options.contextError
+      return ctx
+    }),
+    openMic: vi.fn(async () => {
+      if (options.openMicError) throw options.openMicError
+      return mic as unknown as MicInput
+    }),
+    startFrameLoop: vi.fn((_: AnalyserNode, cb: (frame: Float32Array, ts: number) => void) => {
+      onFrame = cb
+      return loop
+    }),
+  }
+  return {
+    deps,
+    ctx,
+    mic,
+    loop,
+    emit(frame: Float32Array, ts: number) {
+      if (!onFrame) throw new Error('frame loop not started')
+      onFrame(frame, ts)
+    },
+    sine(freq: number, size = 2048, amp = 0.4) {
+      return Float32Array.from({ length: size }, (_, i) => amp * Math.sin((2 * Math.PI * freq * i) / sampleRate))
     },
   }
 }
