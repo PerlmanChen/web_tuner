@@ -7,10 +7,13 @@ import { findInstrument, standardTuning } from '../data/instruments'
 import type { PipelineConfig } from '../dsp/pipeline'
 import { type Mode, ModeSwitch } from './ModeSwitch'
 import { Readout } from './Readout'
+import { ReferenceTonePanel } from './ReferenceTonePanel'
+import { RefPitchControl } from './RefPitchControl'
 import { StringList } from './StringList'
 import { TuningManager } from './TuningManager'
 import { TuningPicker } from './TuningPicker'
 import type { SettingsApi } from './useSettings'
+import { type ToneDeps, useTone } from './useTone'
 import { type TunerDeps, useTuner } from './useTuner'
 
 const ERROR_KEYS: Record<MicErrorKind, MessageKey> = {
@@ -23,9 +26,10 @@ const ERROR_KEYS: Record<MicErrorKind, MessageKey> = {
 type Props = {
   settingsApi: SettingsApi
   tunerDeps?: TunerDeps
+  toneDeps?: ToneDeps
 }
 
-export function TunerScreen({ settingsApi, tunerDeps }: Props) {
+export function TunerScreen({ settingsApi, tunerDeps, toneDeps }: Props) {
   const { t } = useI18n()
   const { settings, storageStatus, update } = settingsApi
   // Chromatic 為預設：任何樂器都能用，不會預設以吉他弦為基準。
@@ -44,6 +48,7 @@ export function TunerScreen({ settingsApi, tunerDeps }: Props) {
     [settings.refA4, mode, selectedTuning, manualString],
   )
   const tuner = useTuner(config, tunerDeps)
+  const tone = useTone({ onStart: tuner.pauseDetection, onEnd: tuner.resumeDetection }, toneDeps)
   const listening = tuner.status === 'listening'
   const starting = tuner.status === 'starting'
 
@@ -137,6 +142,14 @@ export function TunerScreen({ settingsApi, tunerDeps }: Props) {
               )}
             </>
           )}
+        </section>
+
+        <section className="settings">
+          <ReferenceTonePanel tone={tone} refA4={settings.refA4} />
+          <RefPitchControl
+            refA4={settings.refA4}
+            onChange={(refA4) => update((current) => ({ ...current, refA4 }))}
+          />
         </section>
       </main>
     </div>

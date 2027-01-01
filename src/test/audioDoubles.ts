@@ -110,7 +110,7 @@ export function manualScheduler() {
 /** Fake microphone pipeline for UI tests; push frames with `emit`. */
 export function fakeTunerDeps(options: { openMicError?: unknown; contextError?: unknown; sampleRate?: number } = {}) {
   const sampleRate = options.sampleRate ?? 48000
-  const { ctx } = fakeAudioContext({ sampleRate })
+  const { ctx, oscillators, gains } = fakeAudioContext({ sampleRate })
   let onFrame: ((frame: Float32Array, ts: number) => void) | null = null
   const loop = { suspended: false, suspend: vi.fn(), resume: vi.fn(), stop: vi.fn() }
   loop.suspend.mockImplementation(() => void (loop.suspended = true))
@@ -136,6 +136,8 @@ export function fakeTunerDeps(options: { openMicError?: unknown; contextError?: 
     ctx,
     mic,
     loop,
+    oscillators,
+    gains,
     emit(frame: Float32Array, ts: number) {
       if (!onFrame) throw new Error('frame loop not started')
       onFrame(frame, ts)
