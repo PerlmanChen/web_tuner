@@ -1,5 +1,5 @@
 import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs'
-import { basename, join, relative } from 'node:path'
+import { join, relative } from 'node:path'
 import type { FullResult, Reporter, TestCase, TestResult } from '@playwright/test/reporter'
 
 const REPORT_DIR = 'test-reports'
@@ -18,11 +18,35 @@ const pad = (n: number) => String(n).padStart(2, '0')
 /** 去掉路徑不安全的字元，保留中文與英數。 */
 const safeName = (s: string) => s.replace(/[^\p{L}\p{N}._-]+/gu, '_')
 
+/** 表格寬度有限，截圖縮到這個寬度才看得清楚又不撐破版面。 */
+const SHOT_WIDTH = 320
+
+/**
+ * 截圖直接嵌在案例同一列。用 HTML img 而非 `![]()`，因為 markdown 圖片語法
+ * 無法限制寬度，1280px 的截圖會把表格撐爆。
+ */
+function cell(shots: Shot[]): string {
+  if (shots.length === 0) return '-'
+  return shots
+    .map((s) => `<img src="${s.path}" alt="${s.label}" width="${SHOT_WIDTH}" title="${s.label}">`)
+    .join(' ')
+}
+
 function stamp(d: Date): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}`
 }
 
-type Row = { title: string; project: string; status: string; ms: number; shots: string[]; error?: string }
+type Shot = { label: string; path: string }
+type Row = {
+  title: string
+  project: string
+  status: string
+  ms: number
+  shots: Shot[]
+  error?: string
+  /** 用來讓報告順序與原始檔一致，而非依平行執行的完成順序。 */
+  sortKey: string
+}
 
 /** 產出 test-reports/YYYY-MM-DD_HHMM_<name>.md，列出每個案例與對應截圖。 */
 export default class MarkdownReporter implements Reporter {
@@ -39,7 +63,7 @@ export default class MarkdownReporter implements Reporter {
         const file = safeName(`${this.name}_${project}_${a.name}`) + '.png'
         const target = join(SHOT_DIR, file)
         copyFileSync(a.path!, target)
-        return relative(REPORT_DIR, target)
+        return { label: a.name, path: relative(REPORT_DIR, target) }
       })
     this.rows.push({
       title: test.titlePath().slice(3).join(' › '),
@@ -48,11 +72,13 @@ export default class MarkdownReporter implements Reporter {
       ms: result.duration,
       shots,
       error: result.error?.message?.split('\n')[0],
+      sortKey: `${test.location.file}:${String(test.location.line).padStart(5, '0')}:${project}`,
     })
   }
 
   onEnd(result: FullResult) {
     mkdirSync(REPORT_DIR, { recursive: true })
+    this.rows.sort((a, b) => a.sortKey.localeCompare(b.sortKey))
     const passed = this.rows.filter((r) => r.status === 'passed').length
     const lines = [
       `# E2E 測試報告：${this.name}`,
@@ -64,17 +90,16 @@ export default class MarkdownReporter implements Reporter {
       '| --- | --- | --- | --- | --- |',
       ...this.rows.map(
         (r) =>
-          `| ${r.title} | ${r.project} | ${r.status === 'passed' ? 'PASS' : `FAIL（${STATUS_TEXT[r.status] ?? r.status}）`} | ${r.ms} ms | ${
-            r.shots.map((s) => `[${basename(s)}](${s})`).join('<br>') || '-'
-          } |`,
+          `| ${r.title} | ${r.project} | ${r.status === 'passed' ? 'PASS' : `FAIL（${STATUS_TEXT[r.status] ?? r.status}）`} | ${r.ms} ms | ${cell(r.shots)} |`,
       ),
       '',
       ...(this.rows.some((r) => r.error) ? ['## 失敗細節', ''] : []),
       ...this.rows.filter((r) => r.error).map((r) => `- **${r.title}**：${r.error}`),
-      '',
+      ...(this.rows.some((r) => r.error) ? [''] : []),
     ]
     const file = join(REPORT_DIR, `${stamp(this.started)}_${this.name}.md`)
     writeFileSync(file, lines.join('\n'))
     console.log(`測試報告：${file}`)
   }
+
 }

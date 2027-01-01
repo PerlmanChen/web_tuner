@@ -7,7 +7,7 @@ test.describe('App 外框與麥克風啟動', () => {
     await expect(page.getByRole('button', { name: 'Start' })).toBeVisible()
     await page.waitForTimeout(300)
     expect(await page.evaluate(() => window.__fakeMic.calls)).toBe(0)
-    await shot(page, testInfo, 'idle')
+    await shot(page, testInfo, '閒置')
   })
 
   test('Start 以原始音訊 constraints 開始聆聽，Stop 結束', async ({ page, fakeMic }, testInfo) => {
@@ -19,7 +19,7 @@ test.describe('App 外框與麥克風啟動', () => {
     await expect(page.getByText('Listening')).toBeVisible()
     const constraints = await page.evaluate(() => window.__fakeMic.constraints)
     expect(constraints?.audio).toEqual({ echoCancellation: false, noiseSuppression: false, autoGainControl: false })
-    await shot(page, testInfo, 'listening')
+    await shot(page, testInfo, '聆聽中')
 
     await page.getByRole('button', { name: 'Stop' }).click()
     await expect(page.getByRole('button', { name: 'Start' })).toBeVisible()
@@ -30,7 +30,7 @@ test.describe('App 外框與麥克風啟動', () => {
     await page.goto('/')
     await page.getByRole('button', { name: 'Start' }).click()
     await expect(page.getByRole('alert')).toContainText('Microphone access is required')
-    await shot(page, testInfo, 'permission-denied')
+    await shot(page, testInfo, '權限被拒')
 
     await page.evaluate(() => (window.__fakeMic.deny = null))
     await page.getByRole('button', { name: 'Try again' }).click()
@@ -43,6 +43,6 @@ test.describe('App 外框與麥克風啟動', () => {
     await page.getByRole('button', { name: 'Start' }).click()
     await expect(page.getByRole('alert')).toContainText('No microphone was found')
     await expect(page.getByRole('button', { name: 'Start' })).toBeVisible()
-    await shot(page, testInfo, 'no-device')
+    await shot(page, testInfo, '無麥克風')
   })
 })
