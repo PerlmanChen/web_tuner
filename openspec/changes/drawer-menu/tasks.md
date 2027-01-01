@@ -13,7 +13,7 @@
 ## 3. UI framework
 
 - [x] 3.1 安裝 `tailwindcss`、`@tailwindcss/vite`、`clsx`、`tailwind-merge`；Vite 加入 Tailwind plugin，`tsconfig` 與 Vite 設定 `@/` alias，新增 `src/lib/utils.ts` 的 `cn()`（附單元測試），在 CSS 以 `@theme` 把現有配色對應到 shadcn token 與 `--in-tune`／`--off-tune`；既有 e2e 全數通過並截圖比對外觀；`pnpm run sbom:verify` 並回報 SBOM China-origin check
-- [ ] 3.2 從 shadcn registry（new-york-v4）取得 `button`、`input`、`tooltip`、`dialog`、`sidebar` 原始碼放進 `src/components/ui/`：檔頭註明來源 URL 與日期、import 改為個別 `@radix-ui/react-*`、移除 `tw-animate-css` 類別與 cookie／快捷鍵邏輯、裁掉未使用的 export 與 variant、`*-variants.ts` 拆檔；安裝對應的 `@radix-ui/react-*`、`class-variance-authority`、`lucide-react`；附單元測試；`pnpm run sbom:verify` 並回報 SBOM China-origin check
+- [x] 3.2 從 shadcn registry（new-york-v4）取得 `button`、`input`、`tooltip`、`dialog`、`sidebar` 原始碼放進 `src/components/ui/`：檔頭註明來源 URL 與日期、import 改為個別 `@radix-ui/react-*`、移除 `tw-animate-css` 類別與 cookie／快捷鍵邏輯、裁掉未使用的 export 與 variant、`*-variants.ts` 拆檔；安裝對應的 `@radix-ui/react-*`、`class-variance-authority`、`lucide-react`；附單元測試；`pnpm run sbom:verify` 並回報 SBOM China-origin check
 - [ ] 3.3 既有 UI 改用 Tailwind 與 shadcn：`Readout`、`Gauge`（顏色與粗細改用 token）、`StringList`（維持 `role="group"` 內的 button，保留 `aria-pressed` 與 `aria-current`）、`RefPitchControl`（`Input`、`Button`）、`LanguageSwitch`（維持原生 `<select>`）、`UpdateNotice`、開始鍵；刪除 `styles.css` 中對應的規則；準確回饋的綠色／紅色與加粗指針維持不變；Playwright 截圖，並量測 360 × 640 下讀數、弦清單與開始鍵仍在第一屏、觸控目標至少 44 px
 
 ## 4. 導覽
