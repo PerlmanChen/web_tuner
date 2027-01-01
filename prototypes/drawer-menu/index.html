@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>原型：抽屜選單</title>
+    <title>原型：全頁選單</title>
     <!--
-      拋棄式原型（explore/drawer-menu）：用來試操作抽屜選單的版面，不是正式程式碼。
-      讀數是模擬的，參考音是真的 Web Audio。已依討論拿掉自訂調弦。
+      拋棄式原型（explore/drawer-menu）：試操作全頁選單，不是正式程式碼。
+      已拿掉：自訂調弦、半音階模式、調弦選擇、參考音。讀數為模擬。
     -->
     <style>
       :root {
@@ -21,7 +21,6 @@
         --ok: #3ddc84;
         --radius: 12px;
         --tap: 44px;
-        --drawer: min(85vw, 360px);
         color-scheme: dark;
         font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans TC', sans-serif;
         line-height: 1.4;
@@ -29,27 +28,29 @@
         color: var(--text);
       }
       * { box-sizing: border-box; }
-      /* 元件的 display 設定會蓋掉 hidden 屬性，統一在這裡強制隱藏 */
       [hidden] { display: none !important; }
       body { margin: 0; min-height: 100dvh; }
       button, select, input { font: inherit; color: inherit; }
       :where(button, select, input):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-      .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-      /* 主畫面 */
+      /* 調音畫面 */
       .app { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; }
-      .app-header {
-        display: flex; align-items: center; gap: 0.5rem;
-        padding: 0.5rem 0.75rem; padding-top: max(0.5rem, env(safe-area-inset-top));
+      .bar {
+        display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem;
+        padding-top: max(0.5rem, env(safe-area-inset-top));
       }
-      .app-header h1 { margin: 0; font-size: 1.05rem; color: var(--muted); font-weight: 600; flex: 1; }
-      body.menu-right .app-header { flex-direction: row-reverse; }
-      body.menu-right .app-header h1 { text-align: left; }
-      .menu-button {
+      .bar h1, .bar h2 { margin: 0; font-size: 1.05rem; flex: 1; }
+      .bar h1 { color: var(--muted); font-weight: 600; }
+      body.menu-right .app > .bar { flex-direction: row-reverse; }
+      .icon-button {
         width: var(--tap); height: var(--tap); border: 0; border-radius: var(--radius);
         background: var(--surface); display: grid; place-items: center; cursor: pointer;
       }
-      .menu-button svg { width: 22px; height: 22px; }
+      .icon-button svg { width: 22px; height: 22px; }
+      .back {
+        min-height: var(--tap); padding: 0 0.7rem 0 0.4rem; border: 0; border-radius: var(--radius);
+        background: transparent; color: var(--accent); font-weight: 600; cursor: pointer;
+      }
       .main { display: grid; align-content: start; justify-items: center; gap: 0.6rem; padding: 0 0.75rem 1.5rem; }
 
       .gauge { width: min(100%, 380px); }
@@ -58,17 +59,17 @@
       .zone { fill: none; stroke: var(--ok); stroke-width: 8; opacity: 0.35; }
       .needle { stroke-width: 4; stroke-linecap: round; transition: transform 80ms linear; }
       .end { fill: var(--muted); font-size: 11px; }
+      .hub { fill: var(--muted); }
       .tone-idle .needle { stroke: var(--muted); opacity: 0.4; }
       .tone-off .needle { stroke: var(--sharp); }
-      .tone-in .needle { stroke: var(--ok); stroke-width: 8; }
-      .hub { fill: var(--muted); }
       .tone-off .hub { fill: var(--sharp); }
+      .tone-in .needle { stroke: var(--ok); stroke-width: 8; }
       .tone-in .hub { fill: var(--ok); }
-
+      .readout-text { text-align: center; }
       .note { font-size: clamp(3rem, 16vw, 5.5rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
       .tone-off .note { color: var(--sharp); }
       .tone-in .note { color: var(--ok); }
-      .details { display: flex; gap: 1rem; color: var(--muted); font-variant-numeric: tabular-nums; min-height: 1.4em; }
+      .details { display: flex; justify-content: center; gap: 1rem; color: var(--muted); font-variant-numeric: tabular-nums; min-height: 1.4em; }
       .cue { min-height: 1.6em; font-size: 1.2rem; font-weight: 600; }
       .cue.up { color: var(--flat); }
       .cue.down { color: var(--sharp); }
@@ -77,7 +78,7 @@
         display: inline-flex; align-items: center; gap: 0.4rem; min-height: var(--tap); padding: 0 1rem;
         background: var(--surface); border: 1px solid var(--surface-2); border-radius: 999px; cursor: pointer;
       }
-      .summary .chev { color: var(--muted); }
+      .chev { color: var(--muted); }
       .strings { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
       .strings button {
         min-width: var(--tap); min-height: var(--tap); padding: 0 0.7rem; border-radius: var(--radius);
@@ -85,64 +86,24 @@
       }
       .strings button[aria-pressed='true'] { background: var(--surface-2); border-color: var(--accent); }
       .strings button.is-target { border-color: var(--accent); color: var(--accent); }
+      .status { margin: 0; color: var(--muted); min-height: 1.4em; }
       .start {
         min-height: var(--tap); min-width: 9rem; padding: 0 1.5rem; border: 0; border-radius: 999px;
         background: var(--accent); color: #06212e; font-weight: 700; cursor: pointer;
       }
       .start[aria-pressed='true'] { background: var(--surface-2); color: var(--text); }
-      .status { margin: 0; color: var(--muted); min-height: 1.4em; }
-      .banner {
-        display: flex; align-items: center; gap: 0.6rem; background: var(--surface); border-left: 4px solid var(--accent);
-        border-radius: var(--radius); padding: 0.4rem 0.6rem 0.4rem 0.8rem; width: min(100%, 420px);
-      }
-      .banner p { margin: 0; flex: 1; }
-      .banner button, .row button {
-        min-height: var(--tap); padding: 0 0.9rem; border-radius: var(--radius);
-        background: var(--surface-2); border: 1px solid var(--surface-2); cursor: pointer;
-      }
 
-      /* 抽屜 */
-      .scrim {
-        position: fixed; inset: 0; background: rgb(0 0 0 / 55%); opacity: 0; pointer-events: none;
-        transition: opacity 180ms ease; z-index: 10;
+      /* 全頁選單與設定：任何螢幕尺寸都佔滿畫面，內容在寬螢幕置中 */
+      .screen {
+        position: fixed; inset: 0; z-index: 10; background: var(--bg); display: flex; flex-direction: column;
+        padding-bottom: env(safe-area-inset-bottom); animation: enter 160ms ease;
       }
-      .drawer {
-        position: fixed; top: 0; bottom: 0; left: 0; width: var(--drawer); background: var(--bg);
-        border-right: 1px solid var(--surface-2); transform: translateX(-100%); transition: transform 200ms ease;
-        z-index: 11; display: flex; flex-direction: column; visibility: hidden;
-        padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);
-      }
-      body.menu-right .drawer { left: auto; right: 0; border-right: 0; border-left: 1px solid var(--surface-2); transform: translateX(100%); }
-      body.drawer-open .scrim { opacity: 1; pointer-events: auto; }
-      body.drawer-open .drawer { transform: none; visibility: visible; }
-      .drawer-head { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; }
-      .drawer-head h2 { margin: 0; flex: 1; font-size: 1.05rem; }
-      .drawer-body { overflow-y: auto; padding: 0 0.9rem 1.5rem; display: grid; gap: 1rem; }
-      .section { display: grid; gap: 0.6rem; padding-top: 0.9rem; border-top: 1px solid var(--surface-2); }
-      .section:first-child { border-top: 0; padding-top: 0; }
-      .section h3 { margin: 0; font-size: 0.8rem; color: var(--muted); font-weight: 600; letter-spacing: 0.02em; }
-      .field { display: grid; gap: 0.25rem; min-width: 0; }
-      .field label { color: var(--muted); font-size: 0.85rem; }
-      .field select, .field input {
-        width: 100%; min-height: var(--tap); padding: 0 0.6rem; background: var(--surface);
-        border: 1px solid var(--surface-2); border-radius: var(--radius);
-      }
-      .segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; background: var(--surface); border-radius: var(--radius); padding: 0.25rem; }
-      .segmented label { display: grid; place-items: center; min-height: calc(var(--tap) - 0.5rem); border-radius: 9px; cursor: pointer; }
-      .segmented input { position: absolute; opacity: 0; pointer-events: none; }
-      .segmented input:checked + span { color: #06212e; }
-      .segmented label:has(input:checked) { background: var(--accent); color: #06212e; font-weight: 600; }
-      .segmented label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-      .row { display: flex; gap: 0.5rem; align-items: end; }
-      .row .field { flex: 1; }
-      .hint { margin: 0; color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
-      .play[aria-pressed='true'] { background: var(--accent) !important; color: #06212e; font-weight: 600; }
-      .notice { margin: 0; font-size: 0.85rem; color: var(--flat); }
-
-      /* 選單清單 */
-      .menu-list { display: grid; gap: 0.4rem; }
+      @keyframes enter { from { opacity: 0; transform: translateY(8px); } }
+      @media (prefers-reduced-motion: reduce) { .screen { animation: none; } }
+      .screen-body { overflow-y: auto; padding: 0.25rem 0.9rem 1.5rem; width: min(100%, 560px); margin-inline: auto; display: grid; gap: 1rem; align-content: start; }
+      .menu-list { display: grid; gap: 0.5rem; }
       .menu-item {
-        display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 56px; padding: 0.5rem 0.8rem;
+        display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 60px; padding: 0.5rem 0.9rem;
         background: var(--surface); border: 1px solid var(--surface-2); border-radius: var(--radius); text-align: left; cursor: pointer;
       }
       .menu-item[aria-current='page'] { border-color: var(--accent); }
@@ -150,67 +111,34 @@
       .menu-icon { font-size: 1.2rem; width: 1.6rem; text-align: center; }
       .menu-text { flex: 1; display: grid; }
       .menu-text small { color: var(--muted); font-size: 0.8rem; }
-      .chev { color: var(--muted); }
-      .panel { display: grid; gap: 1rem; }
-      .back-button {
-        min-height: var(--tap); padding: 0 0.7rem 0 0.4rem; border: 0; border-radius: var(--radius);
-        background: transparent; color: var(--accent); cursor: pointer; font-weight: 600;
+      .section { display: grid; gap: 0.6rem; padding-top: 0.9rem; border-top: 1px solid var(--surface-2); }
+      .section:first-child { border-top: 0; padding-top: 0; }
+      .section h3 { margin: 0; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+      .field { display: grid; gap: 0.25rem; min-width: 0; }
+      .field label { color: var(--muted); font-size: 0.85rem; }
+      .field select, .field input {
+        width: 100%; min-height: var(--tap); padding: 0 0.6rem; background: var(--surface);
+        border: 1px solid var(--surface-2); border-radius: var(--radius);
       }
-      .drawer-head .back-button:not([hidden]) + h2 { text-align: center; }
-
-      /* 全頁模式 */
-      .page {
-        position: fixed; inset: 0; z-index: 12; background: var(--bg); display: flex; flex-direction: column;
-        padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);
+      .row { display: flex; gap: 0.5rem; align-items: end; }
+      .row .field { flex: 1; }
+      .row button {
+        min-height: var(--tap); padding: 0 0.9rem; border-radius: var(--radius);
+        background: var(--surface-2); border: 1px solid var(--surface-2); cursor: pointer;
       }
-      .page-head { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; }
-      .page-head h2 { margin: 0; font-size: 1.05rem; }
-      .page-body { overflow-y: auto; padding: 0 0.9rem 1.5rem; width: min(100%, 560px); margin-inline: auto; display: grid; gap: 1rem; }
-
-      /* 寬螢幕：常駐側欄 + 樹狀選單（項目展開後內容直接顯示在下方） */
-      .tree-caret { display: none; color: var(--muted); transition: transform 150ms ease; }
-      @media (min-width: 900px) {
-        .app { grid-template-columns: var(--drawer) 1fr; grid-template-rows: auto 1fr; }
-        .app-header { grid-column: 2; }
-        .main { grid-column: 2; }
-        .drawer {
-          position: sticky; top: 0; height: 100dvh; transform: none; visibility: visible;
-          grid-column: 1; grid-row: 1 / span 2; background: var(--surface);
-        }
-        body.menu-right .app { grid-template-columns: 1fr var(--drawer); }
-        body.menu-right .app-header, body.menu-right .main { grid-column: 1; }
-        body.menu-right .drawer { grid-column: 2; }
-        .scrim, .menu-button, .drawer-close, .back-button { display: none !important; }
-
-        /* 讓選單項目與面板成為同一層，依序排列成樹狀 */
-        .drawer-body { display: flex; flex-direction: column; gap: 0.25rem; }
-        .menu-list { display: contents; }
-        .menu-item[data-go='home'] { order: 1; }
-        .menu-item[data-go='settings'] { order: 2; }
-        #panel-settings { order: 3; }
-        .menu-item { background: transparent; border-color: transparent; min-height: 48px; }
-        .menu-item:hover { background: var(--surface-2); }
-        .menu-item .chev { display: none; }
-        .menu-item .tree-caret { display: inline-block; width: 1rem; text-align: center; font-size: 1.1rem; }
-        .menu-item[aria-expanded='true'] .tree-caret { transform: rotate(90deg); }
-        .panel { padding: 0.25rem 0.4rem 0.9rem 2.6rem; border-left: 2px solid var(--surface-2); margin-left: 1.3rem; }
-        .panel .section { border-top: 0; padding-top: 0.25rem; }
-      }
+      .notice { margin: 0; font-size: 0.85rem; color: var(--flat); }
 
       /* 原型控制（不屬於設計） */
       .proto {
-        position: fixed; right: 0.75rem; bottom: 0.75rem; z-index: 20; width: min(calc(100vw - 1.5rem), 300px);
+        position: fixed; right: 0.75rem; bottom: 0.75rem; z-index: 20; width: min(calc(100vw - 1.5rem), 280px);
         background: #2b1f3a; border: 1px dashed #b48cff; border-radius: var(--radius); padding: 0.6rem 0.7rem;
         font-size: 0.85rem; display: grid; gap: 0.5rem; box-shadow: 0 6px 24px rgb(0 0 0 / 40%);
       }
-      /* 窄螢幕不浮動，放在頁面底部，避免蓋住「開始」等按鈕 */
-      @media (max-width: 899px) {
-        .proto { position: static; width: auto; margin: 0 0.75rem 1rem; box-shadow: none; }
-      }
+      @media (max-width: 899px) { .proto { position: static; width: auto; margin: 0 0.75rem 1rem; box-shadow: none; } }
       .proto.collapsed > :not(.proto-head) { display: none; }
       .proto-head { display: flex; align-items: center; gap: 0.5rem; }
       .proto-head strong { flex: 1; color: #d9c4ff; }
-      .proto button, .proto select { min-height: 32px; padding: 0 0.5rem; border-radius: 8px; background: #3b2d52; border: 1px solid #5b4580; cursor: pointer; }
+      .proto button { min-height: 32px; padding: 0 0.5rem; border-radius: 8px; background: #3b2d52; border: 1px solid #5b4580; cursor: pointer; }
       .proto .chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
       .proto .chips button[aria-pressed='true'] { background: #b48cff; color: #1c1230; }
       .proto input[type='range'] { width: 100%; }
@@ -218,213 +146,154 @@
     </style>
   </head>
   <body>
-    <div class="app">
-      <header class="app-header" id="header">
-        <button type="button" class="menu-button" id="menu-button" aria-expanded="false" aria-controls="drawer" aria-label="開啟選單" data-i18n-label="menu.open">
+    <div class="app" id="app">
+      <header class="bar">
+        <button type="button" class="icon-button" id="menu-button" aria-haspopup="dialog" aria-controls="menu-screen" data-i18n-label="menu.open">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
         </button>
         <h1 data-i18n="app.title">調音器</h1>
       </header>
 
-      <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-        <div class="drawer-head">
-          <button type="button" class="back-button" id="drawer-back" hidden>
-            <span aria-hidden="true">‹</span> <span data-i18n="menu.back">選單</span>
-          </button>
-          <h2 id="drawer-title" data-i18n="menu.title">選單</h2>
-          <button type="button" class="menu-button drawer-close" id="drawer-close" aria-label="關閉選單" data-i18n-label="menu.close">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
-          </button>
-        </div>
-        <div class="drawer-body" id="drawer-body">
-          <nav class="menu-list" id="menu-list" aria-label="選單" data-i18n-label="menu.title">
-            <button type="button" class="menu-item" data-go="home" aria-current="page">
-              <span class="tree-caret tree-leaf" aria-hidden="true"></span>
-              <span class="menu-icon" aria-hidden="true">🎻</span>
-              <span class="menu-text"><span data-i18n="item.tuning">調音</span><small id="menu-sub-tuning"></small></span>
-            </button>
-            <button type="button" class="menu-item" data-go="settings" aria-controls="panel-settings">
-              <span class="tree-caret" aria-hidden="true">›</span>
-              <span class="menu-icon" aria-hidden="true">⚙</span>
-              <span class="menu-text"><span data-i18n="item.settings">設定</span><small data-i18n="item.settings.sub">樂器・參考音・語言</small></span>
-              <span class="chev" aria-hidden="true">›</span>
-            </button>
-          </nav>
-
-          <div class="panel" id="panel-settings" data-panel="settings" hidden>
-            <section class="section" aria-labelledby="s-tuning">
-              <h3 id="s-tuning" data-i18n="section.tuning">調音</h3>
-              <div class="field" id="instrument-field">
-                <label for="instrument" data-i18n="instrument.label">樂器</label>
-                <select id="instrument"></select>
-              </div>
-            </section>
-            <section class="section" aria-labelledby="s-tone">
-              <h3 id="s-tone" data-i18n="section.tone">參考音</h3>
-              <div class="row">
-                <div class="field"><label for="tone-note" data-i18n="tone.note">音名</label><select id="tone-note"></select></div>
-                <div class="field"><label for="tone-octave" data-i18n="tone.octave">八度</label><select id="tone-octave"></select></div>
-                <button type="button" class="play" id="play" aria-pressed="false" data-i18n="tone.play">播放</button>
-              </div>
-              <p class="hint" id="tone-hz"></p>
-            </section>
-            <section class="section" aria-labelledby="s-ref">
-              <h3 id="s-ref" data-i18n="section.ref">參考音高</h3>
-              <div class="row">
-                <div class="field">
-                  <label for="ref" data-i18n="ref.label">A4（Hz）</label>
-                  <input id="ref" type="number" inputmode="numeric" min="415" max="466" step="1" value="440" />
-                </div>
-                <button type="button" id="ref-reset" data-i18n="ref.reset">重設</button>
-              </div>
-              <p class="notice" id="ref-notice" hidden></p>
-            </section>
-            <section class="section" aria-labelledby="s-lang">
-              <h3 id="s-lang" data-i18n="section.lang">語言</h3>
-              <div class="field">
-                <label for="lang" class="visually-hidden" data-i18n="section.lang">語言</label>
-                <select id="lang">
-                  <option value="zh-Hant">繁體中文</option>
-                  <option value="en">English</option>
-                </select>
-              </div>
-            </section>
-          </div>
-        </div>
-      </aside>
-
-      <main class="main" id="main">
+      <main class="main">
         <div class="tone-idle" id="readout">
           <div class="gauge">
-            <svg viewBox="-110 -105 220 120" role="meter" aria-label="音準偏差" aria-valuemin="-50" aria-valuemax="50" id="meter">
+            <svg viewBox="-110 -105 220 120" role="meter" data-i18n-label="gauge" aria-valuemin="-50" aria-valuemax="50">
               <path class="zone" id="zone" />
               <g id="ticks"></g>
               <line class="needle" id="needle" x1="0" y1="0" x2="0" y2="-88" />
               <circle class="hub" r="5" />
-              <text class="end" x="-96" y="12" text-anchor="start" id="flat-label">♭ 偏低</text>
-              <text class="end" x="96" y="12" text-anchor="end" id="sharp-label">偏高 ♯</text>
+              <text class="end" x="-96" y="12" text-anchor="start" id="flat-label"></text>
+              <text class="end" x="96" y="12" text-anchor="end" id="sharp-label"></text>
             </svg>
           </div>
-          <div style="text-align: center">
+          <div class="readout-text">
             <div class="note" id="note">–</div>
-            <div class="details" style="justify-content: center"><span id="hz">&nbsp;</span><span id="cents"></span></div>
+            <div class="details"><span id="hz">&nbsp;</span><span id="cents"></span></div>
             <div class="cue" id="cue">&nbsp;</div>
           </div>
         </div>
 
-        <div class="banner" id="tone-banner" hidden>
-          <p id="tone-banner-text"></p>
-          <button type="button" id="tone-banner-stop" data-i18n="tone.stop">停止</button>
-        </div>
-
-        <button type="button" class="summary" id="summary" aria-haspopup="dialog" aria-controls="drawer">
+        <button type="button" class="summary" id="summary" aria-haspopup="dialog" aria-controls="settings-screen">
           <span id="summary-text"></span><span class="chev" aria-hidden="true">›</span>
         </button>
-        <div class="strings" role="group" aria-label="琴弦" id="strings"></div>
-
+        <div class="strings" role="group" id="strings" data-i18n-label="strings"></div>
         <p class="status" id="status"></p>
         <button type="button" class="start" id="start" aria-pressed="false"></button>
       </main>
     </div>
 
-    <div class="scrim" id="scrim"></div>
-
-    <div class="page" id="page" role="dialog" aria-modal="true" aria-labelledby="page-title" hidden>
-      <header class="page-head">
-        <button type="button" class="back-button" id="page-back">
-          <span aria-hidden="true">‹</span> <span data-i18n="page.back">返回</span>
+    <!-- 選單（全頁） -->
+    <section class="screen" id="menu-screen" role="dialog" aria-modal="true" aria-labelledby="menu-title" hidden>
+      <header class="bar">
+        <h2 id="menu-title" data-i18n="menu.title">選單</h2>
+        <button type="button" class="icon-button" id="menu-close" data-i18n-label="menu.close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
         </button>
-        <h2 id="page-title"></h2>
       </header>
-      <div class="page-body" id="page-body"></div>
-    </div>
+      <div class="screen-body">
+        <nav class="menu-list" data-i18n-label="menu.title">
+          <button type="button" class="menu-item" id="item-tuner" aria-current="page">
+            <span class="menu-icon" aria-hidden="true">🎻</span>
+            <span class="menu-text"><span data-i18n="item.tuner">調音</span><small id="item-tuner-sub"></small></span>
+          </button>
+          <button type="button" class="menu-item" id="item-settings" aria-haspopup="dialog" aria-controls="settings-screen">
+            <span class="menu-icon" aria-hidden="true">⚙</span>
+            <span class="menu-text"><span data-i18n="item.settings">設定</span><small data-i18n="item.settings.sub"></small></span>
+            <span class="chev" aria-hidden="true">›</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 設定（全頁） -->
+    <section class="screen" id="settings-screen" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+      <header class="bar">
+        <button type="button" class="back" id="settings-back"><span aria-hidden="true">‹</span> <span id="settings-back-text"></span></button>
+        <h2 id="settings-title" data-i18n="item.settings">設定</h2>
+      </header>
+      <div class="screen-body">
+        <section class="section">
+          <div class="field">
+            <label for="instrument" data-i18n="section.instrument">樂器</label>
+            <select id="instrument"></select>
+          </div>
+        </section>
+        <section class="section">
+          <h3 data-i18n="section.ref">參考音高</h3>
+          <div class="row">
+            <div class="field">
+              <label for="ref" data-i18n="ref.label">A4（Hz）</label>
+              <input id="ref" type="number" inputmode="numeric" min="415" max="466" step="1" value="440" />
+            </div>
+            <button type="button" id="ref-reset" data-i18n="ref.reset">重設</button>
+          </div>
+          <p class="notice" id="ref-notice" hidden></p>
+        </section>
+        <section class="section">
+          <div class="field">
+            <label for="lang" data-i18n="section.lang">語言</label>
+            <select id="lang">
+              <option value="zh-Hant">繁體中文</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+        </section>
+      </div>
+    </section>
 
     <section class="proto" id="proto" aria-label="原型控制">
       <div class="proto-head">
         <strong>原型控制（不屬於設計）</strong>
         <button type="button" id="proto-toggle" aria-expanded="true">收合</button>
       </div>
-      <label><input type="checkbox" id="opt-right" /> ☰ 放右上、抽屜從右邊滑出</label>
-      <label>
-        窄螢幕選單項目開啟方式：
-        <select id="opt-open">
-          <option value="drawer">在抽屜內切換</option>
-          <option value="page">開啟全頁畫面</option>
-        </select>
-      </label>
-      <p style="margin: 0; color: #d9c4ff">寬螢幕（≥900px）固定為側欄樹狀選單，可拉寬瀏覽器比較。</p>
-      <div>
-        模擬正在拉的弦：
-        <div class="chips" id="sim-strings"></div>
-      </div>
-      <div>
-        模擬偏差：<span id="sim-cents-label">0</span> cents
-        <input type="range" id="sim-cents" min="-60" max="60" step="1" value="0" />
-      </div>
+      <label><input type="checkbox" id="opt-right" /> ☰ 放右上</label>
+      <div>模擬正在拉的弦：<div class="chips" id="sim-strings"></div></div>
+      <div>模擬偏差：<span id="sim-cents-label">0</span> cents<input type="range" id="sim-cents" min="-60" max="60" step="1" value="0" /></div>
     </section>
 
     <script>
-      // ---------- 資料 ----------
       const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']
-      const FLATS = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B']
       const toMidi = (n) => {
-        const m = /^([A-G])([#b]?)(\d)$/.exec(n)
-        const base = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]]
-        return base + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) + (Number(m[3]) + 1) * 12
+        const m = /^([A-G])(#?)(\d)$/.exec(n)
+        return { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] + (m[2] ? 1 : 0) + (Number(m[3]) + 1) * 12
       }
-      const name = (midi, flats = false) => (flats ? FLATS : NAMES)[((midi % 12) + 12) % 12] + (Math.floor(midi / 12) - 1)
+      const name = (midi) => NAMES[((midi % 12) + 12) % 12] + (Math.floor(midi / 12) - 1)
       const hzOf = (midi, ref) => ref * 2 ** ((midi - 69) / 12)
-      const T = (key, strings) => ({ key, strings: strings.split(' ').map(toMidi), flats: strings.includes('b') })
-      const INSTRUMENTS = [
-        { id: 'violin', tunings: [T('standard', 'G3 D4 A4 E5')] },
-        { id: 'viola', tunings: [T('standard', 'C3 G3 D4 A4')] },
-        { id: 'cello', tunings: [T('standard', 'C2 G2 D3 A3')] },
-        { id: 'guitar', tunings: [T('standard', 'E2 A2 D3 G3 B3 E4')] },
-        { id: 'ukulele', tunings: [T('standard', 'G4 C4 E4 A4')] },
-      ]
-
+      // 只保留標準調弦
+      const INSTRUMENTS = {
+        violin: 'G3 D4 A4 E5',
+        viola: 'C3 G3 D4 A4',
+        cello: 'C2 G2 D3 A3',
+        guitar: 'E2 A2 D3 G3 B3 E4',
+        ukulele: 'G4 C4 E4 A4',
+      }
       const I18N = {
         'zh-Hant': {
-          'app.title': '調音器', 'menu.open': '開啟選單', 'menu.close': '關閉選單', 'menu.title': '選單', 'menu.back': '選單', 'page.back': '返回',
-          'item.tuning': '調音', 'item.settings': '設定', 'item.settings.sub': '樂器・參考音・語言',
-          'section.tuning': '調音', 'section.tone': '參考音', 'section.ref': '參考音高', 'section.lang': '語言',
-          'mode.label': '模式', 'mode.chromatic': '半音階', 'mode.instrument': '樂器',
-          'instrument.label': '樂器', 'tuning.label': '調弦',
-          'violin': '小提琴', 'viola': '中提琴', 'cello': '大提琴', 'guitar': '吉他', 'ukulele': '烏克麗麗',
-          'standard': '標準', 'dropD': 'Drop D', 'dadgad': 'DADGAD', 'openG': 'Open G', 'halfStepDown': '降半音', 'baritone': '上低音',
-          'tone.note': '音名', 'tone.octave': '八度', 'tone.play': '播放', 'tone.stop': '停止',
-          'tone.banner': '參考音 {note} 播放中・偵測已暫停',
+          'app.title': '調音器', 'menu.open': '開啟選單', 'menu.close': '關閉選單', 'menu.title': '選單',
+          'item.tuner': '調音', 'item.settings': '設定', 'item.settings.sub': '樂器・參考音高・語言',
+          'section.instrument': '樂器', 'section.ref': '參考音高', 'section.lang': '語言',
           'ref.label': 'A4（Hz）', 'ref.reset': '重設', 'ref.clamped': '參考音高須介於 415 到 466 Hz，已設為 {v} Hz。',
-          'start': '開始', 'stop': '停止', 'idle': '按下「開始」，然後彈奏一個音', 'listening': '聆聽中', 'noPitch': '請彈奏一個音',
-          'up': '↑ 調高', 'down': '↓ 調低', 'flat': '♭ 偏低', 'sharp': '偏高 ♯', 'chromatic': '半音階', 'auto': '自動',
+          violin: '小提琴', viola: '中提琴', cello: '大提琴', guitar: '吉他', ukulele: '烏克麗麗',
+          start: '開始', stop: '停止', idle: '按下「開始」，然後拉一條弦', listening: '聆聽中', noPitch: '請拉一條弦',
+          up: '↑ 調高', down: '↓ 調低', flat: '♭ 偏低', sharp: '偏高 ♯', auto: '自動', gauge: '音準偏差', strings: '琴弦',
         },
         en: {
-          'app.title': 'Tuner', 'menu.open': 'Open menu', 'menu.close': 'Close menu', 'menu.title': 'Menu', 'menu.back': 'Menu', 'page.back': 'Back',
-          'item.tuning': 'Tuning', 'item.settings': 'Settings', 'item.settings.sub': 'Instrument · tone · language',
-          'section.tuning': 'Tuning', 'section.tone': 'Reference tone', 'section.ref': 'Reference pitch', 'section.lang': 'Language',
-          'mode.label': 'Mode', 'mode.chromatic': 'Chromatic', 'mode.instrument': 'Instrument',
-          'instrument.label': 'Instrument', 'tuning.label': 'Tuning',
-          'violin': 'Violin', 'viola': 'Viola', 'cello': 'Cello', 'guitar': 'Guitar', 'ukulele': 'Ukulele',
-          'standard': 'Standard', 'dropD': 'Drop D', 'dadgad': 'DADGAD', 'openG': 'Open G', 'halfStepDown': 'Half-step down', 'baritone': 'Baritone',
-          'tone.note': 'Note', 'tone.octave': 'Octave', 'tone.play': 'Play', 'tone.stop': 'Stop',
-          'tone.banner': 'Reference tone {note} playing · detection paused',
+          'app.title': 'Tuner', 'menu.open': 'Open menu', 'menu.close': 'Close menu', 'menu.title': 'Menu',
+          'item.tuner': 'Tuner', 'item.settings': 'Settings', 'item.settings.sub': 'Instrument · reference pitch · language',
+          'section.instrument': 'Instrument', 'section.ref': 'Reference pitch', 'section.lang': 'Language',
           'ref.label': 'A4 (Hz)', 'ref.reset': 'Reset', 'ref.clamped': 'The reference pitch must be 415–466 Hz. It was set to {v} Hz.',
-          'start': 'Start', 'stop': 'Stop', 'idle': 'Press Start, then play a note', 'listening': 'Listening', 'noPitch': 'Play a note',
-          'up': '↑ Tune up', 'down': '↓ Tune down', 'flat': '♭ Flat', 'sharp': 'Sharp ♯', 'chromatic': 'Chromatic', 'auto': 'Auto',
+          violin: 'Violin', viola: 'Viola', cello: 'Cello', guitar: 'Guitar', ukulele: 'Ukulele',
+          start: 'Start', stop: 'Stop', idle: 'Press Start, then play a string', listening: 'Listening', noPitch: 'Play a string',
+          up: '↑ Tune up', down: '↓ Tune down', flat: '♭ Flat', sharp: 'Sharp ♯', auto: 'Auto', gauge: 'Tuning offset', strings: 'Strings',
         },
       }
 
-      // ---------- 狀態 ----------
-      const state = {
-        lang: 'zh-Hant', instrument: 'violin', tuning: 0, manual: null,
-        listening: false, refA4: 440, toneNote: 'A', toneOctave: 4, tonePlaying: false,
-        simString: null, simCents: 0,
-      }
+      const state = { lang: 'zh-Hant', instrument: 'violin', manual: null, listening: false, refA4: 440, simString: null, simCents: 0 }
       const t = (k, p = {}) => (I18N[state.lang][k] ?? k).replace(/\{(\w+)\}/g, (_, n) => p[n] ?? '')
       const $ = (id) => document.getElementById(id)
-      const currentTuning = () => INSTRUMENTS.find((i) => i.id === state.instrument).tunings[state.tuning]
+      const strings = () => INSTRUMENTS[state.instrument].split(' ').map(toMidi)
 
-      // ---------- 儀表刻度 ----------
+      // 儀表刻度
       const angle = (c) => (Math.max(-50, Math.min(50, c)) / 50) * 60
       const pt = (c, r) => { const a = (angle(c) * Math.PI) / 180; return [Math.sin(a) * r, -Math.cos(a) * r] }
       $('ticks').innerHTML = [-50, -40, -30, -20, -10, 0, 10, 20, 30, 40, 50]
@@ -432,275 +301,116 @@
         .join('')
       { const [x1, y1] = pt(-5, 92); const [x2, y2] = pt(5, 92); $('zone').setAttribute('d', `M ${x1} ${y1} A 92 92 0 0 1 ${x2} ${y2}`) }
 
-      // ---------- 參考音 ----------
-      let ctx = null, osc = null, gain = null
-      const toneHz = () => hzOf(toMidi(state.toneNote + state.toneOctave), state.refA4)
-      async function playTone() {
-        ctx ??= new AudioContext()
-        await ctx.resume()
-        osc = ctx.createOscillator(); gain = ctx.createGain()
-        const now = ctx.currentTime
-        osc.frequency.setValueAtTime(toneHz(), now)
-        gain.gain.setValueAtTime(0, now); gain.gain.linearRampToValueAtTime(0.3, now + 0.02)
-        osc.connect(gain).connect(ctx.destination); osc.start(now)
-        state.tonePlaying = true; render()
+      // ---------- 全頁畫面堆疊 ----------
+      // stack 記錄目前開著的畫面（由下到上）；返回與 Esc 都只關最上層，焦點回到開啟它的按鈕
+      const stack = []
+      function open(screenId, opener) {
+        stack.push({ id: screenId, opener })
+        sync()
+        setTimeout(() => $(screenId).querySelector('.back, .icon-button, .menu-item')?.focus(), 30)
       }
-      function stopTone() {
-        if (!osc) return
-        const now = ctx.currentTime
-        gain.gain.cancelScheduledValues(now); gain.gain.setValueAtTime(gain.gain.value, now); gain.gain.linearRampToValueAtTime(0, now + 0.02)
-        osc.stop(now + 0.02); osc = null
-        state.tonePlaying = false; render()
+      function back() {
+        const top = stack.pop()
+        sync()
+        top?.opener?.focus()
       }
-
-      // ---------- 選單導覽 ----------
-      // view：抽屜目前顯示的層級（menu / tuning / settings）；page：全頁模式正在顯示的項目
-      const nav = { view: 'menu', page: null, openMode: 'drawer', returnFocus: null }
-      const PANEL_TITLE = { settings: 'item.settings' }
-      const WIDE = matchMedia('(min-width: 900px)')
-      const isPersistent = () => WIDE.matches
-      // 寬螢幕樹狀選單：記錄哪些項目展開（可同時展開多個），預設展開「調音」
-      const expanded = new Set(['settings'])
-      const isOpen = () => document.body.classList.contains('drawer-open')
-      const setBackground = (inert) => { $('main').inert = inert; $('header').inert = inert }
-
-      // 窄螢幕抽屜是對話框；寬螢幕側欄是一般的導覽區塊，不可標成 modal
-      function applyDrawerRole() {
-        const d = $('drawer')
-        if (isPersistent()) { d.removeAttribute('role'); d.removeAttribute('aria-modal') }
-        else { d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true') }
+      function closeAll() {
+        const first = stack[0]
+        stack.length = 0
+        sync()
+        first?.opener?.focus()
+      }
+      function sync() {
+        for (const id of ['menu-screen', 'settings-screen']) $(id).hidden = !stack.some((s) => s.id === id)
+        $('app').inert = stack.length > 0
+        // 設定的返回鍵：從選單進來顯示「選單」，從主畫面直接進來顯示「調音」
+        const fromMenu = stack.some((s) => s.id === 'menu-screen')
+        $('settings-back-text').textContent = t(fromMenu ? 'menu.title' : 'item.tuner')
       }
 
-      function showTree() {
-        $('menu-list').hidden = false
-        $('drawer-title').textContent = t('menu.title')
-        const b = document.querySelector('.menu-item[data-go="settings"]')
-        const open = expanded.has('settings')
-        b.setAttribute('aria-expanded', String(open))
-        $('panel-settings').hidden = !open
-      }
-
-      function showDrawerView(view, focus = true) {
-        applyDrawerRole()
-        if (isPersistent()) { showTree(); return }
-        document.querySelectorAll('.menu-item').forEach((b) => b.removeAttribute('aria-expanded'))
-        nav.view = view
-        $('menu-list').hidden = view !== 'menu'
-        $('panel-settings').hidden = view !== 'settings'
-        $('drawer-back').hidden = view === 'menu'
-        $('drawer-title').textContent = t(view === 'menu' ? 'menu.title' : PANEL_TITLE[view])
-        if (!focus) return
-        setTimeout(() => (view === 'menu' ? (nav.returnFocus ?? $('drawer-close')) : $('drawer-back')).focus(), 30)
-      }
-
-      function openDrawer(view = 'menu') {
-        if (isPersistent()) return
-        document.body.classList.add('drawer-open')
-        $('menu-button').setAttribute('aria-expanded', 'true')
-        setBackground(true)
-        nav.returnFocus = null
-        showDrawerView(view)
-      }
-
-      function closeDrawer() {
-        if (!isOpen()) return
-        document.body.classList.remove('drawer-open')
-        $('menu-button').setAttribute('aria-expanded', 'false')
-        setBackground(false)
-        $('menu-button').focus()
-      }
-
-      // 全頁模式：把面板搬到全頁容器，關閉時搬回抽屜
-      function openPage(view, returnTo) {
-        const panel = $(`panel-${view}`)
-        if (isOpen()) {
-          document.body.classList.remove('drawer-open')
-          $('menu-button').setAttribute('aria-expanded', 'false')
-        }
-        nav.page = view
-        nav.returnFocus = returnTo
-        $('page-body').appendChild(panel)
-        panel.hidden = false
-        $('page-title').textContent = t(PANEL_TITLE[view])
-        $('page').hidden = false
-        setBackground(true)
-        setTimeout(() => $('page-back').focus(), 30)
-      }
-
-      function closePage() {
-        if (!nav.page) return
-        const panel = $(`panel-${nav.page}`)
-        panel.hidden = true
-        $('drawer-body').appendChild(panel)
-        $('page').hidden = true
-        nav.page = null
-        setBackground(false)
-        ;(nav.returnFocus ?? $('menu-button')).focus()
-      }
-
-      function go(view, origin) {
-        // 「調音」是回到調音畫面的項目：關閉抽屜或全頁即可
-        if (view === 'home') { closePage(); closeDrawer(); return }
-        if (isPersistent()) {
-          // 選單項目本身點擊：切換展開；從摘要進來：一律展開並把焦點移到第一個欄位
-          const fromSummary = origin === $('summary')
-          if (fromSummary) expanded.add(view)
-          else if (expanded.has(view)) expanded.delete(view)
-          else expanded.add(view)
-          showTree()
-          if (fromSummary) setTimeout(() => $('instrument').focus(), 30)
-          return
-        }
-        if (nav.openMode === 'page') openPage(view, origin)
-        else {
-          if (!isOpen() && !isPersistent()) openDrawer(view)
-          else { nav.returnFocus = origin; showDrawerView(view) }
-        }
-      }
-
-      $('menu-button').onclick = () => openDrawer('menu')
-      // 摘要直接跳到「調音」項目
-      $('summary').onclick = () => go('settings', $('summary'))
-      document.querySelectorAll('.menu-item').forEach((b) => (b.onclick = () => go(b.dataset.go, b)))
-      $('drawer-back').onclick = () => showDrawerView('menu')
-      $('drawer-close').onclick = closeDrawer
-      $('scrim').onclick = closeDrawer
-      $('page-back').onclick = closePage
-
-      const trapFocus = (container, e) => {
-        const items = [...container.querySelectorAll('button, select, input')].filter((el) => !el.disabled && el.offsetParent !== null)
-        const first = items[0], last = items.at(-1)
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
-      }
+      $('menu-button').onclick = () => open('menu-screen', $('menu-button'))
+      $('menu-close').onclick = back
+      $('item-tuner').onclick = closeAll
+      $('item-settings').onclick = () => open('settings-screen', $('item-settings'))
+      $('summary').onclick = () => open('settings-screen', $('summary'))
+      $('settings-back').onclick = back
       document.addEventListener('keydown', (e) => {
-        if (nav.page) {
-          if (e.key === 'Escape') { e.preventDefault(); closePage() }
-          if (e.key === 'Tab') trapFocus($('page'), e)
-          return
+        if (!stack.length) return
+        const top = $(stack.at(-1).id)
+        if (e.key === 'Escape') { e.preventDefault(); back() }
+        if (e.key === 'Tab') {
+          const items = [...top.querySelectorAll('button, select, input')].filter((el) => el.offsetParent !== null)
+          const first = items[0], last = items.at(-1)
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
         }
-        if (!isOpen()) return
-        if (e.key === 'Escape') {
-          e.preventDefault()
-          // 在子層按 Esc 先回到選單，在選單層再關閉抽屜
-          if (nav.view !== 'menu') showDrawerView('menu')
-          else closeDrawer()
-        }
-        if (e.key === 'Tab') trapFocus($('drawer'), e)
       })
 
-      // ---------- 事件 ----------
-      $('instrument').onchange = (e) => { state.instrument = e.target.value; state.tuning = 0; state.manual = null; state.simString = null; render() }
-      $('tone-note').onchange = (e) => { state.toneNote = e.target.value; if (osc) osc.frequency.setValueAtTime(toneHz(), ctx.currentTime); render() }
-      $('tone-octave').onchange = (e) => { state.toneOctave = Number(e.target.value); if (osc) osc.frequency.setValueAtTime(toneHz(), ctx.currentTime); render() }
-      $('play').onclick = () => (state.tonePlaying ? stopTone() : playTone())
-      $('tone-banner-stop').onclick = stopTone
+      // ---------- 設定 ----------
+      $('instrument').onchange = (e) => { state.instrument = e.target.value; state.manual = null; state.simString = null; render() }
       const commitRef = () => {
         const raw = $('ref').value, v = Number(raw)
         if (raw.trim() === '' || !Number.isFinite(v)) { $('ref').value = state.refA4; return }
         const c = Math.min(466, Math.max(415, Math.round(v)))
         $('ref-notice').hidden = c === Math.round(v)
         $('ref-notice').textContent = t('ref.clamped', { v: c })
-        state.refA4 = c; $('ref').value = c
-        if (osc) osc.frequency.setValueAtTime(toneHz(), ctx.currentTime)
-        render()
+        state.refA4 = c; $('ref').value = c; render()
       }
       $('ref').onblur = commitRef
       $('ref').onkeydown = (e) => e.key === 'Enter' && commitRef()
       $('ref-reset').onclick = () => { $('ref').value = 440; $('ref-notice').hidden = true; commitRef() }
-      $('lang').onchange = (e) => { state.lang = e.target.value; document.documentElement.lang = state.lang; render() }
+      $('lang').onchange = (e) => { state.lang = e.target.value; document.documentElement.lang = state.lang; render(); sync() }
       $('start').onclick = () => { state.listening = !state.listening; render() }
 
       $('opt-right').onchange = (e) => document.body.classList.toggle('menu-right', e.target.checked)
-      WIDE.addEventListener('change', () => {
-        closeDrawer(); closePage()
-        setBackground(false)
-        showDrawerView('menu', false)
-      })
-      $('opt-open').onchange = (e) => { nav.openMode = e.target.value; closeDrawer(); closePage() }
       $('sim-cents').oninput = (e) => { state.simCents = Number(e.target.value); render() }
       $('proto-toggle').onclick = (e) => {
         const collapsed = $('proto').classList.toggle('collapsed')
         e.target.textContent = collapsed ? '展開' : '收合'; e.target.setAttribute('aria-expanded', String(!collapsed))
       }
 
-      // ---------- 畫面 ----------
       function render() {
-        const tuning = currentTuning()
-        const flats = tuning.flats
         document.querySelectorAll('[data-i18n]').forEach((el) => (el.textContent = t(el.dataset.i18n)))
         document.querySelectorAll('[data-i18n-label]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.i18nLabel)))
         $('flat-label').textContent = t('flat'); $('sharp-label').textContent = t('sharp')
-        $('play').textContent = state.tonePlaying ? t('tone.stop') : t('tone.play')
-        $('play').setAttribute('aria-pressed', String(state.tonePlaying))
-
-        // 抽屜內容
-        $('instrument').innerHTML = INSTRUMENTS.map((i) => `<option value="${i.id}">${t(i.id)}</option>`).join('')
+        $('instrument').innerHTML = Object.keys(INSTRUMENTS).map((id) => `<option value="${id}">${t(id)}</option>`).join('')
         $('instrument').value = state.instrument
-        const instrumentMode = true // 已取消半音階模式
-        $('instrument-field').hidden = !instrumentMode; 
-        if (!$('tone-note').options.length) {
-          $('tone-note').innerHTML = NAMES.map((n) => `<option>${n}</option>`).join('')
-          $('tone-octave').innerHTML = [1, 2, 3, 4, 5, 6].map((n) => `<option>${n}</option>`).join('')
-        }
-        $('tone-note').value = state.toneNote; $('tone-octave').value = String(state.toneOctave)
-        $('tone-hz').textContent = `${state.toneNote}${state.toneOctave} · ${toneHz().toFixed(1)} Hz`
-
-        // 選單副標題與面板標題
-        $('menu-sub-tuning').textContent = t(state.instrument)
-        $('drawer-title').textContent = t(isPersistent() || nav.view === 'menu' ? 'menu.title' : PANEL_TITLE[nav.view])
-        if (nav.page) $('page-title').textContent = t(PANEL_TITLE[nav.page])
-
-        // 主畫面：摘要與弦清單
         $('summary-text').textContent = t(state.instrument)
-        $('strings').hidden = !instrumentMode
-        const labels = tuning.strings.map((m) => name(m, flats))
-        const simIndex = state.simString
-        const target = instrumentMode ? (state.manual ?? simIndex) : null
+        $('item-tuner-sub').textContent = t(state.instrument)
+
+        const s = strings(), labels = s.map(name)
+        const target = state.manual ?? state.simString
         $('strings').innerHTML =
           `<button type="button" aria-pressed="${state.manual === null}" data-i="auto">${t('auto')}</button>` +
-          labels.map((l, i) => `<button type="button" aria-pressed="${state.manual === i}" class="${target === i ? 'is-target' : ''}" data-i="${i}" aria-label="${l}">${l}</button>`).join('')
+          labels.map((l, i) => `<button type="button" aria-pressed="${state.manual === i}" class="${target === i ? 'is-target' : ''}" data-i="${i}">${l}</button>`).join('')
         $('strings').querySelectorAll('button').forEach((b) => (b.onclick = () => { state.manual = b.dataset.i === 'auto' ? null : Number(b.dataset.i); render() }))
-
-        // 原型控制：模擬拉的弦
         $('sim-strings').innerHTML =
-          `<button type="button" aria-pressed="${simIndex === null}" data-i="none">無音高</button>` +
-          labels.map((l, i) => `<button type="button" aria-pressed="${simIndex === i}" data-i="${i}">${l}</button>`).join('')
+          `<button type="button" aria-pressed="${state.simString === null}" data-i="none">無音高</button>` +
+          labels.map((l, i) => `<button type="button" aria-pressed="${state.simString === i}" data-i="${i}">${l}</button>`).join('')
         $('sim-strings').querySelectorAll('button').forEach((b) => (b.onclick = () => { state.simString = b.dataset.i === 'none' ? null : Number(b.dataset.i); render() }))
         $('sim-cents-label').textContent = state.simCents > 0 ? `+${state.simCents}` : state.simCents
 
-        // 讀數（模擬）
-        const detecting = state.listening && !state.tonePlaying && simIndex !== null
         let tone = 'idle', note = '–', hz = '\u00a0', cents = '', cue = '\u00a0', cls = ''
-        if (detecting) {
-          const playedMidi = tuning.strings[simIndex]
-          const playedHz = hzOf(playedMidi, state.refA4) * 2 ** (state.simCents / 1200)
-          const targetMidi = instrumentMode ? tuning.strings[target] : playedMidi
-          const c = 1200 * Math.log2(playedHz / hzOf(targetMidi, state.refA4))
+        if (state.listening && state.simString !== null) {
+          const played = s[state.simString]
+          const playedHz = hzOf(played, state.refA4) * 2 ** (state.simCents / 1200)
+          const c = 1200 * Math.log2(playedHz / hzOf(s[target], state.refA4))
           const inTune = Math.abs(c) <= 5
           tone = inTune ? 'in' : 'off'
-          note = name(playedMidi, flats)
-          hz = `${playedHz.toFixed(1)} Hz`
+          note = name(played); hz = `${playedHz.toFixed(1)} Hz`
           cents = `${Math.round(c) > 0 ? '+' : ''}${Math.round(c)} cents`
           if (!inTune) { cue = c < 0 ? t('up') : t('down'); cls = c < 0 ? 'up' : 'down' }
           $('needle').setAttribute('transform', `rotate(${angle(c)})`)
-        } else {
-          $('needle').setAttribute('transform', 'rotate(0)')
-        }
+        } else $('needle').setAttribute('transform', 'rotate(0)')
         $('readout').className = `tone-${tone}`
         $('note').textContent = note; $('hz').textContent = hz; $('cents').textContent = cents
         $('cue').textContent = cue; $('cue').className = `cue ${cls}`
-
-        // 參考音播放中的提示
-        $('tone-banner').hidden = !state.tonePlaying
-        $('tone-banner-text').textContent = t('tone.banner', { note: `${state.toneNote}${state.toneOctave}` })
-
         $('start').textContent = state.listening ? t('stop') : t('start')
         $('start').setAttribute('aria-pressed', String(state.listening))
-        $('status').textContent = !state.listening ? t('idle') : state.tonePlaying ? '' : simIndex === null ? t('noPitch') : t('listening')
+        $('status').textContent = !state.listening ? t('idle') : state.simString === null ? t('noPitch') : t('listening')
       }
       render()
-      showDrawerView('menu', false)
+      sync()
     </script>
   </body>
 </html>
