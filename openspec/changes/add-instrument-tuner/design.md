@@ -54,7 +54,7 @@ type Instrument = { id: string; nameKey: string; tunings: Tuning[] }
 
 **PWA：`vite-plugin-pwa`**（已核准的例外），`registerType: 'prompt'`，使用者同意才套用更新。`base`、manifest 的 `scope` 與 `start_url` 都來自 CI 設定的單一 `BASE_PATH`（`/<repo>/`）。替代方案：手寫 service worker；不採用，因為 precache manifest 的產生正是該 plugin 的強項。
 
-**部署。** GitHub Actions：`pnpm install --frozen-lockfile`、lint、typecheck、含 coverage 的測試、SBOM 檢查、build、`actions/upload-pages-artifact`、`actions/deploy-pages`。SBOM 以 `syft`／`cdxgen` 產生；檢查腳本讀取 repo 內的黑名單檔，以及 `vite`、`vite-plugin-pwa`、`vitest` 的明確允許清單。沒有 client router，所以不需要 404 fallback。
+**部署。** GitHub Actions：`pnpm install --frozen-lockfile`、lint、typecheck、含 coverage 的測試、SBOM 檢查、build、`actions/upload-pages-artifact`、`actions/deploy-pages`。SBOM 以 `syft`／`cdxgen` 產生；檢查腳本讀取 repo 內的黑名單檔，以及 `vite`、`vite-plugin-pwa`、`vitest`、`@vitejs/plugin-react`、`@vitest/coverage-v8` 的明確允許清單。沒有 client router，所以不需要 404 fallback。
 
 **UI。** 以 SVG 指針儀表，靠 viewBox 縮放；CSS grid 版面在手機與平板／桌機間重排。方向除了顏色，也以文字與箭頭表示。有 Wake Lock API 時使用。
 
@@ -67,7 +67,7 @@ type Instrument = { id: string; nameKey: string; tunings: Tuning[] }
 - [GitHub Pages 上 service worker scope 設錯] → 單一 `BASE_PATH` 來源、CI 檢查 build 出的 manifest 是否一致、在真實的 project Pages URL 上測試。
 - [使用者卡在舊版本] → 採 prompt 式更新提示；提示跨 session 都看得到。
 - [Hysteresis 與平滑常數是猜的] → 常數集中管理，發佈前用真實樂器調整。
-- [Vite 生態系例外] → 記錄於 proposal；CI 允許清單只列三個已核准套件，其他新套件仍會被檢查。
+- [Vite 生態系例外] → 記錄於 proposal；CI 允許清單只列五個已核准套件，其他新套件仍會被檢查。
 - [Repo 沒有 commit] → 執行 merge 步驟前，先在 `master` 建立 baseline commit。
 
 ## Migration Plan

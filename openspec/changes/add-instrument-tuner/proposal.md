@@ -29,6 +29,6 @@
 ## Impact
 - 新增程式碼：`src/` 下整個應用程式、Vite／TypeScript／Vitest 設定、`public/` PWA 資產、`.github/workflows/`。
 - 相依套件：react、react-dom、vite、vite-plugin-pwa、vitest；i18n 做法於 design 決定。
-- **供應鏈例外（使用者已核准）：** Vite 生態系（vite、vite-plugin-pwa、vitest）雖無法確認維護者來源，仍予接受。其他任何相依套件仍須通過中國來源檢查，且每次相依變更都要回報「SBOM China-origin check: PASS / FAIL」。
+- **供應鏈例外（使用者已核准）：** Vite 生態系（vite、vite-plugin-pwa、vitest，以及後來追加核准的 `@vitejs/plugin-react`、`@vitest/coverage-v8`）雖無法確認維護者來源，仍予接受。其他任何相依套件仍須通過中國來源檢查，且每次相依變更都要回報「SBOM China-origin check: PASS / FAIL」。
 - 執行環境限制：需要 HTTPS 與使用者手勢才能啟動麥克風（iOS Safari）。iOS standalone PWA 的實機測試是已知的交付風險。
 - Repo 備註：repo 目前沒有 commit；branch 能 rebase 或 merge 之前，需先在 `master` 建立 baseline commit。
