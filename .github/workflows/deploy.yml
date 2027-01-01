@@ -1,0 +1,93 @@
+name: CI and deploy
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Lint, typecheck, test, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit tests with coverage
+        run: pnpm test:coverage
+
+      - name: SBOM China-origin check
+        run: pnpm run sbom:verify
+
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: End-to-end tests
+        run: pnpm test:e2e
+
+      - name: PWA tests on the built preview
+        run: pnpm test:pwa
+
+      - name: Build for GitHub Pages
+        # BASE_PATH 決定 base、manifest scope 與 start_url；Pages 會把網站
+        # 放在 /<repo>/ 之下。
+        run: BASE_PATH="/${{ github.event.repository.name }}/" pnpm build
+
+      - name: Verify sub-path build
+        run: BASE_PATH="/${{ github.event.repository.name }}/" node scripts/verify-base-path.mjs
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            test-reports/
+            coverage/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Upload Pages artifact
+        if: github.ref_name == github.event.repository.default_branch && github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: verify
+    if: github.ref_name == github.event.repository.default_branch && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

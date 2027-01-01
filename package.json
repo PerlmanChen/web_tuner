@@ -44,6 +44,8 @@
     "test:pwa": "playwright test --config playwright.pwa.config.ts",
     "sbom": "pnpm sbom --sbom-format cyclonedx --sbom-type application --out sbom.cdx.json",
     "sbom:check": "node scripts/sbom/cli.ts",
-    "sbom:verify": "pnpm run sbom && pnpm run sbom:check sbom.cdx.json"
+    "sbom:verify": "pnpm run sbom && pnpm run sbom:check sbom.cdx.json",
+    "verify:base": "node scripts/verify-base-path.mjs",
+    "test:pwa:subpath": "BASE_PATH=/tuner/ playwright test --config playwright.pwa.config.ts"
   }
 }
