@@ -127,6 +127,7 @@
         background: var(--surface-2); border: 1px solid var(--surface-2); cursor: pointer;
       }
       .notice { margin: 0; font-size: 0.85rem; color: var(--flat); }
+      .placeholder { margin: 2rem 0; color: var(--muted); text-align: center; border: 1px dashed var(--surface-2); border-radius: var(--radius); padding: 2rem 1rem; }
 
       /* 原型控制（不屬於設計） */
       .proto {
@@ -196,6 +197,16 @@
             <span class="menu-icon" aria-hidden="true">🎻</span>
             <span class="menu-text"><span data-i18n="item.tuner">調音</span><small id="item-tuner-sub"></small></span>
           </button>
+          <button type="button" class="menu-item" id="item-scales" aria-haspopup="dialog" aria-controls="scales-screen">
+            <span class="menu-icon" aria-hidden="true">🎼</span>
+            <span class="menu-text"><span data-i18n="item.scales">音階</span><small data-i18n="item.pending">內容待定</small></span>
+            <span class="chev" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="menu-item" id="item-chords" aria-haspopup="dialog" aria-controls="chords-screen">
+            <span class="menu-icon" aria-hidden="true">🎶</span>
+            <span class="menu-text"><span data-i18n="item.chords">和弦</span><small data-i18n="item.pending">內容待定</small></span>
+            <span class="chev" aria-hidden="true">›</span>
+          </button>
           <button type="button" class="menu-item" id="item-settings" aria-haspopup="dialog" aria-controls="settings-screen">
             <span class="menu-icon" aria-hidden="true">⚙</span>
             <span class="menu-text"><span data-i18n="item.settings">設定</span><small data-i18n="item.settings.sub"></small></span>
@@ -203,6 +214,23 @@
           </button>
         </nav>
       </div>
+    </section>
+
+    <!-- 音階、和弦（佔位） -->
+    <section class="screen" id="scales-screen" role="dialog" aria-modal="true" aria-labelledby="scales-title" hidden>
+      <header class="bar">
+        <button type="button" class="back" data-back><span aria-hidden="true">‹</span> <span data-i18n="menu.title">選單</span></button>
+        <h2 id="scales-title" data-i18n="item.scales">音階</h2>
+      </header>
+      <div class="screen-body"><p class="placeholder" data-i18n="placeholder">這個頁面的內容還沒決定。</p></div>
+    </section>
+
+    <section class="screen" id="chords-screen" role="dialog" aria-modal="true" aria-labelledby="chords-title" hidden>
+      <header class="bar">
+        <button type="button" class="back" data-back><span aria-hidden="true">‹</span> <span data-i18n="menu.title">選單</span></button>
+        <h2 id="chords-title" data-i18n="item.chords">和弦</h2>
+      </header>
+      <div class="screen-body"><p class="placeholder" data-i18n="placeholder">這個頁面的內容還沒決定。</p></div>
     </section>
 
     <!-- 設定（全頁） -->
@@ -270,7 +298,7 @@
       const I18N = {
         'zh-Hant': {
           'app.title': '調音器', 'menu.open': '開啟選單', 'menu.close': '關閉選單', 'menu.title': '選單',
-          'item.tuner': '調音', 'item.settings': '設定', 'item.settings.sub': '樂器・參考音高・語言',
+          'item.tuner': '調音', 'item.scales': '音階', 'item.chords': '和弦', 'item.pending': '內容待定', placeholder: '這個頁面的內容還沒決定。', 'item.settings': '設定', 'item.settings.sub': '樂器・參考音高・語言',
           'section.instrument': '樂器', 'section.ref': '參考音高', 'section.lang': '語言',
           'ref.label': 'A4（Hz）', 'ref.reset': '重設', 'ref.clamped': '參考音高須介於 415 到 466 Hz，已設為 {v} Hz。',
           violin: '小提琴', viola: '中提琴', cello: '大提琴', guitar: '吉他', ukulele: '烏克麗麗',
@@ -279,7 +307,7 @@
         },
         en: {
           'app.title': 'Tuner', 'menu.open': 'Open menu', 'menu.close': 'Close menu', 'menu.title': 'Menu',
-          'item.tuner': 'Tuner', 'item.settings': 'Settings', 'item.settings.sub': 'Instrument · reference pitch · language',
+          'item.tuner': 'Tuner', 'item.scales': 'Scales', 'item.chords': 'Chords', 'item.pending': 'To be decided', placeholder: 'Content for this page is not decided yet.', 'item.settings': 'Settings', 'item.settings.sub': 'Instrument · reference pitch · language',
           'section.instrument': 'Instrument', 'section.ref': 'Reference pitch', 'section.lang': 'Language',
           'ref.label': 'A4 (Hz)', 'ref.reset': 'Reset', 'ref.clamped': 'The reference pitch must be 415–466 Hz. It was set to {v} Hz.',
           violin: 'Violin', viola: 'Viola', cello: 'Cello', guitar: 'Guitar', ukulele: 'Ukulele',
@@ -321,7 +349,7 @@
         first?.opener?.focus()
       }
       function sync() {
-        for (const id of ['menu-screen', 'settings-screen']) $(id).hidden = !stack.some((s) => s.id === id)
+        for (const id of ['menu-screen', 'scales-screen', 'chords-screen', 'settings-screen']) $(id).hidden = !stack.some((s) => s.id === id)
         $('app').inert = stack.length > 0
         // 設定的返回鍵：從選單進來顯示「選單」，從主畫面直接進來顯示「調音」
         const fromMenu = stack.some((s) => s.id === 'menu-screen')
@@ -332,6 +360,9 @@
       $('menu-close').onclick = back
       $('item-tuner').onclick = closeAll
       $('item-settings').onclick = () => open('settings-screen', $('item-settings'))
+      $('item-scales').onclick = () => open('scales-screen', $('item-scales'))
+      $('item-chords').onclick = () => open('chords-screen', $('item-chords'))
+      document.querySelectorAll('[data-back]').forEach((b) => (b.onclick = back))
       $('summary').onclick = () => open('settings-screen', $('summary'))
       $('settings-back').onclick = back
       document.addEventListener('keydown', (e) => {
