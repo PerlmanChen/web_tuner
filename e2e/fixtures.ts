@@ -4,6 +4,8 @@ type FakeMicOptions = { hz?: number; amp?: number; deny?: string | null }
 
 declare global {
   interface Window {
+    /** 由 wakeLock.spec.ts 注入，記錄 wake lock 的取得與釋放。 */
+    __wakeLock?: string[]
     __fakeMic: {
       hz: number
       amp: number

@@ -32,7 +32,7 @@
 - [x] 6.5 參考音面板與參考音高設定
 - [x] 6.6 語言切換
 - [x] 6.7 響應式版面（手機、平板、桌機；直向與橫向）、觸控目標、鍵盤操作支援
-- [ ] 6.8 聆聽期間的 wake lock，不支援時有 fallback
+- [x] 6.8 聆聽期間的 wake lock，不支援時有 fallback
 
 ## 7. PWA
 - [ ] 7.1 設定 `vite-plugin-pwa`（prompt 更新）、manifest、圖示（192、512、maskable）

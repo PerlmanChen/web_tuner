@@ -16,6 +16,7 @@ import { TuningPicker } from './TuningPicker'
 import type { SettingsApi } from './useSettings'
 import { type ToneDeps, useTone } from './useTone'
 import { type TunerDeps, useTuner } from './useTuner'
+import { useWakeLock } from './useWakeLock'
 
 const ERROR_KEYS: Record<MicErrorKind, MessageKey> = {
   permissionDenied: 'error.permissionDenied',
@@ -51,6 +52,7 @@ export function TunerScreen({ settingsApi, tunerDeps, toneDeps }: Props) {
   const tuner = useTuner(config, tunerDeps)
   const tone = useTone({ onStart: tuner.pauseDetection, onEnd: tuner.resumeDetection }, toneDeps)
   const listening = tuner.status === 'listening'
+  useWakeLock(listening)
   const starting = tuner.status === 'starting'
 
   const selectInstrument = useCallback(
