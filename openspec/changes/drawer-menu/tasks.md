@@ -25,7 +25,7 @@
 
 ## 5. 驗證
 
-- [ ] 5.1 `mapping.ts` 不再有 `pending`；執行 `pnpm test:all`，撰寫 `test-reports/YYYY-MM-DD_HHMM_drawer-menu.md`（中文案例名稱、截圖嵌在案例同一列），逐一對照各 Scenario 的通過狀態，並列出實測回歸結果
+- [x] 5.1 `mapping.ts` 不再有 `pending`；執行 `pnpm test:all`，撰寫 `test-reports/YYYY-MM-DD_HHMM_drawer-menu.md`（中文案例名稱、截圖嵌在案例同一列），逐一對照各 Scenario 的通過狀態，並列出實測回歸結果
 - [ ] 5.2 執行 `openspec validate drawer-menu --strict` 與完整 lint / typecheck / test；產生 SBOM 並跑 `pnpm run sbom:verify`，回報新增相依（含 transitive）的 SBOM China-origin check；比對 `openspec show drawer-menu --json --deltas-only` 與 Scenario 讀取器的 requirement 清單；確認 coverage（整體至少 80%、diff 至少 85%）
 
 ## 6. 實機測試
