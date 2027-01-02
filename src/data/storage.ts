@@ -13,6 +13,8 @@ export type Settings = {
   refA4: number
   /** null means "not chosen yet": detect from the browser. */
   lang: Lang | null
+  /** 桌機 side menu 是否收合成只剩圖示。 */
+  navCollapsed: boolean
 }
 
 /**
@@ -27,12 +29,14 @@ type StoredData = {
   selection: { instrumentId: string; tuningId: string }
   refA4: number
   lang: Lang | null
+  /** 舊版資料沒有這個欄位，讀取時視為 false。 */
+  navCollapsed: boolean
 }
 
 export type LoadStatus = 'empty' | 'ok' | 'corrupt' | 'unavailable'
 
 export function defaultSettings(): Settings {
-  return { instrumentId: DEFAULT_INSTRUMENT_ID, refA4: DEFAULT_REF_A4, lang: null }
+  return { instrumentId: DEFAULT_INSTRUMENT_ID, refA4: DEFAULT_REF_A4, lang: null, navCollapsed: false }
 }
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null
@@ -50,12 +54,18 @@ export function parseStored(raw: string): Settings | null {
     return null
   }
   if (!isObject(data) || data.version !== SCHEMA_VERSION) return null
-  const { selection, refA4, lang } = data
+  const { selection, refA4, lang, navCollapsed } = data
   if (!isValidRefA4(refA4)) return null
   if (lang !== null && lang !== 'en' && lang !== 'zh-Hant') return null
   if (!isObject(selection) || typeof selection.instrumentId !== 'string') return null
 
-  return { instrumentId: resolveInstrumentId(selection.instrumentId), refA4, lang }
+  return {
+    instrumentId: resolveInstrumentId(selection.instrumentId),
+    refA4,
+    lang,
+    // 不是 boolean（包括舊版資料沒有這個欄位）時視為展開，不把整份資料當成損毀
+    navCollapsed: navCollapsed === true,
+  }
 }
 
 /** Falls back to the default instrument when the stored one is unknown. */
@@ -113,13 +123,14 @@ export function createSettingsStore(storage: Storage | null = getLocalStorage())
     save(settings) {
       memory = settings
       if (!backing) return
-      const { instrumentId, refA4, lang } = settings
+      const { instrumentId, refA4, lang, navCollapsed } = settings
       const data: StoredData = {
         version: SCHEMA_VERSION,
         customTunings: [],
         selection: { instrumentId, tuningId: tuningId(instrumentId) },
         refA4,
         lang,
+        navCollapsed,
       }
       try {
         backing.setItem(STORAGE_KEY, JSON.stringify(data))

@@ -52,7 +52,7 @@ const stored = (overrides: Record<string, unknown> = {}) =>
 
 describe('defaultSettings', () => {
   it('預設為 Violin、A4 = 440 Hz 且未選語言', () => {
-    expect(defaultSettings()).toEqual({ instrumentId: 'violin', refA4: 440, lang: null })
+    expect(defaultSettings()).toEqual({ instrumentId: 'violin', refA4: 440, lang: null, navCollapsed: false })
   })
 })
 
@@ -68,7 +68,7 @@ describe('createSettingsStore', () => {
 
   it('寫入時維持舊版可讀的格式：空的 customTunings 與標準調弦 selection', () => {
     const storage = memoryStorage()
-    const settings: Settings = { instrumentId: 'cello', refA4: 432, lang: 'zh-Hant' }
+    const settings: Settings = { instrumentId: 'cello', refA4: 432, lang: 'zh-Hant', navCollapsed: true }
     createSettingsStore(storage).save(settings)
     expect(createSettingsStore(storage).load()).toEqual(settings)
     const raw = JSON.parse(storage.getItem(STORAGE_KEY)!)
@@ -78,7 +78,21 @@ describe('createSettingsStore', () => {
       selection: { instrumentId: 'cello', tuningId: 'cello.standard' },
       refA4: 432,
       lang: 'zh-Hant',
+      navCollapsed: true,
     })
+  })
+
+  it('記住 side menu 收合狀態；舊版資料沒有此欄位或格式錯誤時視為展開', () => {
+    const storage = memoryStorage()
+    createSettingsStore(storage).save({ ...defaultSettings(), navCollapsed: true })
+    expect(createSettingsStore(storage).load().navCollapsed).toBe(true)
+
+    const legacy = createSettingsStore(memoryStorage({ [STORAGE_KEY]: stored() }))
+    expect(legacy.load().navCollapsed).toBe(false)
+    expect(legacy.status).toBe('ok')
+
+    const invalid = createSettingsStore(memoryStorage({ [STORAGE_KEY]: stored({ navCollapsed: 'yes', refA4: 441 }) }))
+    expect(invalid.load()).toMatchObject({ navCollapsed: false, refA4: 441 })
   })
 
   it('舊版資料的自訂調弦被忽略，選取中的自訂調弦退回標準調弦', () => {
@@ -91,7 +105,7 @@ describe('createSettingsStore', () => {
       }),
     })
     const store = createSettingsStore(storage)
-    expect(store.load()).toEqual({ instrumentId: 'guitar', refA4: 432, lang: 'zh-Hant' })
+    expect(store.load()).toEqual({ instrumentId: 'guitar', refA4: 432, lang: 'zh-Hant', navCollapsed: false })
     expect(store.status).toBe('ok')
   })
 
@@ -100,7 +114,7 @@ describe('createSettingsStore', () => {
       [STORAGE_KEY]: stored({ selection: { instrumentId: 'guitar', tuningId: 'guitar.dropD' }, refA4: 432 }),
     })
     const store = createSettingsStore(storage)
-    expect(store.load()).toEqual({ instrumentId: 'guitar', refA4: 432, lang: null })
+    expect(store.load()).toEqual({ instrumentId: 'guitar', refA4: 432, lang: null, navCollapsed: false })
     expect(store.status).toBe('ok')
 
     // 再次儲存後，舊的調弦選擇被標準調弦取代

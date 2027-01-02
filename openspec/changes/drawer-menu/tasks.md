@@ -20,7 +20,7 @@
 
 - [x] 4.1 頁面拆分與小螢幕全頁選單：新增 `AppShell`（route、menuOpen、`useMediaQuery('(min-width: 900px)')`）、`NavItems`（lucide 圖示、無 ›、`aria-current` 加外框）、`MenuDialog`（Radix `Dialog` 全螢幕、關閉按鈕、`onOpenAutoFocus` 聚焦目前功能、`onCloseAutoFocus` 於換頁時改聚焦標題）、`TunerPage`、`SettingsPage`（樂器原生 `<select>`、參考音高、語言）、`ComingSoonPage`，刪除 `TunerScreen`；Esc、Tab 循環、焦點還給 ☰、離開調音頁面停止聆聽；語系 key 兩份都加；單元測試與 Playwright（360 × 640）案例含截圖
 - [x] 4.2 桌機 side menu：≥ 900 px 以 shadcn `Sidebar` 顯示 260 px side menu，不顯示 ☰、不設 `role="dialog"`，跨越斷點時關閉全頁選單；`isActive` 加左側 3 px 指示條；Playwright（1280 × 800、1024 × 768、斷點變化）案例含截圖
-- [ ] 4.3 Side menu 收合：`collapsible="icon"`、72 px、受控 `open` 與收合按鈕的 `aria-expanded`、文字 `sr-only`、收合時啟用 `Tooltip`，`navCollapsed` 存入 `tuner:v1`；storage 單元測試與 Playwright（收合、展開、hover 出現 `role="tooltip"`、重新載入）案例含截圖
+- [x] 4.3 Side menu 收合：`collapsible="icon"`、72 px、受控 `open` 與收合按鈕的 `aria-expanded`、文字 `sr-only`、收合時啟用 `Tooltip`，`navCollapsed` 存入 `tuner:v1`；storage 單元測試與 Playwright（收合、展開、hover 出現 `role="tooltip"`、重新載入）案例含截圖
 - [ ] 4.4 響應式與無障礙：「手機直向第一屏」（360 × 640）、「平板橫向」含 side menu、「鍵盤」涵蓋 side menu 與設定頁面控制項的 Playwright 案例含截圖；更新既有 `responsive*.spec.ts`、`shell.spec.ts`、`instrumentMode.spec.ts`、`language.spec.ts`、`wakeLock.spec.ts` 的頁面操作
 
 ## 5. 驗證

@@ -1,4 +1,4 @@
-import { render, renderHook, screen, waitFor, within } from '@testing-library/react'
+import { cleanup, render, renderHook, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { App } from '../App'
 import { createSettingsStore } from '../data/storage'
@@ -7,10 +7,10 @@ import { fakeTunerDeps } from '../test/audioDoubles'
 import { setViewportWidth } from '../test/viewport'
 import { useMediaQuery, WIDE_QUERY } from './useMediaQuery'
 
-function renderApp(fake = fakeTunerDeps()) {
+function renderApp(fake = fakeTunerDeps(), store = createSettingsStore(null)) {
   const user = userEvent.setup()
-  const { container } = render(<App store={createSettingsStore(null)} languages={['en']} tunerDeps={fake.deps} />)
-  return { user, fake, container }
+  const { container } = render(<App store={store} languages={['en']} tunerDeps={fake.deps} />)
+  return { user, fake, container, store }
 }
 
 const sideNav = () => within(screen.getByTestId('sidebar')).getByRole('navigation', { name: 'Menu' })
@@ -75,6 +75,60 @@ describe('桌機 side menu', () => {
     expect(screen.getByRole('button', { name: 'Stop' })).toBeInTheDocument()
     expect(fake.loop.stop).not.toHaveBeenCalled()
     expect(fake.deps.openMic).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('side menu 收合', () => {
+  afterEach(() => localStorage.clear())
+
+  it('按收合按鈕後只剩圖示，項目仍保有 accessible name', async () => {
+    setViewportWidth(1280)
+    const { user } = renderApp()
+    const sidebar = screen.getByTestId('sidebar')
+    const toggle = screen.getByRole('button', { name: 'Collapse menu' })
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(sidebar).toHaveAttribute('data-state', 'expanded')
+
+    await user.click(toggle)
+    expect(sidebar).toHaveAttribute('data-state', 'collapsed')
+    expect(sidebar).toHaveAttribute('data-collapsible', 'icon')
+    const expand = screen.getByRole('button', { name: 'Expand menu' })
+    expect(expand).toHaveAttribute('aria-expanded', 'false')
+    const settings = within(sideNav()).getByRole('button', { name: 'Settings' })
+    expect(settings.querySelector('span')!.className).toContain('group-data-[collapsible=icon]:sr-only')
+  })
+
+  it('收合時滑鼠停在圖示上顯示項目名稱，展開時不顯示', async () => {
+    setViewportWidth(1280)
+    const { user } = renderApp()
+    await user.hover(within(sideNav()).getByRole('button', { name: 'Settings' }))
+    expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
+    await user.unhover(within(sideNav()).getByRole('button', { name: 'Settings' }))
+
+    await user.click(screen.getByRole('button', { name: 'Collapse menu' }))
+    await user.hover(within(sideNav()).getByRole('button', { name: 'Settings' }))
+    expect(await screen.findByRole('tooltip')).toHaveTextContent('Settings')
+  })
+
+  it('展開後恢復顯示文字', async () => {
+    setViewportWidth(1280)
+    const { user } = renderApp()
+    await user.click(screen.getByRole('button', { name: 'Collapse menu' }))
+    await user.click(screen.getByRole('button', { name: 'Expand menu' }))
+    expect(screen.getByTestId('sidebar')).toHaveAttribute('data-state', 'expanded')
+    expect(screen.getByRole('button', { name: 'Collapse menu' })).toHaveAttribute('aria-expanded', 'true')
+  })
+
+  it('收合狀態存入設定，重新載入後維持', async () => {
+    setViewportWidth(1280)
+    const { user } = renderApp(fakeTunerDeps(), createSettingsStore())
+    await user.click(screen.getByRole('button', { name: 'Collapse menu' }))
+    expect(createSettingsStore().load().navCollapsed).toBe(true)
+    cleanup()
+
+    renderApp(fakeTunerDeps(), createSettingsStore())
+    expect(screen.getByTestId('sidebar')).toHaveAttribute('data-state', 'collapsed')
+    expect(screen.getByRole('button', { name: 'Expand menu' })).toBeInTheDocument()
   })
 })
 

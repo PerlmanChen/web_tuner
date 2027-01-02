@@ -79,7 +79,11 @@ export const SCENARIO_COVERAGE: Record<string, Coverage> = {
     tests: ['第一次開啟時預設為 Violin', '預設為 Violin、A4 = 440 Hz 且未選語言', '未知樂器退回預設樂器'],
   },
   'instrument-tunings | 持久化 | 重新載入': {
-    tests: ['重新載入後還原選取的樂器', '切換樂器會更新弦清單並在重新載入後保留'],
+    tests: [
+      '重新載入後還原選取的樂器',
+      '切換樂器會更新弦清單並在重新載入後保留',
+      '記住 side menu 收合狀態；舊版資料沒有此欄位或格式錯誤時視為展開',
+    ],
   },
   'instrument-tunings | 持久化 | 儲存資料損毀': {
     tests: ['%s 時退回預設值且載入時不覆寫', '沒有變更就不儲存，保留損毀的資料', '設定損毀或 storage 無法使用時顯示提醒'],
@@ -224,10 +228,31 @@ export const SCENARIO_COVERAGE: Record<string, Coverage> = {
       '跨越斷點時聆聽不中斷',
     ],
   },
-  'navigation | Side menu 收合 | 收合': { pending: '4.3' },
-  'navigation | Side menu 收合 | 收合時的提示': { pending: '4.3' },
-  'navigation | Side menu 收合 | 展開': { pending: '4.3' },
-  'navigation | Side menu 收合 | 記住收合狀態': { pending: '4.3' },
+  'navigation | Side menu 收合 | 收合': {
+    tests: [
+      '按收合按鈕後只剩圖示，項目仍保有 accessible name',
+      '收合後寬 72 px 只剩圖示，項目仍保有名稱',
+    ],
+  },
+  'navigation | Side menu 收合 | 收合時的提示': {
+    tests: [
+      '收合時滑鼠停在圖示上顯示項目名稱，展開時不顯示',
+      '收合時滑鼠停在圖示上顯示項目名稱',
+    ],
+  },
+  'navigation | Side menu 收合 | 展開': {
+    tests: [
+      '展開後恢復顯示文字',
+      '展開後恢復 260 px 並顯示文字',
+    ],
+  },
+  'navigation | Side menu 收合 | 記住收合狀態': {
+    tests: [
+      '收合狀態存入設定，重新載入後維持',
+      '收合後重新載入仍為收合狀態',
+      '記住 side menu 收合狀態；舊版資料沒有此欄位或格式錯誤時視為展開',
+    ],
+  },
   'navigation | 「即將推出」頁面 | 節拍器': {
     tests: [
       '%s 只有標題與「即將推出」說明',

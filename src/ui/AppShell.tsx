@@ -81,7 +81,10 @@ export function AppShell({ settingsApi, tunerDeps, updateApi }: Props) {
   return (
     <NavigationContext.Provider value={navigation}>
       {/* 頁面的位置固定在同一棵樹裡，跨越斷點（例如平板旋轉）時頁面不會重新掛載、聆聽不中斷 */}
-      <SidebarProvider>
+      <SidebarProvider
+        open={!settings.navCollapsed}
+        onOpenChange={(open) => update((current) => ({ ...current, navCollapsed: !open }))}
+      >
         {wide && <AppSidebar current={route} onSelect={navigate} />}
         <SidebarInset>{content}</SidebarInset>
       </SidebarProvider>
