@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { cn } from '@/lib/utils'
 import type { MessageKey } from '../data/i18n/catalogs'
 import { useI18n } from '../data/i18n/context'
 import { IN_TUNE_ENTER_CENTS } from '../dsp/inTune'
@@ -37,6 +38,8 @@ const CUE_KEYS: Record<Exclude<Cue, null>, MessageKey> = {
   tuneDown: 'cue.tuneDown',
 }
 const CUE_ARROWS: Record<Exclude<Cue, null>, string> = { tuneUp: '↑', tuneDown: '↓' }
+const CUE_CLASS: Record<Exclude<Cue, null>, string> = { tuneUp: 'text-flat', tuneDown: 'text-sharp' }
+const NOTE_CLASS: Record<Tone, string> = { idle: '', off: 'text-off-tune', 'in-tune': 'text-in-tune' }
 
 function useThrottled<T>(value: T, intervalMs: number): T {
   const [shown, setShown] = useState(value)
@@ -71,17 +74,23 @@ export function Readout({ reading }: { reading: Reading | null }) {
   const live = useThrottled(liveText, LIVE_INTERVAL_MS)
 
   return (
-    <div className={`readout readout--${tone}`} data-testid="readout" data-tone={tone}>
+    <div className="text-center" data-testid="readout" data-tone={tone}>
       <Gauge cents={reading?.cents ?? null} tone={tone} />
-      <div className="readout-note" data-testid="note">
+      <div
+        className={cn(
+          'text-[clamp(3rem,14vw,6rem)] leading-none font-bold tabular-nums wide:text-[clamp(2.5rem,7vw,4rem)] short:text-[2.25rem]',
+          NOTE_CLASS[tone],
+        )}
+        data-testid="note"
+      >
         {reading ? reading.noteName : '–'}
       </div>
-      <div className="readout-details">
+      <div className="flex flex-wrap justify-center gap-4 text-muted-foreground tabular-nums">
         <span data-testid="hz">{reading ? t('readout.hz', { hz: reading.hz.toFixed(1) }) : '\u00a0'}</span>
         <span data-testid="cents">{cents !== null ? t('readout.cents', { cents }) : '\u00a0'}</span>
         {reading?.targetName && <span data-testid="target">{t('readout.target', { note: reading.targetName })}</span>}
       </div>
-      <div className={`cue${cue ? ` cue--${cue}` : ''}`} data-testid="cue">
+      <div className={cn('min-h-[1.6em] text-xl font-semibold', cue && CUE_CLASS[cue])} data-testid="cue">
         {cue ? (
           <>
             <span aria-hidden="true">{CUE_ARROWS[cue]} </span>
@@ -91,7 +100,7 @@ export function Readout({ reading }: { reading: Reading | null }) {
           '\u00a0'
         )}
       </div>
-      <p className="visually-hidden" aria-live="polite" aria-atomic="true" data-testid="live">
+      <p className="sr-only" aria-live="polite" aria-atomic="true" data-testid="live">
         {live}
       </p>
     </div>

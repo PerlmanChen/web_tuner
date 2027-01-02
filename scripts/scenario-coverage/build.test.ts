@@ -2,7 +2,9 @@ import { buildReport, FIELD_SUITES, fieldRows, parsePlaywright, parseVitest, sta
 import { SCENARIO_COVERAGE } from './mapping.ts'
 import { readScenarios } from './scenarios.ts'
 
-const scenarios = readScenarios()
+const allScenarios = readScenarios()
+// 待實作的 Scenario 另外測；其餘用來驗證「全部通過」的情況
+const scenarios = allScenarios.filter((s) => !SCENARIO_COVERAGE[s.key]?.pending)
 const generatedAt = new Date(2027, 0, 1, 9, 5)
 
 /** 依對照表產生「全部通過」的測試結果，再加上每個實測測試檔一筆。 */
@@ -107,6 +109,20 @@ describe('buildReport', () => {
     const report = build(allPassing().filter((r) => r.title !== '寬頻雜訊回傳 null'))
     expect(report.notRun).toBe(1)
     expect(report.exitCode).toBe(1)
+  })
+
+  it('有待實作的 Scenario 時列出負責的 task 並回傳 1', () => {
+    const scenario = { capability: 'demo', requirement: '甲', scenario: '甲一', key: 'demo | 甲 | 甲一', source: 'change' as const }
+    const report = buildReport({
+      changeId: 'demo',
+      scenarios: [scenario],
+      results: allPassing(),
+      generatedAt,
+      mapping: { [scenario.key]: { pending: '4.1' } },
+    })
+    expect(report).toMatchObject({ pending: 1, passed: 0, exitCode: 1 })
+    expect(report.markdown).toContain('待實作：task 4.1')
+    expect(report.markdown).toContain('| 甲 | 甲一 | 待實作：task 4.1 | 0 | PENDING |')
   })
 
   it('缺少實測測試檔時判定實測回歸失敗並回傳 1', () => {

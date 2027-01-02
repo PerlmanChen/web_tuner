@@ -3,9 +3,11 @@
  * - tests：自動化測試標題（unit / e2e / PWA），必須與實際標題一字不差。
  * - scripts：以指令驗證（CI 也會跑）。
  * - manual：只能實機驗證的項目，對應 tasks.md 的 9.2。
+ * - pending：進行中 change 新增或修改、尚未實作的 Scenario，值為負責的 task 編號。
+ *   只允許用在來自 change delta 的 Scenario；報告會列為未驗證。
  * coverage.test.ts 會檢查每個 Scenario 都有對應，且 tests 指到的標題真的存在。
  */
-export type Coverage = { tests?: string[]; scripts?: string[]; manual?: string }
+export type Coverage = { tests?: string[]; scripts?: string[]; manual?: string; pending?: string }
 
 export const SCENARIO_COVERAGE: Record<string, Coverage> = {
   // deployment
@@ -48,7 +50,13 @@ export const SCENARIO_COVERAGE: Record<string, Coverage> = {
     tests: ['繁體中文缺少 key 時退回英文', '兩份語系檔都沒有時退回 key'],
   },
   'i18n | 完整翻譯 | Key 對等': {
-    tests: ['英文與繁體中文的 key 一致', '翻譯所有內建樂器與調弦名稱', '兩種語言的 placeholder 一致', '不翻譯自訂調弦名稱'],
+    tests: ['英文與繁體中文的 key 一致', '翻譯所有內建樂器名稱', '兩種語言的 placeholder 一致'],
+  },
+  'i18n | 完整翻譯 | 選單與頁面翻譯': {
+    tests: [
+      '選單與頁面翻譯',
+      '切換成繁體中文會立即改變介面並在重新載入後保留',
+    ],
   },
   'i18n | 文件語言 | 語言變更': {
     tests: ['同步更新 <html lang>', '立即切換、更新 <html lang> 並在重新載入後保留'],
@@ -56,48 +64,38 @@ export const SCENARIO_COVERAGE: Record<string, Coverage> = {
 
   // instrument-tunings
   'instrument-tunings | 內建樂器與調弦 | 樂器清單': {
-    tests: ['列出 Violin、Viola、Cello、Guitar 與 Ukulele', '列出五種樂器'],
+    tests: [
+      '列出 Violin、Viola、Cello、Guitar 與 Ukulele',
+      '列出五種樂器',
+    ],
   },
   'instrument-tunings | 內建樂器與調弦 | 吉他調弦': {
-    tests: ['提供五種吉他調弦', '選擇 Guitar 時提供五種調弦'],
+    tests: ['吉他只有標準調弦', '選擇 Guitar 時只有標準調弦，沒有調弦選單', '切換樂器會更新弦清單，且沒有調弦選單'],
   },
   'instrument-tunings | 內建樂器與調弦 | 烏克麗麗 re-entrant 順序': {
     tests: ['維持烏克麗麗 re-entrant 順序 G4 C4 E4 A4', '烏克麗麗以 G4 C4 E4 A4 的順序顯示'],
   },
-  'instrument-tunings | 自訂調弦 | 建立自訂調弦': {
-    tests: [
-      '建立第 6 弦為 C2 的吉他調弦，列出並選取',
-      '把第 1 條弦改成 C2 存檔後，調弦清單出現該調弦且被選取',
-      '從內建調弦複製並把第 1 條弦改成 C2',
-    ],
-  },
-  'instrument-tunings | 自訂調弦 | 允許非遞增順序': {
-    tests: ['接受非遞增順序並維持輸入順序'],
-  },
-  'instrument-tunings | 自訂調弦 | 無效音高': {
-    tests: [
-      '拒絕超出 16-4200 Hz 的音高並指出是哪條弦',
-      '音高超出 16-4200 Hz 時拒絕並顯示驗證訊息',
-      '音高超出範圍時拒絕並顯示訊息',
-      '接受 16 Hz 到 4200 Hz，超出則拒絕',
-    ],
-  },
-  'instrument-tunings | 自訂調弦管理 | 刪除自訂調弦': {
-    tests: ['刪除選取中的自訂調弦並改選 Standard', '刪除選取中的自訂調弦後改選 Standard', '刪除確認可取消'],
-  },
-  'instrument-tunings | 自訂調弦管理 | 內建調弦受保護': {
-    tests: [
-      '內建調弦只提供「複製為自訂調弦」，沒有重新命名與刪除',
-      '拒絕刪除內建調弦',
-      '不能更新內建調弦或其他樂器的調弦',
-      '不重新命名內建調弦，也不接受空名稱',
-    ],
+  'instrument-tunings | 內建樂器與調弦 | 預設樂器': {
+    tests: ['第一次開啟時預設為 Violin', '預設為 Violin、A4 = 440 Hz 且未選語言', '未知樂器退回預設樂器'],
   },
   'instrument-tunings | 持久化 | 重新載入': {
-    tests: ['重新載入後還原選取的樂器與調弦', '切換調弦會更新弦清單並在重新載入後保留', '自訂調弦在重新載入後仍可選取'],
+    tests: [
+      '重新載入後還原選取的樂器',
+      '切換樂器會更新弦清單並在重新載入後保留',
+      '記住 side menu 收合狀態；舊版資料沒有此欄位或格式錯誤時視為展開',
+    ],
   },
   'instrument-tunings | 持久化 | 儲存資料損毀': {
     tests: ['%s 時退回預設值且載入時不覆寫', '沒有變更就不儲存，保留損毀的資料', '設定損毀或 storage 無法使用時顯示提醒'],
+  },
+  'instrument-tunings | 持久化 | 舊版資料的替代調弦': {
+    tests: [
+      '舊版資料的替代調弦退回標準調弦，參考音高照常套用',
+      '寫入時維持舊版可讀的格式：空的 customTunings 與標準調弦 selection',
+    ],
+  },
+  'instrument-tunings | 持久化 | 舊版資料的自訂調弦': {
+    tests: ['舊版資料的自訂調弦被忽略，選取中的自訂調弦退回標準調弦', '舊版資料的自訂調弦不會出現，並改選該樂器的標準調弦', '舊版資料的自訂調弦格式錯誤也不影響其他設定'],
   },
   'instrument-tunings | 持久化 | Storage 無法使用': {
     tests: ['localStorage 丟例外時改用記憶體', '沒有可用 storage 時改用記憶體', '寫入失敗時改用記憶體'],
@@ -148,22 +146,190 @@ export const SCENARIO_COVERAGE: Record<string, Coverage> = {
     tests: ['高於 A4 5 cents 時回報 +5 cents', '低於該音時回報負的 cents'],
   },
   'pitch-detection | 頻率轉音名 | 自訂參考音高': {
-    tests: ['套用自訂參考音高', '套用參考音高', '預設 440 Hz，可設為 432 Hz 並同時套用到偵測與參考音'],
+    tests: ['套用自訂參考音高', '套用參考音高', '預設 440 Hz，可設為 432 Hz 並套用到偵測'],
   },
   'pitch-detection | 顯示平滑 | 穩定音帶有小幅波動': {
     tests: ['±3 cents 抖動下顯示偏差變動不超過 2 cents', '±3 cents 交替變化時同樣維持穩定', '以中位數濾掉單一離群值'],
   },
   'pitch-detection | 偵測範圍隨調弦調整 | 自訂低音調弦': {
-    tests: ['低於 C2 的自訂調弦會放寬範圍並加大 frame', '調弦需要更低範圍時加大 analyser frame'],
-  },
-  'pitch-detection | 參考音播放時暫停 | 音調播放中': {
-    tests: ['播放時暫停偵測，淡出後恢復', '播放時暫停偵測，停止後恢復', '播放參考音時暫停偵測，停止後恢復'],
+    tests: ['舊版資料選取 Cello 低音自訂調弦時，偵測範圍依 Cello 標準調弦計算'],
   },
 
+  // navigation（drawer-menu 新增）
+  'navigation | 選單項目 | 項目順序': {
+    tests: [
+      '項目依序為調音、節拍器、音階、和弦、設定',
+      '選單項目依序排列、沒有箭頭，載入時顯示調音頁面',
+    ],
+  },
+  'navigation | 選單項目 | 沒有箭頭': {
+    tests: [
+      '任何項目都不包含 › 或箭頭',
+      '選單項目依序排列、沒有箭頭，載入時顯示調音頁面',
+    ],
+  },
+  'navigation | 選單項目 | 預設頁面': {
+    tests: [
+      '載入時顯示調音頁面，且不移動焦點',
+      '選單項目依序排列、沒有箭頭，載入時顯示調音頁面',
+    ],
+  },
+  'navigation | 小螢幕全頁選單 | 開啟選單': {
+    tests: [
+      '點按 ☰ 開啟 modal 選單，背後的頁面對輔助技術隱藏',
+      '全頁選單覆蓋整個視窗，背後的頁面不可操作',
+    ],
+  },
+  'navigation | 小螢幕全頁選單 | 選擇項目': {
+    tests: [
+      '選擇項目後選單關閉並切換頁面，左上角再次出現 ☰',
+      '選擇項目後選單關閉、切換頁面，每頁左上角都有 ☰',
+    ],
+  },
+  'navigation | 小螢幕全頁選單 | 每頁都有選單按鈕': {
+    tests: [
+      '每個頁面的左上角都有 ☰',
+      '選擇項目後選單關閉、切換頁面，每頁左上角都有 ☰',
+    ],
+  },
+  'navigation | 小螢幕全頁選單 | 關閉而不切換': {
+    tests: [
+      '按關閉按鈕只關閉選單，頁面不變',
+      '關閉按鈕與 Esc 只關閉選單，焦點回到 ☰',
+    ],
+  },
+  'navigation | 目前功能標示 | 開啟時標示目前功能': {
+    tests: [
+      '開啟選單時目前功能帶 aria-current、外框並取得焦點',
+      '開啟選單時目前功能被標示並取得焦點',
+    ],
+  },
+  'navigation | 目前功能標示 | 切換後標示跟著移動': {
+    tests: [
+      '切換後標示跟著移動',
+    ],
+  },
+  'navigation | 桌機 side menu | 桌機版面': {
+    tests: [
+      '≥ 900 px 時固定顯示 260 px 的 side menu，不顯示 ☰ 也不是 dialog',
+      '1280×800：左側顯示 260 px 的 side menu，不顯示 ☰',
+    ],
+  },
+  'navigation | 桌機 side menu | 桌機切換頁面': {
+    tests: [
+      '點選項目只切換右側內容，side menu 保持顯示並標示目前功能',
+    ],
+  },
+  'navigation | 桌機 side menu | 跨越斷點': {
+    tests: [
+      '全頁選單開啟時跨越斷點，選單關閉並改為 side menu，頁面不變',
+      '全頁選單開啟時跨越斷點，改為 side menu 且頁面不變',
+      '跨越斷點時調音頁面不會重新掛載，聆聽不中斷',
+      '跨越斷點時聆聽不中斷',
+    ],
+  },
+  'navigation | Side menu 收合 | 收合': {
+    tests: [
+      '按收合按鈕後只剩圖示，項目仍保有 accessible name',
+      '收合後寬 72 px 只剩圖示，項目仍保有名稱',
+    ],
+  },
+  'navigation | Side menu 收合 | 收合時的提示': {
+    tests: [
+      '收合時滑鼠停在圖示上顯示項目名稱，展開時不顯示',
+      '收合時滑鼠停在圖示上顯示項目名稱',
+    ],
+  },
+  'navigation | Side menu 收合 | 展開': {
+    tests: [
+      '展開後恢復顯示文字',
+      '展開後恢復 260 px 並顯示文字',
+    ],
+  },
+  'navigation | Side menu 收合 | 記住收合狀態': {
+    tests: [
+      '收合狀態存入設定，重新載入後維持',
+      '收合後重新載入仍為收合狀態',
+      '記住 side menu 收合狀態；舊版資料沒有此欄位或格式錯誤時視為展開',
+    ],
+  },
+  'navigation | 「即將推出」頁面 | 節拍器': {
+    tests: [
+      '%s 只有標題與「即將推出」說明',
+      '即將推出頁面只有標題與說明',
+    ],
+  },
+  'navigation | 「即將推出」頁面 | 音階與和弦': {
+    tests: [
+      '%s 只有標題與「即將推出」說明',
+      '即將推出頁面只有標題與說明',
+    ],
+  },
+  'navigation | 設定頁面 | 設定頁面內容': {
+    tests: [
+      '有樂器選單、參考音高控制與語言切換',
+      '點樂器摘要開啟設定頁面，變更樂器後回到調音',
+    ],
+  },
+  'navigation | 設定頁面 | 從樂器摘要開啟設定': {
+    tests: [
+      '點按樂器摘要會切換到設定頁面，選單的設定項目被標示',
+      '點樂器摘要開啟設定頁面，變更樂器後回到調音',
+    ],
+  },
+  'navigation | 設定頁面 | 變更樂器後回到調音': {
+    tests: [
+      '變更樂器後回到調音',
+      '點樂器摘要開啟設定頁面，變更樂器後回到調音',
+    ],
+  },
+  'navigation | 設定頁面 | 調音頁面沒有語言切換': {
+    tests: [
+      '調音頁面沒有語言切換',
+      '點樂器摘要開啟設定頁面，變更樂器後回到調音',
+    ],
+  },
+  'navigation | 選單的鍵盤與焦點 | Esc 關閉': {
+    tests: [
+      'Esc 關閉選單，焦點回到 ☰，頁面不變',
+      '關閉按鈕與 Esc 只關閉選單，焦點回到 ☰',
+    ],
+  },
+  'navigation | 選單的鍵盤與焦點 | 焦點限制在選單內': {
+    tests: [
+      '在最後一個元素按 Tab 會回到選單內第一個元素',
+      'Tab 只在選單內循環',
+    ],
+  },
+  'navigation | 選單的鍵盤與焦點 | 換頁後焦點': {
+    tests: [
+      '從選單選擇項目後焦點落在新頁面的標題',
+      '選擇目前所在的項目後焦點落在頁面標題',
+      '選擇項目後選單關閉、切換頁面，每頁左上角都有 ☰',
+    ],
+  },
+  'navigation | 離開調音頁面時停止聆聽 | 聆聽中切換頁面': {
+    tests: [
+      '聆聽中切換頁面會停止麥克風並釋放 wake lock',
+      '聆聽中切換頁面會停止聆聽，回來後需要再按開始',
+    ],
+  },
+  'navigation | 離開調音頁面時停止聆聽 | 回到調音頁面': {
+    tests: [
+      '回到調音頁面時是未聆聽狀態，需要再按開始',
+      '聆聽中切換頁面會停止聆聽，回來後需要再按開始',
+    ],
+  },
   // pwa
   'pwa | 可安裝 | 符合安裝提示條件': {
     tests: ['manifest 內容符合安裝條件'],
     manual: '以 Chrome 稽核已部署站台的安裝條件（9.2）',
+  },
+  'pitch-detection | 偵測範圍隨調弦調整 | 大提琴 C 弦': {
+    tests: ['大提琴 C 弦：下限為 C2 再低 3 個半音', '在預設 2048 樣本 frame 中偵測 C2（65.41 Hz）'],
+  },
+  'pitch-detection | 偵測範圍隨調弦調整 | 切換樂器後套用新範圍': {
+    tests: ['切換樂器後套用新範圍', '偵測設定隨調弦變動'],
   },
   'pwa | 可安裝 | GitHub Pages 上的正確 scope': {
     tests: ['manifest 內容符合安裝條件'],
@@ -184,22 +350,11 @@ export const SCENARIO_COVERAGE: Record<string, Coverage> = {
   },
 
   // reference-tone
-  'reference-tone | 音叉式音調 | 預設音調': {
-    tests: ['預設播放目前參考音高下的 A4'],
-  },
-  'reference-tone | 音叉式音調 | 選擇任意音': {
-    tests: ['可選擇任意音，與所選樂器無關', '可選任意音，顯示對應頻率', '播放中改變音名會直接改頻率'],
-  },
-  'reference-tone | 音叉式音調 | 停止': {
-    tests: ['開始與停止都使用 gain ramp', '停止前先淡出'],
-  },
-  'reference-tone | 無爆音的開始與停止 | 開始與停止': {
-    tests: ['以指定頻率播放 sine 並淡入', '停止前先淡出', '開始與停止都使用 gain ramp'],
-  },
   'reference-tone | 參考音高設定 | 變更參考音高': {
     tests: [
-      '預設 440 Hz，可設為 432 Hz 並同時套用到偵測與參考音',
-      '參考音高改成 432 Hz 後同時套用到偵測與參考音',
+      '預設 440 Hz，可設為 432 Hz 並套用到偵測',
+      '參考音高改成 432 Hz 後套用到偵測並在重新載入後保留',
+      '參考音高 432 Hz 時 Violin A 弦的目標頻率為 432 Hz',
       '以 1 Hz 為步進、限制在 415-466',
     ],
   },
@@ -209,14 +364,10 @@ export const SCENARIO_COVERAGE: Record<string, Coverage> = {
   'reference-tone | 參考音高設定 | 重設': {
     tests: ['按 Reset 會回到 440 Hz'],
   },
-  'reference-tone | 由使用者手勢播放音調 | iOS Safari': {
-    tests: ['以指定頻率播放 sine 並淡入'],
-    manual: 'iOS Safari 實機點按 Play 確認有聲音（9.2）',
-  },
 
   // tuner-ui
   'tuner-ui | 調音模式 | 半音階': {
-    tests: ['Chromatic 模式回報最近的音與偏差', 'Chromatic 模式不顯示樂器控制項', '預設為 Chromatic 模式，不顯示樂器控制項，改以最近的音為基準'],
+    tests: ['半音階', '沒有模式切換，讀數一律以最近的弦為基準'],
   },
   'tuner-ui | 調音模式 | 樂器模式、自動目標': {
     tests: ['Instrument 模式以目標弦為基準顯示偏差', '自動選弦會標示最接近的弦', '自動模式下標示偵測到的目標弦'],
@@ -258,11 +409,24 @@ export const SCENARIO_COVERAGE: Record<string, Coverage> = {
   'tuner-ui | 響應式版面 | 手機直向': {
     tests: ['360 px 寬不需水平捲動就能操作所有控制項', '觸控目標至少 44 px', '手機橫向仍可操作且無水平捲動'],
   },
+  'tuner-ui | 響應式版面 | 手機直向第一屏': {
+    tests: ['360×640 時讀數、弦清單與開始鍵都在第一屏', '觸控目標至少 44 px'],
+  },
   'tuner-ui | 響應式版面 | 平板橫向': {
-    tests: ['平板橫向 1024x768 可同時看到儀表與弦清單，不需垂直捲動', '平板直向 768x1024 無水平捲動', '桌機寬螢幕版面'],
+    tests: [
+      '平板橫向 1024x768 可同時看到 side menu、儀表與弦清單，不需垂直捲動',
+      '平板橫向 1024×768 也使用 side menu',
+      '平板直向 768x1024 無水平捲動',
+      '桌機寬螢幕版面',
+    ],
   },
   'tuner-ui | 無障礙基本要求 | 鍵盤': {
-    tests: ['以鍵盤可操作 Start/Stop、模式、樂器、調弦與琴弦', '聚焦時有可見的外框', 'live 文字區每個間隔最多更新一次'],
+    tests: [
+      '以鍵盤可操作 side menu、收合按鈕、Start/Stop、樂器摘要、琴弦與設定頁面控制項',
+      '聚焦時有可見的外框',
+      'live 文字區每個間隔最多更新一次',
+      'Tab 只在選單內循環',
+    ],
   },
   'tuner-ui | 聆聽時螢幕保持喚醒 | 支援': {
     tests: ['支援時在啟用期間取得 wake lock，停用時釋放', '支援時於聆聽期間保持喚醒，停止後釋放'],

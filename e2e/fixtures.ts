@@ -71,3 +71,30 @@ export const test = base.extend<{ fakeMic: (options?: FakeMicOptions) => Promise
 })
 
 export { expect } from '@playwright/test'
+
+/** 點 ☰ 開啟全頁選單。 */
+export async function openMenu(page: Page, name = 'Open menu') {
+  await page.getByRole('button', { name }).click()
+  return page.getByRole('dialog')
+}
+
+/** 桌機的固定 side menu。 */
+export const sideMenu = (page: Page) => page.getByTestId('sidebar').getByRole('navigation')
+
+/**
+ * 從選單切換到指定功能，並等焦點移到新頁面的標題。
+ * 小螢幕經由 ☰ 開啟全頁選單；桌機（≥ 900 px）直接點 side menu。
+ */
+export async function goTo(page: Page, item: string, menuName = 'Open menu') {
+  const wide = await page.evaluate(() => matchMedia('(min-width: 900px)').matches)
+  const menu = wide ? sideMenu(page) : await openMenu(page, menuName)
+  await menu.getByRole('button', { name: item, exact: true }).click()
+  await page.locator('#page-title:focus').waitFor()
+}
+
+/** 到設定頁面選擇樂器，再回到調音頁面。 */
+export async function selectInstrument(page: Page, id: string) {
+  await goTo(page, 'Settings')
+  await page.getByRole('combobox', { name: 'Instrument' }).selectOption(id)
+  await goTo(page, 'Tuner')
+}

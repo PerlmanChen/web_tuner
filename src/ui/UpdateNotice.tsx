@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button'
 import { useI18n } from '../data/i18n/context'
 import type { UpdateState } from '../pwa/updates'
 
@@ -7,14 +8,17 @@ export function UpdateNotice({ state }: { state: UpdateState }) {
   if (!state.needRefresh) return null
 
   return (
-    <div className="update-notice" role="status">
-      <p>{t('update.available')}</p>
-      <button type="button" className="update-apply" onClick={state.update}>
+    <div
+      className="flex flex-wrap items-center gap-2 rounded-lg border-l-4 border-in-tune bg-card px-[0.8rem] py-[0.6rem]"
+      role="status"
+    >
+      <p className="m-0 flex-[1_1_12rem]">{t('update.available')}</p>
+      <Button className="bg-in-tune font-semibold text-[#06210f] hover:bg-in-tune/90" onClick={state.update}>
         {t('update.reload')}
-      </button>
-      <button type="button" onClick={state.dismiss}>
+      </Button>
+      <Button variant="secondary" onClick={state.dismiss}>
         {t('update.dismiss')}
-      </button>
+      </Button>
     </div>
   )
 }

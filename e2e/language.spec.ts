@@ -1,4 +1,4 @@
-import { expect, shot, test } from './fixtures'
+import { expect, goTo, shot, test } from './fixtures'
 
 test.describe('語言', () => {
   test('切換成繁體中文會立即改變介面並在重新載入後保留', async ({ page, fakeMic }, testInfo) => {
@@ -6,7 +6,11 @@ test.describe('語言', () => {
     await page.goto('/')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tuner')
 
+    // 語言切換在設定頁面
+    await goTo(page, 'Settings')
     await page.getByRole('combobox', { name: 'Language' }).selectOption('zh-Hant')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('設定')
+    await goTo(page, '調音', '開啟選單')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('調音器')
     await expect(page.getByRole('button', { name: '開始' })).toBeVisible()
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-Hant')

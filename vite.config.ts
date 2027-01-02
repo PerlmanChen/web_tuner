@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url'
+import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vitest/config'
@@ -8,8 +10,10 @@ const base = process.env.BASE_PATH ?? '/'
 
 export default defineConfig({
   base,
+  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   plugins: [
     react(),
+    tailwindcss(),
     VitePWA({
       // 更新要由使用者同意才套用，不打斷正在進行的調音。
       registerType: 'prompt',

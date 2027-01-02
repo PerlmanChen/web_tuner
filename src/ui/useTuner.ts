@@ -28,9 +28,6 @@ export type Tuner = {
   /** Must be called from a user gesture (click/tap). */
   start(): Promise<void>
   stop(): void
-  /** Pause/resume detection, e.g. while the reference tone plays. */
-  pauseDetection(): void
-  resumeDetection(): void
 }
 
 export function useTuner(config: PipelineConfig, deps: TunerDeps = defaultDeps): Tuner {
@@ -42,7 +39,6 @@ export function useTuner(config: PipelineConfig, deps: TunerDeps = defaultDeps):
   const micRef = useRef<MicInput | null>(null)
   const loopRef = useRef<FrameLoop | null>(null)
   const sessionRef = useRef(0)
-  const pausedRef = useRef(false)
 
   pipelineRef.current ??= createPipeline(config)
 
@@ -89,7 +85,6 @@ export function useTuner(config: PipelineConfig, deps: TunerDeps = defaultDeps):
       loopRef.current = deps.startFrameLoop(mic.analyser, (frame, ts) => {
         setReading(pipeline.process(frame, mic.sampleRate, ts))
       })
-      if (pausedRef.current) loopRef.current.suspend()
       setStatus('listening')
     } catch (e) {
       if (session !== sessionRef.current) return
@@ -97,18 +92,6 @@ export function useTuner(config: PipelineConfig, deps: TunerDeps = defaultDeps):
       setStatus('error')
     }
   }, [deps, teardown])
-
-  const pauseDetection = useCallback(() => {
-    pausedRef.current = true
-    loopRef.current?.suspend()
-    pipelineRef.current?.reset()
-    setReading(null)
-  }, [])
-
-  const resumeDetection = useCallback(() => {
-    pausedRef.current = false
-    loopRef.current?.resume()
-  }, [])
 
   useEffect(
     () => () => {
@@ -119,5 +102,5 @@ export function useTuner(config: PipelineConfig, deps: TunerDeps = defaultDeps):
     [],
   )
 
-  return { status, error, reading, start, stop, pauseDetection, resumeDetection }
+  return { status, error, reading, start, stop }
 }

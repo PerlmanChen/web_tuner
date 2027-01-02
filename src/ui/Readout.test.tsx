@@ -87,7 +87,6 @@ describe('Readout', () => {
   it('準確時音名與指針為綠色且指針加粗，畫面上不顯示準確文字', () => {
     renderReadout(reading({ cents: 1, inTune: true }))
     expect(screen.getByTestId('readout')).toHaveAttribute('data-tone', 'in-tune')
-    expect(screen.getByTestId('readout')).toHaveClass('readout--in-tune')
     expect(screen.getByTestId('needle')).toHaveAttribute('data-tone', 'in-tune')
     expect(screen.getByTestId('cue')).not.toHaveTextContent(/In tune|✓/)
   })

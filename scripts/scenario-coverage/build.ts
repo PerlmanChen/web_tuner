@@ -1,4 +1,4 @@
-import { SCENARIO_COVERAGE } from './mapping.ts'
+import { type Coverage, SCENARIO_COVERAGE } from './mapping.ts'
 import type { Scenario } from './scenarios.ts'
 
 /** 測試報告的核心：解析測試結果、對照 Scenario、判定實測回歸，不碰檔案系統，方便測試。 */
@@ -48,14 +48,18 @@ export function titleMatcher(template: string): RegExp {
 
 export type ScenarioRow = {
   scenario: Scenario
-  status: 'PASS' | 'FAIL' | 'NOT RUN'
+  status: 'PASS' | 'FAIL' | 'NOT RUN' | 'PENDING'
   passedCount: number
   failed: string[]
-  coverage: { tests?: string[]; scripts?: string[]; manual?: string }
+  coverage: Coverage
 }
 
-export function scenarioRow(scenario: Scenario, results: readonly TestResult[]): ScenarioRow {
-  const coverage = SCENARIO_COVERAGE[scenario.key] ?? {}
+export function scenarioRow(
+  scenario: Scenario,
+  results: readonly TestResult[],
+  mapping: Readonly<Record<string, Coverage>> = SCENARIO_COVERAGE,
+): ScenarioRow {
+  const coverage = mapping[scenario.key] ?? {}
   const matched = (coverage.tests ?? []).map((template) => {
     const matcher = titleMatcher(template)
     return { template, runs: results.filter((r) => matcher.test(r.title)) }
@@ -65,7 +69,8 @@ export function scenarioRow(scenario: Scenario, results: readonly TestResult[]):
   const passedCount = matched.reduce((n, m) => n + m.runs.filter((r) => r.status === 'passed').length, 0)
 
   let status: ScenarioRow['status'] = 'PASS'
-  if (failed.length > 0) status = 'FAIL'
+  if (coverage.pending) status = 'PENDING'
+  else if (failed.length > 0) status = 'FAIL'
   else if (matched.length > 0 && missing.length === matched.length) status = 'NOT RUN'
   else if (matched.length === 0 && !coverage.scripts?.length) status = 'NOT RUN'
 
@@ -95,9 +100,10 @@ export type Report = {
   passed: number
   failed: number
   notRun: number
+  pending: number
   fieldOk: boolean
   field: FieldRow[]
-  /** 0 代表全部通過；有 Scenario 失敗、未執行，或實測回歸失敗時為 1。 */
+  /** 0 代表全部通過；有 Scenario 失敗、未執行、待實作，或實測回歸失敗時為 1。 */
   exitCode: 0 | 1
 }
 
@@ -106,12 +112,14 @@ export function buildReport(options: {
   scenarios: readonly Scenario[]
   results: readonly TestResult[]
   generatedAt: Date
+  mapping?: Readonly<Record<string, Coverage>>
 }): Report {
-  const { changeId, scenarios, results, generatedAt } = options
-  const rows = scenarios.map((scenario) => scenarioRow(scenario, results))
+  const { changeId, scenarios, results, generatedAt, mapping } = options
+  const rows = scenarios.map((scenario) => scenarioRow(scenario, results, mapping))
   const passed = rows.filter((r) => r.status === 'PASS').length
   const failedRows = rows.filter((r) => r.status === 'FAIL')
   const notRun = rows.filter((r) => r.status === 'NOT RUN')
+  const pending = rows.filter((r) => r.status === 'PENDING')
   const field = fieldRows(results)
   const fieldOk = field.every((f) => f.ok)
   const count = (source: string) => results.filter((r) => r.source === source).length
@@ -121,7 +129,7 @@ export function buildReport(options: {
     '',
     `- 產生時間：${generatedAt.toLocaleString('zh-TW', { timeZoneName: 'short' })}`,
     `- Scenario 總數：${scenarios.length}`,
-    `- 通過：${passed}、失敗：${failedRows.length}、未執行：${notRun.length}`,
+    `- 通過：${passed}、失敗：${failedRows.length}、未執行：${notRun.length}、待實作：${pending.length}`,
     `- 實測回歸：${fieldOk ? 'PASS' : 'FAIL'}（${field.reduce((n, f) => n + f.passed, 0)} 項通過）`,
     `- 測試結果來源：unit ${count('unit')} 項、e2e ${count('e2e')} 項、PWA ${count('pwa')} 項`,
     '',
@@ -137,6 +145,7 @@ export function buildReport(options: {
       row.coverage.tests?.length ? `測試：${row.coverage.tests.map((t) => `\`${t}\``).join('、')}` : '',
       row.coverage.scripts?.length ? `指令：${row.coverage.scripts.map((s) => `\`${s}\``).join('、')}` : '',
       row.coverage.manual ? `人工：${row.coverage.manual}` : '',
+      row.coverage.pending ? `待實作：task ${row.coverage.pending}` : '',
     ]
       .filter(Boolean)
       .join('<br>')
@@ -169,9 +178,10 @@ export function buildReport(options: {
     passed,
     failed: failedRows.length,
     notRun: notRun.length,
+    pending: pending.length,
     fieldOk,
     field,
-    exitCode: failedRows.length === 0 && notRun.length === 0 && fieldOk ? 0 : 1,
+    exitCode: failedRows.length === 0 && notRun.length === 0 && pending.length === 0 && fieldOk ? 0 : 1,
   }
 }
 

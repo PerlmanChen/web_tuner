@@ -1,62 +1,50 @@
 # instrument-tunings Specification
 
 ## Purpose
-定義內建樂器與調弦、自訂調弦，以及它們如何儲存在使用者的裝置上。
+定義內建樂器與它們的標準調弦，以及相關設定如何儲存在使用者的裝置上。
 
 ## Requirements
 
 ### Requirement: 內建樂器與調弦
-系統 SHALL 提供下列內建樂器與調弦，弦依演奏順序列出：
-- 小提琴（Violin）：Standard G3 D4 A4 E5
-- 中提琴（Viola）：Standard C3 G3 D4 A4
-- 大提琴（Cello）：Standard C2 G2 D3 A3
-- 吉他（Guitar）：Standard E2 A2 D3 G3 B3 E4；Drop D D2 A2 D3 G3 B3 E4；DADGAD D2 A2 D3 G3 A3 D4；Open G D2 G2 D3 G3 B3 D4；Half-step down Eb2 Ab2 Db3 Gb3 Bb3 Eb4
-- 烏克麗麗（Ukulele）：Standard G4 C4 E4 A4；Baritone D3 G3 B3 E4
+系統 SHALL 提供下列內建樂器，每種樂器只有標準調弦，弦依演奏順序列出：
+- 小提琴（Violin）：G3 D4 A4 E5
+- 中提琴（Viola）：C3 G3 D4 A4
+- 大提琴（Cello）：C2 G2 D3 A3
+- 吉他（Guitar）：E2 A2 D3 G3 B3 E4
+- 烏克麗麗（Ukulele）：G4 C4 E4 A4
+
+沒有儲存資料時，預設樂器 SHALL 為小提琴。系統 SHALL NOT 提供調弦選單。
 
 #### Scenario: 樂器清單
-- **WHEN** 使用者開啟樂器選單
-- **THEN** 列出 Violin、Viola、Cello、Guitar 與 Ukulele
+- **WHEN** 使用者在設定頁面開啟樂器選單
+- **THEN** 依序列出 Violin、Viola、Cello、Guitar 與 Ukulele
+
+#### Scenario: 預設樂器
+- **WHEN** 使用者第一次開啟應用程式，且沒有儲存資料
+- **THEN** 選取 Violin，弦清單為 G3 D4 A4 E5
 
 #### Scenario: 吉他調弦
 - **WHEN** 使用者選擇 Guitar
-- **THEN** 提供 Standard、Drop D、DADGAD、Open G 與 Half-step down
+- **THEN** 弦清單為 E2 A2 D3 G3 B3 E4，且畫面上沒有調弦選單
 
 #### Scenario: 烏克麗麗 re-entrant 順序
-- **WHEN** 使用者選擇 Ukulele Standard
+- **WHEN** 使用者選擇 Ukulele
 - **THEN** 弦以 G4 C4 E4 A4 的順序顯示，即使 G4 高於 C4
 
-### Requirement: 自訂調弦
-系統 SHALL 讓使用者針對所選樂器，逐弦設定音高（音名與八度）來建立自訂調弦，並 SHALL 維持該樂器的弦數。
-
-#### Scenario: 建立自訂調弦
-- **WHEN** 使用者編輯 Guitar 調弦，把第 6 弦設為 C2 並命名後存檔
-- **THEN** 該調弦出現在 Guitar 的調弦清單中且可被選取
-
-#### Scenario: 允許非遞增順序
-- **WHEN** 使用者以非遞增順序設定各弦
-- **THEN** 系統接受並依輸入順序顯示
-
-#### Scenario: 無效音高
-- **WHEN** 使用者輸入超出支援範圍 16 Hz 至 4200 Hz 的音高
-- **THEN** 系統拒絕該值並顯示驗證訊息
-
-### Requirement: 自訂調弦管理
-系統 SHALL 讓使用者重新命名與刪除自訂調弦，且 SHALL NOT 允許修改或刪除內建調弦。
-
-#### Scenario: 刪除自訂調弦
-- **WHEN** 使用者刪除目前選取中的自訂調弦
-- **THEN** 系統移除該調弦，並改選該樂器的 Standard 調弦
-
-#### Scenario: 內建調弦受保護
-- **WHEN** 使用者檢視內建調弦
-- **THEN** 不提供重新命名與刪除操作，並提供「複製為自訂調弦」操作
-
 ### Requirement: 持久化
-系統 SHALL 將自訂調弦、最後選取的樂器與調弦，以及參考音高，連同 schema 版本一併存入裝置的 local storage。
+系統 SHALL 將最後選取的樂器、參考音高、語言與 side menu 收合狀態，連同 schema 版本一併存入裝置的 local storage。系統 SHALL 能讀取舊版儲存的資料：其中的自訂調弦 SHALL 被忽略，非標準調弦的選擇 SHALL 退回該樂器的標準調弦，參考音高與語言 SHALL 照常套用。
 
 #### Scenario: 重新載入
-- **WHEN** 使用者選擇 Guitar Drop D 後重新載入應用程式
-- **THEN** 再次選取 Guitar Drop D
+- **WHEN** 使用者選擇 Cello 後重新載入應用程式
+- **THEN** 再次選取 Cello
+
+#### Scenario: 舊版資料的替代調弦
+- **WHEN** 儲存資料選取 Guitar Drop D，參考音高為 432 Hz
+- **THEN** 載入後選取 Guitar 標準調弦，參考音高為 432 Hz
+
+#### Scenario: 舊版資料的自訂調弦
+- **WHEN** 儲存資料含有自訂調弦，且目前選取其中一個自訂調弦
+- **THEN** 載入後選取該樂器的標準調弦，且不顯示任何自訂調弦
 
 #### Scenario: 儲存資料損毀
 - **WHEN** 儲存的資料無法解析，或 schema 版本未知

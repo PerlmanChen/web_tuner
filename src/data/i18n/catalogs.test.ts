@@ -21,8 +21,8 @@ describe('語系檔', () => {
     }
   })
 
-  it('翻譯所有內建樂器與調弦名稱', () => {
-    const needed = INSTRUMENTS.flatMap((i) => [i.nameKey, ...i.tunings.map((t) => t.nameKey!)])
+  it('翻譯所有內建樂器名稱', () => {
+    const needed = INSTRUMENTS.map((i) => i.nameKey)
     for (const key of needed) {
       expect(en, key).toHaveProperty([key])
       expect(zhHant, key).toHaveProperty([key])

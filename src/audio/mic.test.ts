@@ -133,27 +133,32 @@ describe('startFrameLoop', () => {
     expect((onFrame.mock.calls[0]![0] as Float32Array).length).toBe(4096)
   })
 
-  it('可暫停、恢復與停止', () => {
+  it('停止後取消排程且不再讀取 frame', () => {
     const { analyser } = fakeAudioContext()
     const scheduler = manualScheduler()
     const onFrame = vi.fn()
     const loop = startFrameLoop(analyser, onFrame, scheduler)
 
-    loop.suspend()
-    expect(loop.suspended).toBe(true)
-    expect(scheduler.pendingCount).toBe(0)
     scheduler.flush(16)
-    expect(onFrame).not.toHaveBeenCalled()
-
-    loop.resume()
-    loop.resume()
-    expect(scheduler.pendingCount).toBe(1)
-    scheduler.flush(33)
     expect(onFrame).toHaveBeenCalledTimes(1)
+    expect(scheduler.pendingCount).toBe(1)
 
     loop.stop()
-    loop.resume()
     expect(scheduler.pendingCount).toBe(0)
+    loop.stop()
+    expect(onFrame).toHaveBeenCalledTimes(1)
+  })
+
+  it('在 frame 回呼中停止時，下一次排程不會再讀取', () => {
+    const { analyser } = fakeAudioContext()
+    const scheduler = manualScheduler()
+    let loop: ReturnType<typeof startFrameLoop> | null = null
+    const onFrame = vi.fn(() => loop?.stop())
+    loop = startFrameLoop(analyser, onFrame, scheduler)
+
+    scheduler.flush(16)
+    scheduler.flush(33)
+    expect(onFrame).toHaveBeenCalledTimes(1)
   })
 
   it('預設使用 requestAnimationFrame', () => {

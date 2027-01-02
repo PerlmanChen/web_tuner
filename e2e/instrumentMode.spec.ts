@@ -1,13 +1,28 @@
-import { expect, shot, test } from './fixtures'
+import { expect, goTo, selectInstrument, shot, test } from './fixtures'
 
 /** Equal-tempered frequency at A4 = 440 Hz. */
 const hz = (midi: number) => 440 * 2 ** ((midi - 69) / 12)
 
+
 test.describe('樂器模式與選弦', () => {
+  test('第一次開啟時預設為 Violin', async ({ page, fakeMic }, testInfo) => {
+    await fakeMic()
+    await page.goto('/')
+    await expect(page.getByTestId('instrument-summary')).toContainText('Violin')
+    await expect(page.getByRole('group', { name: 'Strings' }).getByRole('button')).toHaveText([
+      'Auto',
+      'G3',
+      'D4',
+      'A4',
+      'E5',
+    ])
+    await shot(page, testInfo, '預設小提琴')
+  })
+
   test('自動選弦會標示最接近的弦', async ({ page, fakeMic }, testInfo) => {
     await fakeMic({ hz: hz(50) }) // D3
     await page.goto('/')
-    await page.getByRole('radio', { name: 'Instrument' }).check()
+    await selectInstrument(page, 'guitar')
     await page.getByRole('button', { name: 'Start' }).click()
 
     const d3 = page.getByRole('button', { name: 'Tune string D3' })
@@ -19,7 +34,7 @@ test.describe('樂器模式與選弦', () => {
   test('手動選弦後以該弦為基準，按 Auto 可還原', async ({ page, fakeMic }, testInfo) => {
     await fakeMic({ hz: hz(45) }) // A2
     await page.goto('/')
-    await page.getByRole('radio', { name: 'Instrument' }).check()
+    await selectInstrument(page, 'guitar')
     await page.getByRole('button', { name: 'Start' }).click()
     await expect(page.getByTestId('target')).toHaveText('Target A2')
 
@@ -33,16 +48,18 @@ test.describe('樂器模式與選弦', () => {
     await expect(page.getByTestId('target')).toHaveText('Target A2')
   })
 
-  test('切換樂器與調弦會更新弦清單', async ({ page, fakeMic }, testInfo) => {
+  test('切換樂器會更新弦清單，且沒有調弦選單', async ({ page, fakeMic }, testInfo) => {
     await fakeMic()
     await page.goto('/')
-    await page.getByRole('radio', { name: 'Instrument' }).check()
-    await page.getByRole('combobox', { name: 'Tuning' }).selectOption('guitar.dropD')
+    await selectInstrument(page, 'guitar')
+    await expect(page.getByRole('combobox', { name: 'Tuning' })).toBeHidden()
     await expect(page.getByRole('button', { name: /Tune string/ })).toHaveCount(6)
-    await expect(page.getByRole('button', { name: 'Tune string D2' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Tune string E2' })).toBeVisible()
 
+    await goTo(page, 'Settings')
+    await expect(page.getByRole('combobox', { name: 'Tuning' })).toBeHidden()
     await page.getByRole('combobox', { name: 'Instrument' }).selectOption('ukulele')
-    await expect(page.getByRole('combobox', { name: 'Tuning' })).toHaveValue('ukulele.standard')
+    await goTo(page, 'Tuner')
     await expect(page.getByRole('group', { name: 'Strings' }).getByRole('button')).toHaveText([
       'Auto',
       'G4',
@@ -53,14 +70,16 @@ test.describe('樂器模式與選弦', () => {
     await shot(page, testInfo, '烏克麗麗調弦')
   })
 
-  test('Chromatic 模式不顯示樂器控制項', async ({ page, fakeMic }, testInfo) => {
+  test('沒有模式切換，讀數一律以最近的弦為基準', async ({ page, fakeMic }, testInfo) => {
     await fakeMic({ hz: 330 })
     await page.goto('/')
-    await expect(page.getByRole('group', { name: 'Strings' })).toBeHidden()
+    await selectInstrument(page, 'guitar')
+    await expect(page.getByRole('radio', { name: 'Chromatic' })).toBeHidden()
+    await expect(page.getByRole('group', { name: 'Strings' })).toBeVisible()
 
     await page.getByRole('button', { name: 'Start' }).click()
     await expect(page.getByTestId('note')).toHaveText('E4')
-    await expect(page.getByTestId('target')).toBeHidden()
-    await shot(page, testInfo, 'Chromatic 模式')
+    await expect(page.getByTestId('target')).toHaveText('Target E4')
+    await shot(page, testInfo, '樂器模式讀數')
   })
 })

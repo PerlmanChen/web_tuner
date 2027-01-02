@@ -1,4 +1,4 @@
-import { expect, shot, test } from './fixtures'
+import { expect, selectInstrument, shot, test } from './fixtures'
 
 /** 規格要求最小支援 360 px 寬。 */
 test.use({ viewport: { width: 360, height: 640 } })
@@ -26,19 +26,12 @@ test.describe('手機直向版面', () => {
   test.beforeEach(async ({ page, fakeMic }) => {
     await fakeMic({ hz: 110 })
     await page.goto('/')
+    // 假麥克風播放 110 Hz（A2），對應吉他弦
+    await selectInstrument(page, 'guitar')
   })
 
   test('360 px 寬不需水平捲動就能操作所有控制項', async ({ page }, testInfo) => {
     expect(await hasHorizontalScroll(page)).toBe(false)
-    await shot(page, testInfo, '手機直向-Chromatic')
-
-    await page.getByRole('radio', { name: 'Instrument' }).check()
-    expect(await hasHorizontalScroll(page)).toBe(false)
-
-    await page.getByRole('button', { name: 'Copy as custom' }).click()
-    expect(await hasHorizontalScroll(page)).toBe(false)
-    await shot(page, testInfo, '手機直向-自訂調弦編輯器')
-    await page.getByRole('button', { name: 'Cancel' }).click()
 
     await page.getByRole('button', { name: 'Start' }).click()
     await expect(page.getByTestId('note')).toHaveText('A2')
@@ -46,14 +39,32 @@ test.describe('手機直向版面', () => {
     await shot(page, testInfo, '手機直向-樂器模式')
   })
 
+  test('360×640 時讀數、弦清單與開始鍵都在第一屏', async ({ page }, testInfo) => {
+    await page.setViewportSize({ width: 360, height: 640 })
+    const bottom = async (name: string, locator: import('@playwright/test').Locator) => {
+      const box = await locator.boundingBox()
+      expect(box, name).not.toBeNull()
+      return { name, top: Math.round(box!.y), bottom: Math.round(box!.y + box!.height) }
+    }
+    const items = [
+      await bottom('讀數', page.getByTestId('readout')),
+      await bottom('弦清單', page.getByRole('group', { name: 'Strings' })),
+      await bottom('開始鍵', page.getByRole('button', { name: 'Start' })),
+    ]
+    for (const item of items) {
+      expect(item.top, `${item.name} 的上緣`).toBeGreaterThanOrEqual(0)
+      expect(item.bottom, `${item.name} 的下緣`).toBeLessThanOrEqual(640)
+    }
+    testInfo.annotations.push({ type: '位置', description: items.map((i) => `${i.name} ${i.top}–${i.bottom}px`).join('、') })
+    await shot(page, testInfo, '手機直向第一屏')
+  })
+
   test('觸控目標至少 44 px', async ({ page }) => {
-    await page.getByRole('radio', { name: 'Instrument' }).check()
     expect(await tooSmallControls(page)).toEqual([])
   })
 
   test('手機橫向仍可操作且無水平捲動', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 640, height: 360 })
-    await page.getByRole('radio', { name: 'Instrument' }).check()
     await expect(page.getByRole('group', { name: 'Strings' })).toBeVisible()
     expect(await hasHorizontalScroll(page)).toBe(false)
     await shot(page, testInfo, '手機橫向')
