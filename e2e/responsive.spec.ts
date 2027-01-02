@@ -1,4 +1,4 @@
-import { expect, selectInstrument, shot, test } from './fixtures'
+import { expect, selectInstrument, shot, sideMenu, test } from './fixtures'
 
 const noHorizontalScroll = (page: import('@playwright/test').Page) =>
   page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)
@@ -14,10 +14,11 @@ test.describe('平板與桌機版面', () => {
     await fakeMic({ hz: 110 })
   })
 
-  test('平板橫向 1024x768 可同時看到儀表與弦清單，不需垂直捲動', async ({ page }, testInfo) => {
+  test('平板橫向 1024x768 可同時看到 side menu、儀表與弦清單，不需垂直捲動', async ({ page }, testInfo) => {
     await page.setViewportSize({ width: 1024, height: 768 })
     await page.goto('/')
 
+    await expect(sideMenu(page)).toBeInViewport()
     await expect(page.getByRole('meter')).toBeInViewport({ ratio: 0.9 })
     await expect(page.getByRole('group', { name: 'Strings' })).toBeInViewport({ ratio: 0.9 })
     expect(await noVerticalScroll(page)).toBe(true)
@@ -44,31 +45,85 @@ test.describe('平板與桌機版面', () => {
 })
 
 test.describe('鍵盤操作', () => {
-  test('以鍵盤可操作 Start/Stop、樂器與琴弦', async ({ page, fakeMic }, testInfo) => {
+  test('以鍵盤可操作 side menu、收合按鈕、Start/Stop、樂器摘要、琴弦與設定頁面控制項', async ({ page, fakeMic }, testInfo) => {
     await fakeMic({ hz: 110 })
+    await page.setViewportSize({ width: 1280, height: 800 })
     await page.goto('/')
-    await selectGuitar(page)
+    const focused = () => page.evaluate(() => document.activeElement?.getAttribute('aria-label') ?? document.activeElement?.textContent?.trim())
 
-    // 以 Tab 走訪，確認樂器摘要與琴弦控制項都能聚焦
-    await page.getByTestId('instrument-summary').focus()
+    // side menu：第一個 Tab 停在收合按鈕，Enter 收合、再按一次展開，焦點留在按鈕上
+    await page.keyboard.press('Tab')
+    expect(await focused()).toBe('Collapse menu')
+    await page.keyboard.press('Enter')
+    await expect(page.getByTestId('sidebar')).toHaveAttribute('data-state', 'collapsed')
+    expect(await focused()).toBe('Expand menu')
+    await page.keyboard.press('Enter')
+    await expect(page.getByTestId('sidebar')).toHaveAttribute('data-state', 'expanded')
+
+    // 依序 Tab 走訪所有選單項目，Enter 進入設定頁面
+    const items = ['Tuner', 'Metronome', 'Scales', 'Chords', 'Settings']
+    for (const item of items) {
+      await page.keyboard.press('Tab')
+      expect(await focused()).toBe(item)
+    }
+    await page.keyboard.press('Enter')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Settings')
+    await expect(page.getByRole('heading', { level: 1 })).toBeFocused()
+
+    // 設定頁面：樂器、參考音高、Reset、語言都能以 Tab 聚焦並以鍵盤操作
+    await page.keyboard.press('Tab')
+    const instrument = page.getByRole('combobox', { name: 'Instrument' })
+    await expect(instrument).toBeFocused()
+    // 原生 <select> 的鍵盤選值由作業系統決定（macOS 會開啟系統選單），這裡只驗證可聚焦
+    await instrument.selectOption('guitar')
+
+    await page.keyboard.press('Tab')
+    const refPitch = page.getByRole('spinbutton', { name: 'Reference pitch A4 (Hz)' })
+    await expect(refPitch).toBeFocused()
+    await page.keyboard.press('ArrowUp')
+    await page.keyboard.press('Enter')
+    await expect(refPitch).toHaveValue('441')
+
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('button', { name: 'Reset' })).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(refPitch).toHaveValue('440')
+
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('combobox', { name: 'Language' })).toBeFocused()
+    await shot(page, testInfo, '鍵盤操作-設定頁面')
+
+    // 回到調音頁面：Start/Stop、樂器摘要與琴弦
+    await sideMenu(page).getByRole('button', { name: 'Tuner' }).focus()
+    await page.keyboard.press('Enter')
+    await expect(page.getByRole('heading', { level: 1 })).toBeFocused()
+
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('button', { name: 'Start' })).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(page.getByRole('button', { name: 'Stop' })).toBeFocused()
+
+    await page.keyboard.press('Tab')
+    await expect(page.getByTestId('instrument-summary')).toBeFocused()
     await page.keyboard.press('Tab')
     await expect(page.getByRole('button', { name: 'Auto' })).toBeFocused()
-
-    await page.getByRole('button', { name: 'Tune string E2' }).focus()
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('button', { name: 'Tune string E2' })).toBeFocused()
     await page.keyboard.press('Enter')
     await expect(page.getByRole('button', { name: 'Tune string E2' })).toHaveAttribute('aria-pressed', 'true')
-
     await page.getByRole('button', { name: 'Auto' }).focus()
     await page.keyboard.press('Space')
     await expect(page.getByRole('button', { name: 'Auto' })).toHaveAttribute('aria-pressed', 'true')
-
-    // Start 與 Stop
-    await page.getByRole('button', { name: 'Start' }).focus()
-    await page.keyboard.press('Enter')
-    await expect(page.getByRole('button', { name: 'Stop' })).toBeVisible()
     await shot(page, testInfo, '鍵盤操作')
+
+    await page.getByRole('button', { name: 'Stop' }).focus()
     await page.keyboard.press('Enter')
     await expect(page.getByRole('button', { name: 'Start' })).toBeVisible()
+
+    // 樂器摘要以 Enter 開啟設定頁面
+    await page.getByTestId('instrument-summary').focus()
+    await page.keyboard.press('Enter')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Settings')
   })
 
   test('聚焦時有可見的外框', async ({ page, fakeMic }) => {
