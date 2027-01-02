@@ -304,6 +304,7 @@ export const SCENARIO_COVERAGE: Record<string, Coverage> = {
   'navigation | 選單的鍵盤與焦點 | 換頁後焦點': {
     tests: [
       '從選單選擇項目後焦點落在新頁面的標題',
+      '選擇目前所在的項目後焦點落在頁面標題',
       '選擇項目後選單關閉、切換頁面，每頁左上角都有 ☰',
     ],
   },

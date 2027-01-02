@@ -168,6 +168,14 @@ describe('選單的鍵盤與焦點', () => {
     expect(heading()).toHaveFocus()
     expect(heading()).toHaveTextContent('Scales')
   })
+
+  it('選擇目前所在的項目後焦點落在頁面標題', async () => {
+    const { user } = renderApp()
+    await goTo(user, 'Tuner')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(heading()).toHaveFocus()
+    expect(heading()).toHaveTextContent('Tuner')
+  })
 })
 
 describe('離開調音頁面時停止聆聽', () => {

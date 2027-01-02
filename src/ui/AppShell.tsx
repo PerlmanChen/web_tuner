@@ -40,10 +40,15 @@ export function AppShell({ settingsApi, tunerDeps, updateApi }: Props) {
   }
 
   const navigate = useCallback((next: Route) => {
-    pendingFocus.current = true
     setMenuOpen(false)
+    if (next === route) {
+      // 路由沒變不會觸發下面的 effect；選單的 onCloseAutoFocus 也已略過，所以直接把焦點交給標題
+      requestAnimationFrame(() => document.getElementById(PAGE_TITLE_ID)?.focus())
+      return
+    }
+    pendingFocus.current = true
     setRoute(next)
-  }, [])
+  }, [route])
   const openMenu = useCallback((opener?: HTMLElement | null) => {
     openerRef.current = opener ?? null
     setMenuOpen(true)
