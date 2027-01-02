@@ -205,9 +205,25 @@ export const SCENARIO_COVERAGE: Record<string, Coverage> = {
       '切換後標示跟著移動',
     ],
   },
-  'navigation | 桌機 side menu | 桌機版面': { pending: '4.2' },
-  'navigation | 桌機 side menu | 桌機切換頁面': { pending: '4.2' },
-  'navigation | 桌機 side menu | 跨越斷點': { pending: '4.2' },
+  'navigation | 桌機 side menu | 桌機版面': {
+    tests: [
+      '≥ 900 px 時固定顯示 260 px 的 side menu，不顯示 ☰ 也不是 dialog',
+      '1280×800：左側顯示 260 px 的 side menu，不顯示 ☰',
+    ],
+  },
+  'navigation | 桌機 side menu | 桌機切換頁面': {
+    tests: [
+      '點選項目只切換右側內容，side menu 保持顯示並標示目前功能',
+    ],
+  },
+  'navigation | 桌機 side menu | 跨越斷點': {
+    tests: [
+      '全頁選單開啟時跨越斷點，選單關閉並改為 side menu，頁面不變',
+      '全頁選單開啟時跨越斷點，改為 side menu 且頁面不變',
+      '跨越斷點時調音頁面不會重新掛載，聆聽不中斷',
+      '跨越斷點時聆聽不中斷',
+    ],
+  },
   'navigation | Side menu 收合 | 收合': { pending: '4.3' },
   'navigation | Side menu 收合 | 收合時的提示': { pending: '4.3' },
   'navigation | Side menu 收合 | 展開': { pending: '4.3' },

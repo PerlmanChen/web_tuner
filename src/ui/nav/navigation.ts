@@ -3,6 +3,8 @@ import type { Route } from './routes'
 
 export type Navigation = {
   route: Route
+  /** 寬度 ≥ 900 px：固定顯示 side menu，不使用 ☰ 與全頁選單。 */
+  wide: boolean
   menuOpen: boolean
   navigate(route: Route): void
   /** 傳入開啟選單的按鈕，關閉選單時焦點回到它。 */

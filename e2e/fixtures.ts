@@ -78,10 +78,17 @@ export async function openMenu(page: Page, name = 'Open menu') {
   return page.getByRole('dialog')
 }
 
-/** 從選單切換到指定功能，並等焦點移到新頁面的標題。 */
+/** 桌機的固定 side menu。 */
+export const sideMenu = (page: Page) => page.getByTestId('sidebar').getByRole('navigation')
+
+/**
+ * 從選單切換到指定功能，並等焦點移到新頁面的標題。
+ * 小螢幕經由 ☰ 開啟全頁選單；桌機（≥ 900 px）直接點 side menu。
+ */
 export async function goTo(page: Page, item: string, menuName = 'Open menu') {
-  const dialog = await openMenu(page, menuName)
-  await dialog.getByRole('button', { name: item, exact: true }).click()
+  const wide = await page.evaluate(() => matchMedia('(min-width: 900px)').matches)
+  const menu = wide ? sideMenu(page) : await openMenu(page, menuName)
+  await menu.getByRole('button', { name: item, exact: true }).click()
   await page.locator('#page-title:focus').waitFor()
 }
 
