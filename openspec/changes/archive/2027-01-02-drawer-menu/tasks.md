@@ -30,5 +30,5 @@
 
 ## 6. 實機測試
 
-- [ ] 6.1 iOS Safari 與 iOS 已安裝 PWA：全頁選單開關、背景不可操作、焦點、設定頁面變更樂器與參考音高、從舊版 PWA 更新後讀取既有資料、Tailwind 版面在 safe area 下正常
-- [ ] 6.2 Android Chrome 與桌機 Chrome／Firefox：全頁選單、side menu 收合與重新載入後維持、離開調音頁面後麥克風指示燈熄滅
+- [x] 6.1 iOS Safari 與 iOS 已安裝 PWA：全頁選單開關、背景不可操作、焦點、設定頁面變更樂器與參考音高、從舊版 PWA 更新後讀取既有資料、Tailwind 版面在 safe area 下正常
+- [x] 6.2 Android Chrome 與桌機 Chrome／Firefox：全頁選單、side menu 收合與重新載入後維持、離開調音頁面後麥克風指示燈熄滅
