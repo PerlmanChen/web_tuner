@@ -1,4 +1,4 @@
-import { expect, shot, test } from './fixtures'
+import { expect, selectInstrument, shot, test } from './fixtures'
 
 const noHorizontalScroll = (page: import('@playwright/test').Page) =>
   page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)
@@ -7,8 +7,7 @@ const noVerticalScroll = (page: import('@playwright/test').Page) =>
   page.evaluate(() => document.documentElement.scrollHeight <= document.documentElement.clientHeight + 1)
 
 /** 假麥克風播放 110 Hz（A2），對應吉他弦，所以明確選擇吉他。 */
-const selectGuitar = (page: import('@playwright/test').Page) =>
-  page.getByRole('combobox', { name: 'Instrument' }).selectOption('guitar')
+const selectGuitar = (page: import('@playwright/test').Page) => selectInstrument(page, 'guitar')
 
 test.describe('平板與桌機版面', () => {
   test.beforeEach(async ({ fakeMic }) => {
@@ -50,8 +49,8 @@ test.describe('鍵盤操作', () => {
     await page.goto('/')
     await selectGuitar(page)
 
-    // 以 Tab 走訪，確認樂器與琴弦控制項都能聚焦
-    await page.getByRole('combobox', { name: 'Instrument' }).focus()
+    // 以 Tab 走訪，確認樂器摘要與琴弦控制項都能聚焦
+    await page.getByTestId('instrument-summary').focus()
     await page.keyboard.press('Tab')
     await expect(page.getByRole('button', { name: 'Auto' })).toBeFocused()
 

@@ -1,17 +1,14 @@
-import { expect, shot, test } from './fixtures'
+import { expect, goTo, selectInstrument, shot, test } from './fixtures'
 
 /** Equal-tempered frequency at A4 = 440 Hz. */
 const hz = (midi: number) => 440 * 2 ** ((midi - 69) / 12)
 
-/** 讀數以目前樂器的弦為基準，所以需要特定弦的案例都明確選擇樂器。 */
-const selectInstrument = (page: import('@playwright/test').Page, id: string) =>
-  page.getByRole('combobox', { name: 'Instrument' }).selectOption(id)
 
 test.describe('樂器模式與選弦', () => {
   test('第一次開啟時預設為 Violin', async ({ page, fakeMic }, testInfo) => {
     await fakeMic()
     await page.goto('/')
-    await expect(page.getByRole('combobox', { name: 'Instrument' })).toHaveValue('violin')
+    await expect(page.getByTestId('instrument-summary')).toContainText('Violin')
     await expect(page.getByRole('group', { name: 'Strings' }).getByRole('button')).toHaveText([
       'Auto',
       'G3',
@@ -59,7 +56,10 @@ test.describe('樂器模式與選弦', () => {
     await expect(page.getByRole('button', { name: /Tune string/ })).toHaveCount(6)
     await expect(page.getByRole('button', { name: 'Tune string E2' })).toBeVisible()
 
+    await goTo(page, 'Settings')
+    await expect(page.getByRole('combobox', { name: 'Tuning' })).toBeHidden()
     await page.getByRole('combobox', { name: 'Instrument' }).selectOption('ukulele')
+    await goTo(page, 'Tuner')
     await expect(page.getByRole('group', { name: 'Strings' }).getByRole('button')).toHaveText([
       'Auto',
       'G4',

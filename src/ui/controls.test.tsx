@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { App } from '../App'
 import { createSettingsStore, SCHEMA_VERSION, type SettingsStore, STORAGE_KEY } from '../data/storage'
 import { noteToHz } from '../dsp/note'
+import { goTo, selectInstrument } from '../test/appNav'
 import { fakeTunerDeps } from '../test/audioDoubles'
 
 function renderApp(store: SettingsStore = createSettingsStore(null), fake = fakeTunerDeps()) {
@@ -14,9 +15,7 @@ function renderApp(store: SettingsStore = createSettingsStore(null), fake = fake
 const strings = () => within(screen.getByRole('group', { name: 'Strings' })).getAllByRole('button')
 const stringNames = () => strings().map((b) => b.textContent)
 
-/** 讀數以目前樂器的弦為基準，所以需要特定弦的案例都明確選擇樂器。 */
-const selectInstrument = (user: ReturnType<typeof userEvent.setup>, id: string) =>
-  user.selectOptions(screen.getByRole('combobox', { name: 'Instrument' }), id)
+const instrumentSelect = () => screen.getByRole('combobox', { name: 'Instrument' })
 
 async function listen(user: ReturnType<typeof userEvent.setup>) {
   await user.click(screen.getByRole('button', { name: 'Start' }))
@@ -28,7 +27,6 @@ describe('調音模式', () => {
     // 只有樂器模式：沒有模式切換，偵測結果一律與目前樂器的弦比對
     expect(screen.queryByRole('radio', { name: 'Chromatic' })).not.toBeInTheDocument()
     expect(screen.queryByRole('radio', { name: 'Instrument' })).not.toBeInTheDocument()
-    expect(screen.getByRole('combobox', { name: 'Instrument' })).toBeInTheDocument()
     expect(screen.getByRole('group', { name: 'Strings' })).toBeInTheDocument()
 
     await selectInstrument(user, 'guitar')
@@ -50,18 +48,21 @@ describe('調音模式', () => {
 
 describe('樂器選單', () => {
   it('列出五種樂器', async () => {
-    renderApp()
-    const names = within(screen.getByRole('combobox', { name: 'Instrument' }))
+    const { user } = renderApp()
+    await goTo(user, 'Settings')
+    const names = within(instrumentSelect())
       .getAllByRole('option')
       .map((o) => o.textContent)
     expect(names).toEqual(['Violin', 'Viola', 'Cello', 'Guitar', 'Ukulele'])
   })
 
-  it('第一次開啟時預設為 Violin', () => {
+  it('第一次開啟時預設為 Violin', async () => {
     localStorage.clear()
-    renderApp(createSettingsStore())
-    expect(screen.getByRole('combobox', { name: 'Instrument' })).toHaveValue('violin')
+    const { user } = renderApp(createSettingsStore())
+    expect(screen.getByTestId('instrument-summary')).toHaveTextContent('ViolinG3 D4 A4 E5')
     expect(stringNames()).toEqual(['Auto', 'G3', 'D4', 'A4', 'E5'])
+    await goTo(user, 'Settings')
+    expect(instrumentSelect()).toHaveValue('violin')
   })
 
   it('選擇 Guitar 時只有標準調弦，沒有調弦選單', async () => {
@@ -73,16 +74,25 @@ describe('樂器選單', () => {
 
   it('切換樂器會更新弦清單並在重新載入後保留', async () => {
     const { user, store } = renderApp(createSettingsStore())
-    await user.selectOptions(screen.getByRole('combobox', { name: 'Instrument' }), 'cello')
+    await selectInstrument(user, 'cello')
     expect(stringNames()).toEqual(['Auto', 'C2', 'G2', 'D3', 'A3'])
     expect(store.load().instrumentId).toBe('cello')
     cleanup()
 
-    // 模式本身不持久化，重新載入後回到 Chromatic；樂器的選擇仍保留。
     renderApp(createSettingsStore())
-    expect(screen.getByRole('combobox', { name: 'Instrument' })).toHaveValue('cello')
+    expect(screen.getByTestId('instrument-summary')).toHaveTextContent('CelloC2 G2 D3 A3')
     expect(stringNames()).toEqual(['Auto', 'C2', 'G2', 'D3', 'A3'])
     localStorage.clear()
+  })
+
+  it('變更樂器後回到調音', async () => {
+    const { user } = renderApp()
+    await user.click(screen.getByTestId('instrument-summary'))
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Settings')
+    await user.selectOptions(instrumentSelect(), 'cello')
+    await goTo(user, 'Tuner')
+    expect(screen.getByTestId('instrument-summary')).toHaveTextContent('CelloC2 G2 D3 A3')
+    expect(stringNames()).toEqual(['Auto', 'C2', 'G2', 'D3', 'A3'])
   })
 
   it('舊版資料的替代調弦退回標準調弦，參考音高照常套用', async () => {
@@ -96,9 +106,11 @@ describe('樂器選單', () => {
         lang: null,
       }),
     )
-    renderApp(createSettingsStore())
+    const { user } = renderApp(createSettingsStore())
     expect(screen.queryByRole('combobox', { name: 'Tuning' })).not.toBeInTheDocument()
     expect(stringNames()).toEqual(['Auto', 'E2', 'A2', 'D3', 'G3', 'B3', 'E4'])
+    await goTo(user, 'Settings')
+    expect(screen.queryByRole('combobox', { name: 'Tuning' })).not.toBeInTheDocument()
     expect(screen.getByRole('spinbutton', { name: 'Reference pitch A4 (Hz)' })).toHaveValue(432)
     localStorage.clear()
   })
@@ -114,16 +126,17 @@ describe('樂器選單', () => {
         lang: null,
       }),
     )
-    renderApp(createSettingsStore())
-    expect(screen.queryByRole('option', { name: 'Low C' })).not.toBeInTheDocument()
+    const { user } = renderApp(createSettingsStore())
     expect(stringNames()).toEqual(['Auto', 'E2', 'A2', 'D3', 'G3', 'B3', 'E4'])
+    await goTo(user, 'Settings')
+    expect(screen.queryByRole('option', { name: 'Low C' })).not.toBeInTheDocument()
     expect(screen.getByRole('spinbutton', { name: 'Reference pitch A4 (Hz)' })).toHaveValue(432)
     localStorage.clear()
   })
 
   it('烏克麗麗以 G4 C4 E4 A4 的順序顯示', async () => {
     const { user } = renderApp()
-    await user.selectOptions(screen.getByRole('combobox', { name: 'Instrument' }), 'ukulele')
+    await selectInstrument(user, 'ukulele')
     expect(stringNames()).toEqual(['Auto', 'G4', 'C4', 'E4', 'A4'])
   })
 })
@@ -170,7 +183,7 @@ describe('弦清單的自動與手動目標', () => {
     const { user } = renderApp()
     await selectInstrument(user, 'guitar')
     await user.click(screen.getByRole('button', { name: 'Tune string E2' }))
-    await user.selectOptions(screen.getByRole('combobox', { name: 'Instrument' }), 'cello')
+    await selectInstrument(user, 'cello')
     expect(screen.getByRole('button', { name: 'Auto' })).toHaveAttribute('aria-pressed', 'true')
   })
 })

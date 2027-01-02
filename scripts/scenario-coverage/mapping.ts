@@ -52,13 +52,23 @@ export const SCENARIO_COVERAGE: Record<string, Coverage> = {
   'i18n | 完整翻譯 | Key 對等': {
     tests: ['英文與繁體中文的 key 一致', '翻譯所有內建樂器名稱', '兩種語言的 placeholder 一致'],
   },
-  'i18n | 完整翻譯 | 選單與頁面翻譯': { pending: '4.1' },
+  'i18n | 完整翻譯 | 選單與頁面翻譯': {
+    tests: [
+      '選單與頁面翻譯',
+      '切換成繁體中文會立即改變介面並在重新載入後保留',
+    ],
+  },
   'i18n | 文件語言 | 語言變更': {
     tests: ['同步更新 <html lang>', '立即切換、更新 <html lang> 並在重新載入後保留'],
   },
 
   // instrument-tunings
-  'instrument-tunings | 內建樂器與調弦 | 樂器清單': { pending: '4.1' },
+  'instrument-tunings | 內建樂器與調弦 | 樂器清單': {
+    tests: [
+      '列出 Violin、Viola、Cello、Guitar 與 Ukulele',
+      '列出五種樂器',
+    ],
+  },
   'instrument-tunings | 內建樂器與調弦 | 吉他調弦': {
     tests: ['吉他只有標準調弦', '選擇 Guitar 時只有標準調弦，沒有調弦選單', '切換樂器會更新弦清單，且沒有調弦選單'],
   },
@@ -142,15 +152,59 @@ export const SCENARIO_COVERAGE: Record<string, Coverage> = {
   },
 
   // navigation（drawer-menu 新增）
-  'navigation | 選單項目 | 項目順序': { pending: '4.1' },
-  'navigation | 選單項目 | 沒有箭頭': { pending: '4.1' },
-  'navigation | 選單項目 | 預設頁面': { pending: '4.1' },
-  'navigation | 小螢幕全頁選單 | 開啟選單': { pending: '4.1' },
-  'navigation | 小螢幕全頁選單 | 選擇項目': { pending: '4.1' },
-  'navigation | 小螢幕全頁選單 | 每頁都有選單按鈕': { pending: '4.1' },
-  'navigation | 小螢幕全頁選單 | 關閉而不切換': { pending: '4.1' },
-  'navigation | 目前功能標示 | 開啟時標示目前功能': { pending: '4.1' },
-  'navigation | 目前功能標示 | 切換後標示跟著移動': { pending: '4.1' },
+  'navigation | 選單項目 | 項目順序': {
+    tests: [
+      '項目依序為調音、節拍器、音階、和弦、設定',
+      '選單項目依序排列、沒有箭頭，載入時顯示調音頁面',
+    ],
+  },
+  'navigation | 選單項目 | 沒有箭頭': {
+    tests: [
+      '任何項目都不包含 › 或箭頭',
+      '選單項目依序排列、沒有箭頭，載入時顯示調音頁面',
+    ],
+  },
+  'navigation | 選單項目 | 預設頁面': {
+    tests: [
+      '載入時顯示調音頁面，且不移動焦點',
+      '選單項目依序排列、沒有箭頭，載入時顯示調音頁面',
+    ],
+  },
+  'navigation | 小螢幕全頁選單 | 開啟選單': {
+    tests: [
+      '點按 ☰ 開啟 modal 選單，背後的頁面對輔助技術隱藏',
+      '全頁選單覆蓋整個視窗，背後的頁面不可操作',
+    ],
+  },
+  'navigation | 小螢幕全頁選單 | 選擇項目': {
+    tests: [
+      '選擇項目後選單關閉並切換頁面，左上角再次出現 ☰',
+      '選擇項目後選單關閉、切換頁面，每頁左上角都有 ☰',
+    ],
+  },
+  'navigation | 小螢幕全頁選單 | 每頁都有選單按鈕': {
+    tests: [
+      '每個頁面的左上角都有 ☰',
+      '選擇項目後選單關閉、切換頁面，每頁左上角都有 ☰',
+    ],
+  },
+  'navigation | 小螢幕全頁選單 | 關閉而不切換': {
+    tests: [
+      '按關閉按鈕只關閉選單，頁面不變',
+      '關閉按鈕與 Esc 只關閉選單，焦點回到 ☰',
+    ],
+  },
+  'navigation | 目前功能標示 | 開啟時標示目前功能': {
+    tests: [
+      '開啟選單時目前功能帶 aria-current、外框並取得焦點',
+      '開啟選單時目前功能被標示並取得焦點',
+    ],
+  },
+  'navigation | 目前功能標示 | 切換後標示跟著移動': {
+    tests: [
+      '切換後標示跟著移動',
+    ],
+  },
   'navigation | 桌機 side menu | 桌機版面': { pending: '4.2' },
   'navigation | 桌機 side menu | 桌機切換頁面': { pending: '4.2' },
   'navigation | 桌機 side menu | 跨越斷點': { pending: '4.2' },
@@ -158,17 +212,72 @@ export const SCENARIO_COVERAGE: Record<string, Coverage> = {
   'navigation | Side menu 收合 | 收合時的提示': { pending: '4.3' },
   'navigation | Side menu 收合 | 展開': { pending: '4.3' },
   'navigation | Side menu 收合 | 記住收合狀態': { pending: '4.3' },
-  'navigation | 「即將推出」頁面 | 節拍器': { pending: '4.1' },
-  'navigation | 「即將推出」頁面 | 音階與和弦': { pending: '4.1' },
-  'navigation | 設定頁面 | 設定頁面內容': { pending: '4.1' },
-  'navigation | 設定頁面 | 從樂器摘要開啟設定': { pending: '4.1' },
-  'navigation | 設定頁面 | 變更樂器後回到調音': { pending: '4.1' },
-  'navigation | 設定頁面 | 調音頁面沒有語言切換': { pending: '4.1' },
-  'navigation | 選單的鍵盤與焦點 | Esc 關閉': { pending: '4.1' },
-  'navigation | 選單的鍵盤與焦點 | 焦點限制在選單內': { pending: '4.1' },
-  'navigation | 選單的鍵盤與焦點 | 換頁後焦點': { pending: '4.1' },
-  'navigation | 離開調音頁面時停止聆聽 | 聆聽中切換頁面': { pending: '4.1' },
-  'navigation | 離開調音頁面時停止聆聽 | 回到調音頁面': { pending: '4.1' },
+  'navigation | 「即將推出」頁面 | 節拍器': {
+    tests: [
+      '%s 只有標題與「即將推出」說明',
+      '即將推出頁面只有標題與說明',
+    ],
+  },
+  'navigation | 「即將推出」頁面 | 音階與和弦': {
+    tests: [
+      '%s 只有標題與「即將推出」說明',
+      '即將推出頁面只有標題與說明',
+    ],
+  },
+  'navigation | 設定頁面 | 設定頁面內容': {
+    tests: [
+      '有樂器選單、參考音高控制與語言切換',
+      '點樂器摘要開啟設定頁面，變更樂器後回到調音',
+    ],
+  },
+  'navigation | 設定頁面 | 從樂器摘要開啟設定': {
+    tests: [
+      '點按樂器摘要會切換到設定頁面，選單的設定項目被標示',
+      '點樂器摘要開啟設定頁面，變更樂器後回到調音',
+    ],
+  },
+  'navigation | 設定頁面 | 變更樂器後回到調音': {
+    tests: [
+      '變更樂器後回到調音',
+      '點樂器摘要開啟設定頁面，變更樂器後回到調音',
+    ],
+  },
+  'navigation | 設定頁面 | 調音頁面沒有語言切換': {
+    tests: [
+      '調音頁面沒有語言切換',
+      '點樂器摘要開啟設定頁面，變更樂器後回到調音',
+    ],
+  },
+  'navigation | 選單的鍵盤與焦點 | Esc 關閉': {
+    tests: [
+      'Esc 關閉選單，焦點回到 ☰，頁面不變',
+      '關閉按鈕與 Esc 只關閉選單，焦點回到 ☰',
+    ],
+  },
+  'navigation | 選單的鍵盤與焦點 | 焦點限制在選單內': {
+    tests: [
+      '在最後一個元素按 Tab 會回到選單內第一個元素',
+      'Tab 只在選單內循環',
+    ],
+  },
+  'navigation | 選單的鍵盤與焦點 | 換頁後焦點': {
+    tests: [
+      '從選單選擇項目後焦點落在新頁面的標題',
+      '選擇項目後選單關閉、切換頁面，每頁左上角都有 ☰',
+    ],
+  },
+  'navigation | 離開調音頁面時停止聆聽 | 聆聽中切換頁面': {
+    tests: [
+      '聆聽中切換頁面會停止麥克風並釋放 wake lock',
+      '聆聽中切換頁面會停止聆聽，回來後需要再按開始',
+    ],
+  },
+  'navigation | 離開調音頁面時停止聆聽 | 回到調音頁面': {
+    tests: [
+      '回到調音頁面時是未聆聽狀態，需要再按開始',
+      '聆聽中切換頁面會停止聆聽，回來後需要再按開始',
+    ],
+  },
   // pwa
   'pwa | 可安裝 | 符合安裝提示條件': {
     tests: ['manifest 內容符合安裝條件'],

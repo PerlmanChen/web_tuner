@@ -1,10 +1,7 @@
-import { expect, shot, test } from './fixtures'
+import { expect, selectInstrument, shot, test } from './fixtures'
 
 const cents = (hz: number, ref: number) => 1200 * Math.log2(hz / ref)
 
-/** 讀數一律以目前樂器的弦為基準，所以每個案例都明確選擇樂器。 */
-const selectInstrument = (page: import('@playwright/test').Page, id: string) =>
-  page.getByRole('combobox', { name: 'Instrument' }).selectOption(id)
 
 test.describe('調音指示器', () => {
   test('330 Hz 顯示 E4 與偏差、Hz', async ({ page, fakeMic }, testInfo) => {

@@ -58,7 +58,16 @@ export const en = {
   'storage.corrupt': 'Saved settings could not be read, so defaults are used. They will be replaced when you change a setting.',
   'storage.unavailable': 'Settings cannot be saved on this device and will reset when you close the app.',
 
-  'settings.title': 'Settings',
+  'nav.title': 'Menu',
+  'nav.open': 'Open menu',
+  'nav.close': 'Close menu',
+  'nav.tuner': 'Tuner',
+  'nav.metronome': 'Metronome',
+  'nav.scales': 'Scales',
+  'nav.chords': 'Chords',
+  'nav.settings': 'Settings',
+  'comingSoon.text': 'Coming soon',
+  'summary.hint': 'Change in Settings',
 } as const
 
 export type MessageKey = keyof typeof en
@@ -122,7 +131,16 @@ export const zhHant: Catalog = {
   'storage.corrupt': '無法讀取已儲存的設定，目前使用預設值。你變更任何設定時會覆寫舊資料。',
   'storage.unavailable': '此裝置無法儲存設定，關閉 App 後會重設。',
 
-  'settings.title': '設定',
+  'nav.title': '選單',
+  'nav.open': '開啟選單',
+  'nav.close': '關閉選單',
+  'nav.tuner': '調音',
+  'nav.metronome': '節拍器',
+  'nav.scales': '音階',
+  'nav.chords': '和弦',
+  'nav.settings': '設定',
+  'comingSoon.text': '即將推出',
+  'summary.hint': '到設定頁面變更',
 }
 
 export const CATALOGS: Record<Lang, Catalog> = { en, 'zh-Hant': zhHant }

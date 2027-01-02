@@ -65,7 +65,6 @@ test.describe('PWA 安裝性與離線', () => {
     await page.reload()
 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tuner')
-    await page.getByRole('combobox', { name: 'Instrument' }).selectOption('violin')
     await page.getByRole('button', { name: 'Start' }).click()
     await expect(page.getByTestId('note')).toHaveText('A4')
     await expect(page.getByTestId('readout')).toHaveAttribute('data-tone', 'in-tune', { timeout: 3000 })
